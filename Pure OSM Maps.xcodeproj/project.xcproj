@@ -8,6 +8,7 @@
     "development": "en",
     "supported": [
       "Base",
+      "de",
     ],
   },
   "files": [
@@ -22,7 +23,6 @@
           "target": "Pure OSM Maps Watch App",
           "inclusions": [
             "Application/AppData.swift",
-            "Application/AppStatus.swift",
             "Application/BasePaths.swift",
             "Data/ArrayIterator.swift",
             "Data/AsyncOperation.swift",
@@ -119,6 +119,9 @@
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
         "INFOPLIST_KEY_CFBundleDisplayName": "Pure OSM Maps",
+        "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.navigation",
+        "INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription": "",
+        "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",

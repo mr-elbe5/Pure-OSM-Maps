@@ -29,4 +29,16 @@ class LocationStatus: Identifiable{
 
 }
 
+extension LocationStatus: LocationServiceDelegate{
+    
+    func locationChanged(to location: CLLocation) {
+        self.location = location
+    }
+    
+    func directionChanged(to direction: CLLocationDirection) {
+        self.direction = direction
+    }
+    
+}
+
 

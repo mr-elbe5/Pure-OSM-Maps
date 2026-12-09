@@ -12,8 +12,6 @@ class MobileApp: NSObject, UIApplicationDelegate {
     override init(){
         Logger.debug("Scene will connect")
         BasePaths.initializeDirs()
-        AppStatus.load()
-        AppStatus.shared.updateVersion()
         MapDefaults.startZoom = 14
         TileSources.load()
         OverlayTileSources.load()
@@ -23,6 +21,7 @@ class MobileApp: NSObject, UIApplicationDelegate {
         AppData.load()
         
         LocationService.shared.start()
+        LocationService.shared.delegate = LocationStatus.shared
         WatchConnector.shared.start()
     }
     
@@ -92,7 +91,7 @@ struct Mobile_App: App {
     var body: some Scene {
         WindowGroup {
             NavigationStack() {
-                ContentView()
+                MainView()
             }
             .onAppear(){
                 
