@@ -11,7 +11,7 @@ import CoreLocation
 struct WatchLocationView: View {
     
     @State var mapStatus = WatchMapStatus.shared
-    @State var settings = WatchSettings.shared
+    @State var settings = Settings.shared
     
     let currentDirectionColor = Color(red: 1.0, green: 0.2, blue: 0.2)
     

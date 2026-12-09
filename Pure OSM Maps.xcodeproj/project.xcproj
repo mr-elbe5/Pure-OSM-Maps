@@ -69,7 +69,7 @@
             "Map/TileProvider.swift",
             "Map/TileRegion.swift",
             "Map/TileSource.swift",
-            "Settings/CommonSettings.swift",
+            "Settings/Settings.swift",
             "Track/DrawTrackpoint.swift",
             "Track/Track.swift",
             "Track/TrackRecorder.swift",
