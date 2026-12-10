@@ -22,7 +22,7 @@ class DrawTrackpoint{
     }
     
     func updateTrackpoint(offset: CGPoint){
-        let downScale = World.downScale(to: zoom)
+        let downScale = World.downScaleFromWorld(to: zoom)
         let mapPoint = CGPoint(x: World.worldX(trackpoint.coordinate.longitude) + offset.x/downScale, y: World.worldY(trackpoint.coordinate.latitude) + offset.y/downScale)
         trackpoint.coordinate = World.coordinate(worldX: mapPoint.x, worldY: mapPoint.y)
     }

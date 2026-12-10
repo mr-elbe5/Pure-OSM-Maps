@@ -28,34 +28,6 @@ struct World{
         World.scrollableWorldSize = CGSize(width: World.scrollWidthFactor*World.fullExtent, height: World.fullExtent)
     }
     
-    static func zoomFactor(at zoom: Int) -> Double{
-        pow(2.0, CGFloat(zoom))
-    }
-    
-    static func upScale(from zoom: Int) -> Double{
-        zoomFactor(at: maxZoom - zoom)
-    }
-    
-    static func downScale(to zoom: Int) -> Double{
-        zoomFactor(at: zoom - maxZoom)
-    }
-    
-    static func zoomLevelAtUpScale(scale: CGFloat) -> Int{
-        if scale == 0{
-            return maxZoom
-        }
-        return Int(floor(log2(scale)))
-    }
-    
-    static func zoomLevelAtDownScale(scale: CGFloat) -> Int{
-        maxZoom - zoomLevelAtUpScale(scale: 1.0/scale)
-    }
-    
-    static func scaledWorld(zoom: Int) -> CGRect{
-        let scale = downScale(to: zoom)
-        return CGRect(origin: CGPoint(x: 0, y: 0), size: CGSize(width: fullExtent*scale, height: fullExtent*scale))
-    }
-    
     static func latitudeDegreesForMeters(_ meters: CLLocationDistance) -> CLLocationDegrees{
         meters/equatorInMeters*360
     }
@@ -98,15 +70,35 @@ struct World{
         return CLLocationCoordinate2D(latitude: lat, longitude: lon)
     }
     
-    static func worldPoint(scaledX : Double, scaledY : Double, downScale: Double) -> CGPoint{
+    // scaling/zooming
+    
+    static func upScaleToWorld(from zoom: Int) -> Double{
+        pow(2.0, CGFloat(maxZoom - zoom))
+    }
+    
+    static func downScaleFromWorld(to zoom: Int) -> Double{
+        pow(2.0, CGFloat(zoom - maxZoom))
+    }
+    
+    static func zoomLevelAtUpScale(scale: CGFloat) -> Int{
+        if scale == 0{
+            return maxZoom
+        }
+        return Int(floor(log2(scale)))
+    }
+    
+    static func zoomLevelAtDownScale(_ downScale: CGFloat) -> Int{
+        if downScale == 0{
+            return maxZoom
+        }
+        return maxZoom - zoomLevelAtUpScale(scale: 1.0/downScale)
+    }
+
+    static func worldPointFromScaledPoint(scaledPoint: CGPoint, downScale: Double) -> CGPoint{
         if downScale == 0{
             return CGPoint()
         }
-        return CGPoint(x: scaledX/downScale, y: scaledY / downScale)
-    }
-    
-    static func worldPoint(scaledPoint: CGPoint, downScale: Double) -> CGPoint{
-        worldPoint(scaledX: scaledPoint.x, scaledY: scaledPoint.y, downScale: downScale)
+        return CGPoint(x: scaledPoint.x/downScale, y: scaledPoint.y/downScale)
     }
     
     static func worldRect(scaledX : Double, scaledY : Double, scaledWidth: Double, scaledHeight: Double, downScale: Double) -> CGRect{
@@ -120,8 +112,8 @@ struct World{
         worldRect(scaledX: scaledRect.origin.x, scaledY: scaledRect.origin.y, scaledWidth: scaledRect.size.width, scaledHeight: scaledRect.size.height, downScale: downScale)
     }
     
-    static func coordinate(scaledX : Double, scaledY : Double, downScale: Double) -> CLLocationCoordinate2D {
-        let mapPoint = worldPoint(scaledX: scaledX, scaledY: scaledY, downScale: downScale).normalizedPoint
+    static func coordinate(scaledPoint: CGPoint, downScale: Double) -> CLLocationCoordinate2D {
+        let mapPoint = worldPointFromScaledPoint(scaledPoint: scaledPoint, downScale: downScale).normalizedPoint
         return mapPoint.coordinate
     }
     
