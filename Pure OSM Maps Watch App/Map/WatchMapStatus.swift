@@ -134,32 +134,10 @@ typealias MapTileGrid = [MapTileRow]
                 if currentTile.zoom != zoom || currentTile.x != newTileX || currentTile.y != newTileY || currentTile.tileSource != Settings.shared.tileSource{
                     //print("changing tile")
                     let tile = MapTile(zoom: zoom, x: newTileX, y: newTileY, tileSource: Settings.shared.tileSource)
-                    TileProvider.shared.getTileImage(tile: tile){ success in
-                        if !success{
-                            self.tilesLoaded = false
-                            Logger.error("TileLayerView could not load tile \(tile.shortDescription)")
-                        }
-                    }
                     tileGrid[y][x] = tile
-                }
-                
-                for i in 0..<overlayGrids.count{
-                    let overlaySource = overlaySources[i]
-                    //print("overlay source is \(overlaySource.name)")
-                    let currentTile = overlayGrids[i][y][x]
-                    if currentTile.zoom != zoom || currentTile.x != newTileX || currentTile.y != newTileY || currentTile.tileSource != Settings.shared.tileSource{
-                        //print("changing overlay tile")
-                        let tile = MapTile(zoom: zoom, x: newTileX, y: newTileY, tileSource: overlaySource)
-                        TileProvider.shared.getTileImage(tile: tile){ success in
-                            if !success{
-                                self.tilesLoaded = false
-                                Logger.error("TileLayerView could not load overlay tile \(tile.shortDescription)")
-                            }
-                        }
-                        overlayGrids[i][y][x] = tile
-                    }
-                    else{
-                        overlayGrids[i][y][x] = MapTile.zero
+                    Task {
+                        guard let data = await TileProvider.shared.loadData(fileUrl: tile.fileUrl, tileUrl: tile.tileUrl) else { return }
+                        tileGrid[y][x].imageData = data
                     }
                 }
             }

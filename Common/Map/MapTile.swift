@@ -7,37 +7,40 @@
 import Foundation
 import OSLog
 
-class MapTile{
+struct MapTile: Identifiable{
     
-    static func getTile(data: TileData, tileSource: TileSource) -> MapTile{
-        let tile = MapTile(zoom: data.zoom, x: data.x, y: data.y, tileSource: tileSource)
-        //Logger.debug("get tile \(tile.shortDescription)")
-        if tile.fileExists, let fileData = FileManager.default.contents(atPath: tile.fileUrl.path){
-            tile.imageData = fileData
-        }
-        return tile
+    static let zero = MapTile(zoom: 0, x: 0, y: 0, tileSource: .defaultTileSource)
+    
+    static func tileSourcesChanged(){
+        assertTileDirectories()
     }
     
-    static var zero: MapTile = MapTile(zoom: 0, x: 0, y: 0, tileSource: TileSource(name: "", displayName: "", templateUrl: ""))
-
-    var x: Int
-    var y: Int
-    var zoom: Int
+    static func resetTileDirectories(){
+        FileManager.default.deleteFile(url: BasePaths.tileDirURL)
+        assertTileDirectories()
+    }
     
-    var tileSource: TileSource
+    static func assertTileDirectories(){
+        TileSources.shared.assertTileDirs()
+        OverlayTileSources.shared.assertTileDirs()
+    }
+    
+    static func deleteTiles(dirURL: URL){
+        let count = FileManager.default.deleteAllFiles(dirURL: dirURL)
+        Logger.info("MapTile \(count) tiles deleted")
+    }
+    
+    let id: UUID
+    
+    let x: Int
+    let y: Int
+    let zoom: Int
+    let tileSource: TileSource
     
     var imageData : Data? = nil
     
-    init(zoom: Int, x: Int, y: Int, tileSource: TileSource){
-        self.zoom = zoom
-        self.x = x
-        self.y = y
-        self.tileSource = tileSource
-    }
-    
-    var valid: Bool{
-        zoom >= 0 && zoom <= 18 && x >= 0 && y >= 0
-    }
+    var offsetX: CGFloat = 0.0
+    var offsetY: CGFloat = 0.0
     
     var fileUrl: URL{
         BasePaths.tileDirURL.appendingPathComponent(tileSource.name).appendingPathComponent("\(shortDescription).png")
@@ -47,24 +50,25 @@ class MapTile{
         FileManager.default.fileExists(atPath: fileUrl.path)
     }
     
+    var tileUrl: URL{
+        URL(string: tileSource.templateUrl.replacingOccurrences(of: "{z}", with: String(zoom)).replacingOccurrences(of: "{x}", with: String(x)).replacingOccurrences(of: "{y}", with: String(y)))!
+    }
+    
     var shortDescription : String{
         "\(zoom)-\(x)-\(y)"
     }
     
-    var rectInZoomedWorld : CGRect{
-        let origin = CGPoint(x: Double(x)*World.tileExtent , y: Double(y)*World.tileExtent)
-        return CGRect(origin: origin, size: World.tileSize)
+    init(zoom: Int, x: Int, y: Int, tileSource: TileSource){
+        id = UUID()
+        self.zoom = zoom
+        self.x = x
+        self.y = y
+        self.tileSource = tileSource
     }
     
-    var rectInWorld : CGRect{
-        let scale = World.upScaleToWorld(from: zoom)
-        let origin = CGPoint(x: Double(x)*World.tileExtent*scale , y: Double(y)*World.tileExtent*scale)
-        let scaledTileExtent = World.tileExtent/scale
-        return CGRect(origin: origin, size: CGSize(width: scaledTileExtent, height: scaledTileExtent))
-    }
-        
-    var tileUrl: URL{
-        URL(string: tileSource.templateUrl.replacingOccurrences(of: "{z}", with: String(zoom)).replacingOccurrences(of: "{x}", with: String(x)).replacingOccurrences(of: "{y}", with: String(y)))!
+    mutating func setOffset(offsetX: CGFloat, offsetY: CGFloat){
+        self.offsetX = offsetX
+        self.offsetY = offsetY
     }
     
 }

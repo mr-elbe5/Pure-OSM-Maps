@@ -94,7 +94,6 @@ struct Mobile_App: App {
                 MainView()
             }
             .onAppear(){
-                
             }
         }
         

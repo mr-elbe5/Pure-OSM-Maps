@@ -7,7 +7,7 @@
 import SwiftUI
 import OSLog
 
-class DrawTileData: Identifiable{
+class DrawTileData{
     
     var id: UUID = UUID()
     var drawRect: CGRect
@@ -28,9 +28,8 @@ class DrawTileData: Identifiable{
     
     func assertTileImage(){
         if tile.imageData == nil {
-            TileProvider.shared.loadTileImage(tile: tile){ success in
-                if success{
-                    self.complete = true
+            Task{
+                if await TileProvider.shared.loadData(fileUrl: tile.fileUrl, tileUrl: tile.tileUrl) != nil{ self.complete = true
                 }
             }
         }
@@ -63,12 +62,9 @@ extension DrawTileList{
             for y in Int(minTileY)...maxTileY{
                 drawRect = CGRect(x: Double(x)*tileExtent - scaledWorldViewRect.minX, y: Double(y)*tileExtent - scaledWorldViewRect.minY, width: tileExtent, height: tileExtent)
                 let tile = MapTile(zoom: zoom, x: x, y: y, tileSource: Settings.shared.tileSource)
-                TileProvider.shared.getTileImage(tile: tile){ success in
-                    if !success{
-                        Logger.error("loading tile failed")
-                    }
-                }
-                drawTileList.append(DrawTileData(drawRect: drawRect, tile: tile))
+                let drawTile = DrawTileData(drawRect: drawRect, tile: tile)
+                drawTile.assertTileImage()
+                drawTileList.append(drawTile)
             }
         }
         return drawTileList
@@ -97,3 +93,4 @@ extension DrawTileList{
     }
     
 }
+

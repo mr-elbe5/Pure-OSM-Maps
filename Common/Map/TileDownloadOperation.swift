@@ -24,8 +24,9 @@ class TileDownloadOperation : AsyncOperation, @unchecked Sendable {
     
     override func startExecution(){
         //debug("TileDownloadOperation starting download of \(tile.shortDescription)")
-        TileProvider.shared.loadTileImage(tile: tile){ success in
-            if success{
+        Task{
+            let request = URLRequest(url: tile.tileUrl, cachePolicy: .reloadIgnoringCacheData, timeoutInterval: 20.0)
+            if await TileProvider.shared.fetch(request: request) != nil {
                 DispatchQueue.main.async { [self] in
                     delegate?.downloadSucceeded()
                 }
@@ -39,6 +40,6 @@ class TileDownloadOperation : AsyncOperation, @unchecked Sendable {
             self.state = .isFinished
         }
     }
-    
 }
+
 

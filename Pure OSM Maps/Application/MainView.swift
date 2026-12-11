@@ -12,7 +12,16 @@ struct MainView: View {
     
     var body: some View {
         GeometryReader{ proxy in
+            if setMapSize(size: proxy.size){
+                MapView()
+            }
         }
+    }
+    
+    func setMapSize(size: CGSize) -> Bool{
+        MapStatus.shared.viewSize = size
+        MapStatus.shared.updateTiles()
+        return true
     }
         
 }
