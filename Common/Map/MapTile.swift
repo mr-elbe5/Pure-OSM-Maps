@@ -57,7 +57,7 @@ class MapTile{
     }
     
     var rectInWorld : CGRect{
-        let scale = World.upScale(from: zoom)
+        let scale = World.upScaleToWorld(from: zoom)
         let origin = CGPoint(x: Double(x)*World.tileExtent*scale , y: Double(y)*World.tileExtent*scale)
         let scaledTileExtent = World.tileExtent/scale
         return CGRect(origin: origin, size: CGSize(width: scaledTileExtent, height: scaledTileExtent))

@@ -31,7 +31,7 @@ typealias MapTileGrid = [MapTileRow]
     var currentLocationOffset: CGSize = .zero
     var zoom: Int = MapDefaults.startZoom
     
-    private var downScaleFromWorld = World.downScale(to: MapDefaults.startZoom)
+    private var downScaleFromWorld = World.downScaleFromWorld(to: MapDefaults.startZoom)
     private var scaledWorldCenterX = 0.0
     private var scaledWorldCenterY = 0.0
     
@@ -42,7 +42,7 @@ typealias MapTileGrid = [MapTileRow]
             let scaledCenter = World.scaledPoint(centerCoordinate, downScale: downScaleFromWorld)
             let topLeft = CGPoint(x: scaledCenter.x - screenSize.width/2, y: scaledCenter.y - screenSize.height/2)
             let bottomRight = CGPoint(x: scaledCenter.x + screenSize.width/2, y: scaledCenter.y + screenSize.height/2)
-            return CoordinateRegion(topLeft: World.coordinate(scaledX: topLeft.x, scaledY: topLeft.y, downScale: downScaleFromWorld), bottomRight: World.coordinate(scaledX: bottomRight.x, scaledY: bottomRight.y, downScale: downScaleFromWorld))
+            return CoordinateRegion(topLeft: World.coordinate(scaledPoint: topLeft, downScale: downScaleFromWorld), bottomRight: World.coordinate(scaledPoint: bottomRight, downScale: downScaleFromWorld))
         }
         return CoordinateRegion()
     }
@@ -98,7 +98,7 @@ typealias MapTileGrid = [MapTileRow]
     @discardableResult
     private func updateWorldValues() -> Bool{
         if let coordinate = centerCoordinate{
-            downScaleFromWorld = World.downScale(to: zoom)
+            downScaleFromWorld = World.downScaleFromWorld(to: zoom)
             scaledWorldCenterX = World.scaledX(coordinate.longitude, downScale: downScaleFromWorld)
             scaledWorldCenterY = World.scaledY(coordinate.latitude, downScale: downScaleFromWorld)
             return true
@@ -194,7 +194,7 @@ typealias MapTileGrid = [MapTileRow]
     func moveBy(offset: CGSize){
         scaledWorldCenterX -= offset.width
         scaledWorldCenterY -= offset.height
-        setCenterCoordinate(World.coordinate(scaledX: scaledWorldCenterX, scaledY: scaledWorldCenterY, downScale: downScaleFromWorld))
+        setCenterCoordinate(World.coordinate(scaledPoint: CGPoint(x: scaledWorldCenterX, y: scaledWorldCenterY), downScale: downScaleFromWorld))
         //print("moving to coordinate \(centerCoordinate)")
         updateCurrentLocationOffset()
         updateTiles()

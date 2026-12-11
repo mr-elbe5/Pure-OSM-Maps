@@ -45,7 +45,7 @@ class VisibleTrack: NSObject{
     }
     
     func addMapPoint(trackpoint: Mappoint) {
-        let scaledMapPoint = World.scaledPoint(trackpoint.coordinate, downScale: MapStatus.shared.scale)
+        let scaledMapPoint = World.scaledPoint(trackpoint.coordinate, downScale: MapStatus.shared.downScale)
         if let startPoint = startMapPoint{
             let pnt = CGPoint(x: scaledMapPoint.x - startPoint.x, y: scaledMapPoint.y - startPoint.y)
             points.append(pnt)

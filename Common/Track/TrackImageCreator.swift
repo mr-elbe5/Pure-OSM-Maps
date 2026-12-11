@@ -18,7 +18,7 @@ class TrackImageCreator{
         let size = CGSize(width: Track.previewSize, height: Track.previewSize)
         let boundingTrackRect = track.trackpoints.boundingMapRect!
         let zoom = World.getZoomToFit(worldRect: boundingTrackRect, scaledSize: size)
-        let downScale = World.downScale(to: zoom)
+        let downScale = World.downScaleFromWorld(to: zoom)
         let centerCoordinate = boundingTrackRect.centerCoordinate
         let centerPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
         let scaledWorldViewRect = CGRect(x: centerPoint.x - size.width/2, y: centerPoint.y - size.height/2, width: size.width, height: size.height)
