@@ -15,6 +15,7 @@ struct MainView: View {
             if setMapSize(size: proxy.size){
                 ZStack(alignment: .center){
                     MapView()
+                        .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 1.0))
                         .frame(width: proxy.size.width, height: proxy.size.height)
                         .clipped()
                     MapDragLayer()

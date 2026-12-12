@@ -18,12 +18,6 @@ struct MapView: View {
                         .frame(width: World.tileExtent, height: World.tileExtent)
                         .offset(x: tile.offsetX, y: tile.offsetY)
                 }
-                else{
-                    Image("gear.grey")
-                        .resizable()
-                        .frame(width: World.tileExtent, height: World.tileExtent)
-                        .offset(x: tile.offsetX, y: tile.offsetY)
-                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)

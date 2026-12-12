@@ -20,6 +20,12 @@ class MapStatus: Identifiable, Codable{
         }
     }
     
+    enum UpdateType: String{
+        case complete
+        case recycle
+        case offset
+    }
+    
     enum CodingKeys: String, CodingKey {
         case downScale
         case latitude
@@ -79,7 +85,11 @@ class MapStatus: Identifiable, Codable{
     }
     
     func updateTiles(){
-        print("center coordinate: \(centerCoordinate.asString)")
+        var updateType: UpdateType = .complete
+        if centerTile.tileSource == Settings.shared.tileSource && centerTile.zoom == zoom{
+            updateType = .recycle
+        }
+        //print("center coordinate: \(centerCoordinate.asString)")
         let scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
         let centerTileLeft = scaledCenterPoint.x - World.tileExtent/2
         let centerTileTop = scaledCenterPoint.y - World.tileExtent/2
@@ -87,46 +97,55 @@ class MapStatus: Identifiable, Codable{
         let centerY = Int(floor(centerTileTop / World.tileExtent))
         let tileOffsetX = (Double(centerX)*World.tileExtent - scaledCenterPoint.x + World.tileExtent/2)
         let tileOffsetY = (Double(centerY)*World.tileExtent - scaledCenterPoint.y + World.tileExtent/2)
-        var keepCenterTile = false
         var offsetDiff: CGSize = .zero
-        if centerTile.zoom == zoom && centerTile.x == centerX && centerTile.y == centerY && centerTile.tileSource == Settings.shared.tileSource{
-            print("keeping center tile: \(centerTile.shortDescription)")
-            keepCenterTile = true
+        if updateType == .recycle && centerTile.x == centerX && centerTile.y == centerY{
+            updateType = .offset
             offsetDiff = CGSize(width: tileOffsetX - centerTile.offsetX, height: tileOffsetY - centerTile.offsetY)
         }
         else{
             centerTile = MapTile(zoom: zoom, x: centerX, y: centerY, tileSource: Settings.shared.tileSource)
-            print("new center tile: \(centerTile.shortDescription)")
+        }
+        if updateType != .offset{
+            print("update type: \(updateType.rawValue)")
         }
         centerTile.setOffset(offsetX: tileOffsetX, offsetY: tileOffsetY)
-        print("center tile offsets: \(centerTile.offsetX),\(centerTile.offsetY)")
-        if keepCenterTile{
+        //print("center tile offsets: \(centerTile.offsetX),\(centerTile.offsetY)")
+        switch updateType{
+        case .complete:
+            let tiles = getTiles(tileSource: Settings.shared.tileSource, recycle: false)
+            MapViewTiles.shared.tiles = tiles
+            MapViewTiles.shared.loadTileImages()
+        case .recycle:
+            let tiles = getTiles(tileSource: Settings.shared.tileSource, recycle: true)
+            MapViewTiles.shared.tiles = tiles
+            MapViewTiles.shared.loadTileImages()
+        case .offset:
             for i in 0..<MapViewTiles.shared.tiles.count{
                 MapViewTiles.shared.tiles[i].changeOffset(by: offsetDiff)
             }
         }
-        else{
-            let tiles = getTiles(tileSource: Settings.shared.tileSource)
-            MapViewTiles.shared.tiles = tiles
-            MapViewTiles.shared.loadTileImages()
-        }
     }
     
-    private func getTiles(tileSource: TileSource) -> MapTileList{
+    private func getTiles(tileSource: TileSource, recycle: Bool) -> MapTileList{
         var list = MapTileList()
-        print("view size: \(viewSize.width),\(viewSize.height)")
-        let xextra = Int(floor(viewSize.width / World.tileExtent / 2)) + 1
-        let yextra = Int(floor(viewSize.height / World.tileExtent / 2)) + 1
-        print("extras: \(xextra),\(yextra)")
-        let offsetX = centerTile.offsetX - World.tileExtent*CGFloat(xextra)
-        let offsetY = centerTile.offsetY - World.tileExtent*CGFloat(yextra)
-        print("center offset: \(offsetX),\(offsetY)")
+        //print("view size: \(viewSize.width),\(viewSize.height)")
+        let xextra = Int(floor(viewSize.width / World.tileExtent / 2)) + 2
+        let yextra = Int(floor(viewSize.height / World.tileExtent / 2)) + 2
+        //print("extras: \(xextra),\(yextra)")
         for y in -yextra..<yextra + 1 {
             for x in -xextra..<xextra + 1 {
-                var tile = MapTile(zoom: zoom, x: centerTile.x + x, y: centerTile.y + y, tileSource: tileSource)
-                tile.setOffset(offsetX: centerTile.offsetX + CGFloat(x)*World.tileExtent, offsetY: centerTile.offsetY + CGFloat(y)*World.tileExtent)
-                print("tile offset: \(tile.offsetX),\(tile.offsetY)")
-                list.append(tile)
+                let tileX = centerTile.x + x
+                let tileY = centerTile.y + y
+                var tile: MapTile? = nil
+                if recycle, let oldTile = MapViewTiles.shared.tiles.getTileByCoordinate(x: tileX, y: tileY){
+                    tile = oldTile
+                }
+                else{
+                    tile = MapTile(zoom: zoom, x: centerTile.x + x, y: centerTile.y + y, tileSource: tileSource)
+                }
+                tile!.setOffset(offsetX: centerTile.offsetX + CGFloat(x)*World.tileExtent, offsetY: centerTile.offsetY + CGFloat(y)*World.tileExtent)
+                //print("tile offset: \(tile!.offsetX),\(tile!.offsetY)")
+                list.append(tile!)
             }
         }
         return list

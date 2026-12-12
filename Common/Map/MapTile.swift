@@ -76,6 +76,23 @@ struct MapTile: Identifiable{
         self.offsetY += delta.height
     }
     
+    func equalsByCoordinates(x: Int, y: Int) -> Bool{
+        return self.x == x && self.y == y
+    }
+    
 }
 
 typealias MapTileList = [MapTile]
+
+extension MapTileList{
+    
+    func getTileByCoordinate(x: Int, y: Int) -> MapTile?{
+        for i in 0..<count{
+            if self[i].equalsByCoordinates(x: x, y: y){
+                return self[i]
+            }
+        }
+        return nil
+    }
+    
+}
