@@ -71,6 +71,11 @@ struct MapTile: Identifiable{
         self.offsetY = offsetY
     }
     
+    mutating func changeOffset(by delta: CGSize){
+        self.offsetX += delta.width
+        self.offsetY += delta.height
+    }
+    
 }
 
 typealias MapTileList = [MapTile]

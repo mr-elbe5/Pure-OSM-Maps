@@ -13,14 +13,20 @@ struct MainView: View {
     var body: some View {
         GeometryReader{ proxy in
             if setMapSize(size: proxy.size){
-                MapView()
+                ZStack(alignment: .center){
+                    MapView()
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .clipped()
+                    MapDragLayer()
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                }
             }
         }
     }
     
     func setMapSize(size: CGSize) -> Bool{
-        MapStatus.shared.viewSize = size
-        MapStatus.shared.updateTiles()
+        print("proxy size: \(size.width),\(size.height)")
+        MapStatus.shared.updateViewSize(size)
         return true
     }
         

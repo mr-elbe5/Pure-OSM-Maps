@@ -19,10 +19,6 @@ class MobileApp: NSObject, UIApplicationDelegate {
         Settings.shared.assertInitialTileDir()
         MapStatus.load()
         AppData.load()
-        
-        LocationService.shared.start()
-        LocationService.shared.delegate = LocationStatus.shared
-        WatchConnector.shared.start()
     }
     
     func applicationWillTerminate(_ application: UIApplication) {
@@ -94,6 +90,9 @@ struct Mobile_App: App {
                 MainView()
             }
             .onAppear(){
+                LocationService.shared.start()
+                LocationService.shared.delegate = LocationStatus.shared
+                //WatchConnector.shared.start()
             }
         }
         

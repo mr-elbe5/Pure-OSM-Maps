@@ -12,6 +12,7 @@
     ],
   },
   "files": [
+    { "path": "Pure-OSM-Maps-Info.plist" },
     {
       "kind": "folder",
       "path": "Common",
@@ -119,10 +120,11 @@
         "DEVELOPMENT_TEAM": "5UG99476V8",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Pure-OSM-Maps-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Pure OSM Maps",
         "INFOPLIST_KEY_LSApplicationCategoryType": "public.app-category.navigation",
-        "INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription": "",
-        "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "",
+        "INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription": "Needed for recording tracks in the background",
+        "INFOPLIST_KEY_NSLocationWhenInUseUsageDescription": "Needed for location updates",
         "INFOPLIST_KEY_UIApplicationSceneManifest_Generation": "YES",
         "INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents": "YES",
         "INFOPLIST_KEY_UILaunchScreen_Generation": "YES",

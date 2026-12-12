@@ -26,15 +26,15 @@ class MapStatus: Identifiable, Codable{
         case longitude
     }
     
-    var downScale : CGFloat = World.downScaleFromWorld(to: MapDefaults.startZoom)
-    var zoom: Int{
+    private var downScale : CGFloat = World.downScaleFromWorld(to: MapDefaults.startZoom)
+    private var zoom: Int{
         World.zoomLevelAtDownScale(downScale)
     }
-    var centerCoordinate: CLLocationCoordinate2D = MapDefaults.startLocation.coordinate
-    var viewSize: CGSize = .zero
-    var centerTile: MapTile = .zero
+    private var centerCoordinate: CLLocationCoordinate2D = MapDefaults.startLocation.coordinate
+    private var viewSize: CGSize = .zero
+    private var centerTile: MapTile = .zero
     
-    var scaledWorldCenterPoint: CGPoint{
+    private var scaledWorldCenterPoint: CGPoint{
         World.scaledPoint(centerCoordinate, downScale: downScale)
     }
 
@@ -62,33 +62,70 @@ class MapStatus: Identifiable, Codable{
         try container.encode(centerCoordinate.longitude, forKey: .longitude)
     }
     
+    func getDownScale() -> CGFloat{
+        downScale
+    }
+    
     func getCenterCoordinate() -> CLLocationCoordinate2D{
         centerCoordinate
     }
     
+    func updateViewSize(_ size: CGSize){
+        if size.equalTo(.zero) || size.equalTo(viewSize){
+            return
+        }
+        viewSize = size
+        updateTiles()
+    }
+    
     func updateTiles(){
+        print("center coordinate: \(centerCoordinate.asString)")
         let scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
         let centerTileLeft = scaledCenterPoint.x - World.tileExtent/2
         let centerTileTop = scaledCenterPoint.y - World.tileExtent/2
-        centerTile = MapTile(zoom: zoom, x: Int(floor(centerTileLeft / World.tileExtent)), y: Int(floor(centerTileTop / World.tileExtent)), tileSource: Settings.shared.tileSource)
-        let tileOffsetX = (Double(centerTile.x)*World.tileExtent - scaledCenterPoint.x + World.tileExtent/2)
-        let tileOffsetY = (Double(centerTile.y)*World.tileExtent - scaledCenterPoint.y + World.tileExtent/2)
+        let centerX = Int(floor(centerTileLeft / World.tileExtent))
+        let centerY = Int(floor(centerTileTop / World.tileExtent))
+        let tileOffsetX = (Double(centerX)*World.tileExtent - scaledCenterPoint.x + World.tileExtent/2)
+        let tileOffsetY = (Double(centerY)*World.tileExtent - scaledCenterPoint.y + World.tileExtent/2)
+        var keepCenterTile = false
+        var offsetDiff: CGSize = .zero
+        if centerTile.zoom == zoom && centerTile.x == centerX && centerTile.y == centerY && centerTile.tileSource == Settings.shared.tileSource{
+            print("keeping center tile: \(centerTile.shortDescription)")
+            keepCenterTile = true
+            offsetDiff = CGSize(width: tileOffsetX - centerTile.offsetX, height: tileOffsetY - centerTile.offsetY)
+        }
+        else{
+            centerTile = MapTile(zoom: zoom, x: centerX, y: centerY, tileSource: Settings.shared.tileSource)
+            print("new center tile: \(centerTile.shortDescription)")
+        }
         centerTile.setOffset(offsetX: tileOffsetX, offsetY: tileOffsetY)
-        let tiles = getTiles(tileSource: Settings.shared.tileSource)
-        MapViewTiles.shared.tiles = tiles
-        MapViewTiles.shared.loadTileImages()
+        print("center tile offsets: \(centerTile.offsetX),\(centerTile.offsetY)")
+        if keepCenterTile{
+            for i in 0..<MapViewTiles.shared.tiles.count{
+                MapViewTiles.shared.tiles[i].changeOffset(by: offsetDiff)
+            }
+        }
+        else{
+            let tiles = getTiles(tileSource: Settings.shared.tileSource)
+            MapViewTiles.shared.tiles = tiles
+            MapViewTiles.shared.loadTileImages()
+        }
     }
     
     private func getTiles(tileSource: TileSource) -> MapTileList{
         var list = MapTileList()
+        print("view size: \(viewSize.width),\(viewSize.height)")
         let xextra = Int(floor(viewSize.width / World.tileExtent / 2)) + 1
-        let yextra = Int(floor(viewSize.height - World.tileExtent / 2)) + 1
-        var offsetX = centerTile.offsetX - World.tileExtent*CGFloat(xextra)
-        var offsetY = centerTile.offsetY - World.tileExtent*CGFloat(yextra)
+        let yextra = Int(floor(viewSize.height / World.tileExtent / 2)) + 1
+        print("extras: \(xextra),\(yextra)")
+        let offsetX = centerTile.offsetX - World.tileExtent*CGFloat(xextra)
+        let offsetY = centerTile.offsetY - World.tileExtent*CGFloat(yextra)
+        print("center offset: \(offsetX),\(offsetY)")
         for y in -yextra..<yextra + 1 {
             for x in -xextra..<xextra + 1 {
-                var tile = MapTile(zoom: zoom, x: x, y: y, tileSource: tileSource)
-                tile.setOffset(offsetX: centerTile.offsetX + CGFloat(xextra)*World.tileExtent, offsetY: centerTile.offsetY + CGFloat(yextra)*World.tileExtent)
+                var tile = MapTile(zoom: zoom, x: centerTile.x + x, y: centerTile.y + y, tileSource: tileSource)
+                tile.setOffset(offsetX: centerTile.offsetX + CGFloat(x)*World.tileExtent, offsetY: centerTile.offsetY + CGFloat(y)*World.tileExtent)
+                print("tile offset: \(tile.offsetX),\(tile.offsetY)")
                 list.append(tile)
             }
         }
@@ -125,6 +162,18 @@ class MapStatus: Identifiable, Codable{
         updateTiles()
     }
         
+    func getScreenPoints(_ mappoints: [Mappoint], size: CGSize) -> [CGPoint]{
+        var points = [CGPoint]()
+        let scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
+        let originX: Double = scaledCenterPoint.x - size.width/2.0
+        let originY: Double = scaledCenterPoint.y - size.height/2.0
+        for point in mappoints{
+            let pnt = World.scaledPoint(point.coordinate, downScale: downScale)
+            let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
+            points.append(cgpnt)
+        }
+        return points
+    }
     
     func save(){
         StatusManager.shared.saveCodable(key: MapStatus.storeKey, value: self)
