@@ -10,7 +10,6 @@ struct MapView: View {
     
     @State var settings = Settings.shared
     @State var mapStatus = WatchMapStatus.shared
-    @State var overlaySources: OverlayTileSources = Settings.shared.overlayTileSources
     
     var body: some View {
         ZStack(alignment: .center){

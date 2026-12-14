@@ -10,7 +10,7 @@ import OSLog
 class MobileApp: NSObject, UIApplicationDelegate {
     
     override init(){
-        Logger.debug("Scene will connect")
+        Logger.debug("App init")
         BasePaths.initializeDirs()
         MapDefaults.startZoom = 14
         TileSources.load()
@@ -29,34 +29,48 @@ class MobileApp: NSObject, UIApplicationDelegate {
         }
     }
     
-    func applicationDidFinishLaunching() {
-        Logger.error("app did finish launching")
-        assertLocationService()
-    }
+}
 
-    func applicationDidBecomeActive(){
-        Logger.debug("app did become active")
-        LocationService.shared.start()
-    }
+@main
+struct Mobile_App: App {
     
-    func applicationWillResignActive(){
-        Logger.debug("app will resign active")
-        TileSources.shared.save()
-        OverlayTileSources.shared.save()
-        Settings.shared.save()
-        MapStatus.shared.save()
-        AppData.shared.save()
-        pauseLocationServiceIfNotRecording()
-    }
+    @UIApplicationDelegateAdaptor var appDelegate: MobileApp
     
-    func applicationDidEnterBackground() {
-        Logger.debug("app did enter background")
-        pauseLocationServiceIfNotRecording()
-    }
+    @Environment(\.scenePhase) private var scenePhase
     
-    func applicationWillEnterForeground() {
-        Logger.debug("app will enter foreground")
-        assertLocationService()
+    @State var watchConnector = WatchConnector.shared
+    var body: some Scene {
+        WindowGroup {
+            NavigationStack() {
+                MainView()
+            }
+            .onAppear(){
+                LocationService.shared.start()
+                LocationService.shared.delegate = LocationStatus.shared
+                //WatchConnector.shared.start()
+            }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            switch phase {
+            case .inactive:
+                Logger.debug("inactive")
+                break
+            case .background:
+                Logger.debug("background")
+                TileSources.shared.save()
+                OverlayTileSources.shared.save()
+                Settings.shared.save()
+                MapStatus.shared.save()
+                AppData.shared.save()
+                pauseLocationServiceIfNotRecording()
+            case .active:
+                Logger.debug("active")
+                assertLocationService()
+            @unknown default:
+                break
+            }
+        }
+        
     }
     
     private func assertLocationService(){
@@ -75,26 +89,5 @@ class MobileApp: NSObject, UIApplicationDelegate {
             LocationService.shared.stop()
         }
     }
-
-}
-
-@main
-struct Mobile_App: App {
     
-    @UIApplicationDelegateAdaptor var appDelegate: MobileApp
-    
-    @State var watchConnector = WatchConnector.shared
-    var body: some Scene {
-        WindowGroup {
-            NavigationStack() {
-                MainView()
-            }
-            .onAppear(){
-                LocationService.shared.start()
-                LocationService.shared.delegate = LocationStatus.shared
-                //WatchConnector.shared.start()
-            }
-        }
-        
-    }
 }

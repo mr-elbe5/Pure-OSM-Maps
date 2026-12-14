@@ -24,6 +24,8 @@ import OSLog
     
     enum CodingKeys: String, CodingKey {
         case tileSource
+        case overlayTileSource1
+        case overlayTileSource2
         case showOverlay
         case followLocation
         case showDirection
@@ -42,25 +44,11 @@ import OSLog
     }
     
     var tileSource: TileSource = TileSource.defaultTileSource
-    var overlayTileSources: [OverlayTileSource]{
-        OverlayTileSources.shared.filter { $0.active }.sorted()
-    }
+    var overlayTileSource1: OverlayTileSource? = nil
+    var overlayTileSource2: OverlayTileSource? = nil
     var showOverlay: Bool = false
-    
     var hasOverlay: Bool{
-        !overlayTileSources.isEmpty
-    }
-    
-    var tileDirURL: URL{
-        tileSource.tileDirURL
-    }
-    
-    var overlayTileDirURLs: Array<URL>{
-        var urls = Array<URL>()
-        for source in overlayTileSources{
-            urls.append(source.tileDirURL)
-        }
-        return urls
+        overlayTileSource1 != nil || overlayTileSource2 != nil
     }
     
     var followLocation : Bool = false
@@ -90,6 +78,12 @@ import OSLog
         if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .tileSource){
             tileSource = TileSources.shared.first(where: { $0.name == tileSourceString }) ?? TileSource.defaultTileSource
         }
+        if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .overlayTileSource1){
+            overlayTileSource1 = OverlayTileSources.shared.first(where: { $0.name == tileSourceString })
+        }
+        if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .overlayTileSource2){
+            overlayTileSource2 = OverlayTileSources.shared.first(where: { $0.name == tileSourceString })
+        }
         showOverlay = try values.decodeIfPresent(Bool.self, forKey: .showOverlay) ?? false
         followLocation = try values.decodeIfPresent(Bool.self, forKey: .followLocation) ?? false
         if let dist = try values.decodeIfPresent(String.self, forKey: .distanceFilter){
@@ -107,11 +101,18 @@ import OSLog
         showCurrentLocation = try values.decodeIfPresent(Bool.self, forKey: .showCurrentLocation) ?? true
         showHeartRate = try values.decodeIfPresent(Bool.self, forKey: .showHeartRate) ?? true
 #endif
+        overlayTileSource1 = OverlayTileSource.hikingTrailsSource
     }
     
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tileSource.name, forKey: .tileSource)
+        if let overlayTileSource = overlayTileSource1{
+            try container.encode(overlayTileSource.name, forKey: .overlayTileSource1)
+        }
+        if let overlayTileSource = overlayTileSource2{
+            try container.encode(overlayTileSource.name, forKey: .overlayTileSource2)
+        }
         try container.encode(showOverlay, forKey: .showOverlay)
         try container.encode(followLocation, forKey: .followLocation)
         try container.encode(showDirection, forKey: .showDirection)
@@ -132,11 +133,11 @@ import OSLog
     }
     
     func assertInitialTileDir(){
-        FileManager.default.assertDirectory(url: tileDirURL)
+        FileManager.default.assertDirectory(url: tileSource.tileDirURL)
         let names = FileManager.default.listAllFiles(dirPath: BasePaths.tileDirURL.path())
         for name in names{
             if name.hasSuffix(".png"){
-                FileManager.default.moveFile(fromURL: BasePaths.tileDirURL.appendingPathComponent(name), toURL: tileDirURL.appendingPathComponent(name))
+                FileManager.default.moveFile(fromURL: BasePaths.tileDirURL.appendingPathComponent(name), toURL: tileSource.tileDirURL.appendingPathComponent(name))
                 Logger.info("moved file \(name)")
             }
         }

@@ -30,8 +30,6 @@ struct MapTile: Identifiable{
         Logger.info("MapTile \(count) tiles deleted")
     }
     
-    let id: UUID
-    
     let x: Int
     let y: Int
     let zoom: Int
@@ -41,6 +39,8 @@ struct MapTile: Identifiable{
     
     var offsetX: CGFloat = 0.0
     var offsetY: CGFloat = 0.0
+    
+    var id: String { "\(tileSource.name)-\(zoom)-\(x)-\(y)" }
     
     var fileUrl: URL{
         BasePaths.tileDirURL.appendingPathComponent(tileSource.name).appendingPathComponent("\(shortDescription).png")
@@ -59,7 +59,6 @@ struct MapTile: Identifiable{
     }
     
     init(zoom: Int, x: Int, y: Int, tileSource: TileSource){
-        id = UUID()
         self.zoom = zoom
         self.x = x
         self.y = y
@@ -82,17 +81,26 @@ struct MapTile: Identifiable{
     
 }
 
-typealias MapTileList = [MapTile]
+struct MapTileList{
+    
+    var tileSource: TileSource
+    var tiles: [MapTile] = []
+    
+}
 
 extension MapTileList{
     
     func getTileByCoordinate(x: Int, y: Int) -> MapTile?{
-        for i in 0..<count{
-            if self[i].equalsByCoordinates(x: x, y: y){
-                return self[i]
+        for i in 0..<tiles.count{
+            if tiles[i].equalsByCoordinates(x: x, y: y){
+                return tiles[i]
             }
         }
         return nil
     }
     
 }
+
+typealias MapTileLists = [MapTileList]
+
+

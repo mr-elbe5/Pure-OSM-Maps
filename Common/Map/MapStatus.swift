@@ -113,21 +113,59 @@ class MapStatus: Identifiable, Codable{
         switch updateType{
         case .complete:
             let tiles = getTiles(tileSource: Settings.shared.tileSource, recycle: false)
-            MapViewTiles.shared.tiles = tiles
+            MapViewTiles.shared.mapTiles = tiles
+            if let overlaySource = Settings.shared.overlayTileSource1{
+                let tiles = getTiles(tileSource: overlaySource, recycle: false)
+                MapViewTiles.shared.overlayTiles1 = tiles
+            }
+            else{
+                MapViewTiles.shared.overlayTiles1 = nil
+            }
+            if let overlaySource = Settings.shared.overlayTileSource2{
+                let tiles = getTiles(tileSource: overlaySource, recycle: false)
+                MapViewTiles.shared.overlayTiles2 = tiles
+            }
+            else{
+                MapViewTiles.shared.overlayTiles2 = nil
+            }
             MapViewTiles.shared.loadTileImages()
         case .recycle:
             let tiles = getTiles(tileSource: Settings.shared.tileSource, recycle: true)
-            MapViewTiles.shared.tiles = tiles
+            MapViewTiles.shared.mapTiles = tiles
+            if let overlaySource = Settings.shared.overlayTileSource1{
+                let tiles = getTiles(tileSource: overlaySource, recycle: true)
+                MapViewTiles.shared.overlayTiles1 = tiles
+            }
+            else{
+                MapViewTiles.shared.overlayTiles1 = nil
+            }
+            if let overlaySource = Settings.shared.overlayTileSource2{
+                let tiles = getTiles(tileSource: overlaySource, recycle: true)
+                MapViewTiles.shared.overlayTiles2 = tiles
+            }
+            else{
+                MapViewTiles.shared.overlayTiles1 = nil
+            }
             MapViewTiles.shared.loadTileImages()
         case .offset:
-            for i in 0..<MapViewTiles.shared.tiles.count{
-                MapViewTiles.shared.tiles[i].changeOffset(by: offsetDiff)
+            for i in 0..<MapViewTiles.shared.mapTiles.tiles.count{
+                MapViewTiles.shared.mapTiles.tiles[i].changeOffset(by: offsetDiff)
+            }
+            if MapViewTiles.shared.overlayTiles1 != nil{
+                for i in 0..<MapViewTiles.shared.overlayTiles1!.tiles.count{
+                    MapViewTiles.shared.overlayTiles1!.tiles[i].changeOffset(by: offsetDiff)
+                }
+            }
+            if MapViewTiles.shared.overlayTiles2 != nil{
+                for i in 0..<MapViewTiles.shared.overlayTiles2!.tiles.count{
+                    MapViewTiles.shared.overlayTiles2!.tiles[i].changeOffset(by: offsetDiff)
+                }
             }
         }
     }
     
     private func getTiles(tileSource: TileSource, recycle: Bool) -> MapTileList{
-        var list = MapTileList()
+        var list = MapTileList(tileSource: tileSource)
         //print("view size: \(viewSize.width),\(viewSize.height)")
         let xextra = Int(floor(viewSize.width / World.tileExtent / 2)) + 2
         let yextra = Int(floor(viewSize.height / World.tileExtent / 2)) + 2
@@ -137,7 +175,7 @@ class MapStatus: Identifiable, Codable{
                 let tileX = centerTile.x + x
                 let tileY = centerTile.y + y
                 var tile: MapTile? = nil
-                if recycle, let oldTile = MapViewTiles.shared.tiles.getTileByCoordinate(x: tileX, y: tileY){
+                if recycle, let oldTile = MapViewTiles.shared.mapTiles.getTileByCoordinate(x: tileX, y: tileY){
                     tile = oldTile
                 }
                 else{
@@ -145,7 +183,7 @@ class MapStatus: Identifiable, Codable{
                 }
                 tile!.setOffset(offsetX: centerTile.offsetX + CGFloat(x)*World.tileExtent, offsetY: centerTile.offsetY + CGFloat(y)*World.tileExtent)
                 //print("tile offset: \(tile!.offsetX),\(tile!.offsetY)")
-                list.append(tile!)
+                list.tiles.append(tile!)
             }
         }
         return list

@@ -27,10 +27,13 @@ class TileProvider{
     
     nonisolated func fetch(request: URLRequest, tries: Int = 1) async -> Data? {
         do {
+            print("loading tile from \(request.url!)")
             let (data, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse {
                 if http.statusCode == 200 { return data }
-                if (400..<500).contains(http.statusCode) { return nil }
+                if (400..<500).contains(http.statusCode) {
+                    print("loading tile from \(request.url!) failed: \(http.statusCode)")
+                    return nil }
             }
         } catch let error as URLError where error.code == .cancelled {
             return nil

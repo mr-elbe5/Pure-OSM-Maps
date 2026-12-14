@@ -72,7 +72,7 @@ typealias MapTileGrid = [MapTileRow]
     
     func setupOverlayGrids(){
         overlayGrids.removeAll()
-        for _ in 0..<Settings.shared.overlayTileSources.count{
+        /*for _ in 0..<Settings.shared.overlayTileSources.count{
             var grid = MapTileGrid()
             for _ in 0..<gridHeight {
                 var overlayRow = MapTileRow()
@@ -82,7 +82,7 @@ typealias MapTileGrid = [MapTileRow]
                 grid.append(overlayRow)
             }
             overlayGrids.append(grid)
-        }
+        }*/
     }
     
     func setCenterCoordinate(_ coordinate: CLLocationCoordinate2D){
@@ -122,10 +122,10 @@ typealias MapTileGrid = [MapTileRow]
     private func updateTileGrid(){
         //print("update grid")
         tilesLoaded = true
-        let overlaySources = Settings.shared.overlayTileSources
+        /*let overlaySources = Settings.shared.overlayTileSources
         if overlaySources.count != overlayGrids.count{
             setupOverlayGrids()
-        }
+        }*/
         for y in 0..<gridHeight {
             for x in 0..<gridWidth {
                 let currentTile = tileGrid[y][x]
