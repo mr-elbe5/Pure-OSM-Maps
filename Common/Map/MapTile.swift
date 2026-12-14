@@ -81,22 +81,24 @@ struct MapTile: Identifiable{
     
 }
 
-struct MapTileList{
+extension MapViewTiles {
     
-    var tileSource: TileSource
-    var tiles: [MapTile] = []
+    struct Layer: Identifiable {
+        var id: String { tileSource.name }
+        let tileSource: TileSource
+        var opacity: Double = 1.0
+        var isVisible = true
+        var tiles: MapTileList = []
+    }
     
 }
+
+typealias MapTileList = [MapTile]
 
 extension MapTileList{
     
     func getTileByCoordinate(x: Int, y: Int) -> MapTile?{
-        for i in 0..<tiles.count{
-            if tiles[i].equalsByCoordinates(x: x, y: y){
-                return tiles[i]
-            }
-        }
-        return nil
+        self.first(where: {$0.equalsByCoordinates(x: x, y: y)})
     }
     
 }

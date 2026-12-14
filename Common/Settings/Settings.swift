@@ -24,8 +24,7 @@ import OSLog
     
     enum CodingKeys: String, CodingKey {
         case tileSource
-        case overlayTileSource1
-        case overlayTileSource2
+        case overlayTileSources
         case showOverlay
         case followLocation
         case showDirection
@@ -44,11 +43,10 @@ import OSLog
     }
     
     var tileSource: TileSource = TileSource.defaultTileSource
-    var overlayTileSource1: OverlayTileSource? = nil
-    var overlayTileSource2: OverlayTileSource? = nil
+    var overlayTileSources: [OverlayTileSource] = []
     var showOverlay: Bool = false
     var hasOverlay: Bool{
-        overlayTileSource1 != nil || overlayTileSource2 != nil
+        !overlayTileSources.isEmpty
     }
     
     var followLocation : Bool = false
@@ -78,13 +76,13 @@ import OSLog
         if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .tileSource){
             tileSource = TileSources.shared.first(where: { $0.name == tileSourceString }) ?? TileSource.defaultTileSource
         }
-        if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .overlayTileSource1){
-            overlayTileSource1 = OverlayTileSources.shared.first(where: { $0.name == tileSourceString })
+        let overlayNames: [String] = try values.decodeIfPresent([String].self, forKey: .overlayTileSources) ?? []
+        for overlayName in overlayNames {
+            if let overlaySource = OverlayTileSources.shared.first(where: {$0.name == overlayName}){
+                overlayTileSources.append(overlaySource)
+            }
         }
-        if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .overlayTileSource2){
-            overlayTileSource2 = OverlayTileSources.shared.first(where: { $0.name == tileSourceString })
-        }
-        showOverlay = try values.decodeIfPresent(Bool.self, forKey: .showOverlay) ?? false
+        showOverlay = try values.decodeIfPresent(Bool.self, forKey: .showOverlay) ?? true
         followLocation = try values.decodeIfPresent(Bool.self, forKey: .followLocation) ?? false
         if let dist = try values.decodeIfPresent(String.self, forKey: .distanceFilter){
             distanceFilter = LocationDistance(rawValue: dist) ?? .tight
@@ -101,18 +99,16 @@ import OSLog
         showCurrentLocation = try values.decodeIfPresent(Bool.self, forKey: .showCurrentLocation) ?? true
         showHeartRate = try values.decodeIfPresent(Bool.self, forKey: .showHeartRate) ?? true
 #endif
-        overlayTileSource1 = OverlayTileSource.hikingTrailsSource
     }
     
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(tileSource.name, forKey: .tileSource)
-        if let overlayTileSource = overlayTileSource1{
-            try container.encode(overlayTileSource.name, forKey: .overlayTileSource1)
+        var overlayNames: [String] = []
+        for overlaySource in overlayTileSources {
+            overlayNames.append(overlaySource.name)
         }
-        if let overlayTileSource = overlayTileSource2{
-            try container.encode(overlayTileSource.name, forKey: .overlayTileSource2)
-        }
+        try container.encode(overlayNames, forKey: .overlayTileSources)
         try container.encode(showOverlay, forKey: .showOverlay)
         try container.encode(followLocation, forKey: .followLocation)
         try container.encode(showDirection, forKey: .showDirection)

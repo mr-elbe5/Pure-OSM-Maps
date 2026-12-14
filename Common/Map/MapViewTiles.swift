@@ -12,63 +12,26 @@ import OSLog
     
     static var shared = MapViewTiles()
     
-    var mapTiles: MapTileList = MapTileList(tileSource: Settings.shared.tileSource, tiles: [])
-    var overlayTiles1: MapTileList? = nil
-    var overlayTiles2: MapTileList? = nil
-    
-    init(){
-    }
-    
+    var layers: [Layer] = []
     private var loading: Set<String> = []
     
     func loadTileImages() {
-        for tile in mapTiles.tiles where tile.imageData == nil {
-            let id = tile.id
-            loading.insert(id)
-            let fileUrl = tile.fileUrl
-            let tileUrl = tile.tileUrl
-            Task {
-                defer { loading.remove(id) }
-                print("loading map tile \(tile.shortDescription)")
-                guard let data = await TileProvider.shared.loadData(fileUrl: fileUrl, tileUrl: tileUrl) else { return }
-                if let index = mapTiles.tiles.firstIndex(where: { $0.id == id }) {
-                    mapTiles.tiles[index].imageData = data
-                }
-            }
-        }
-        if overlayTiles1 != nil{
-            for tile in overlayTiles1!.tiles where tile.imageData == nil {
-                let id = tile.id
-                loading.insert(id)
+        for layer in layers where layer.isVisible {
+            for tile in layer.tiles where tile.imageData == nil && !loading.contains(tile.id) {
+                let layerId = layer.id
+                let tileId = tile.id
                 let fileUrl = tile.fileUrl
                 let tileUrl = tile.tileUrl
+                loading.insert(tileId)
                 Task {
-                    defer { loading.remove(id) }
-                    print("loading overlay tile \(tile.shortDescription)")
+                    defer { loading.remove(tileId) }
                     guard let data = await TileProvider.shared.loadData(fileUrl: fileUrl, tileUrl: tileUrl) else { return }
-                    if let index = overlayTiles1!.tiles.firstIndex(where: { $0.id == id }) {
-                        overlayTiles1!.tiles[index].imageData = data
-                    }
-                }
-            }
-        }
-        if overlayTiles2 != nil{
-            for tile in overlayTiles2!.tiles where tile.imageData == nil {
-                let id = tile.id
-                loading.insert(id)
-                let fileUrl = tile.fileUrl
-                let tileUrl = tile.tileUrl
-                Task {
-                    defer { loading.remove(id) }
-                    print("loading overlay tile \(tile.shortDescription)")
-                    guard let data = await TileProvider.shared.loadData(fileUrl: fileUrl, tileUrl: tileUrl) else { return }
-                    if let index = overlayTiles2!.tiles.firstIndex(where: { $0.id == id }) {
-                        overlayTiles2!.tiles[index].imageData = data
-                    }
+                    // re-find after the await: layers/tiles may have been rebuilt meanwhile
+                    guard let l = layers.firstIndex(where: { $0.id == layerId }),
+                          let t = layers[l].tiles.firstIndex(where: { $0.id == tileId }) else { return }
+                    layers[l].tiles[t].imageData = data
                 }
             }
         }
     }
-    
 }
-
