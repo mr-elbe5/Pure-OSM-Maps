@@ -56,14 +56,15 @@
             "Location/CoordinateRegion.swift",
             "Location/CoordinateSpan.swift",
             "Location/LocationService.swift",
+            "Location/LocationStatus.swift",
             "Location/World.swift",
             "Map/DrawTile.swift",
             "Map/ElevationProvider.swift",
             "Map/LocationDistance.swift",
             "Map/MapDefaults.swift",
             "Map/MapPointList.swift",
+            "Map/MapStatus.swift",
             "Map/MapTile.swift",
-            "Map/MapViewModel.swift",
             "Map/Mappoint.swift",
             "Map/OverlayTileSource.swift",
             "Map/TileData.swift",
@@ -71,6 +72,9 @@
             "Map/TileProvider.swift",
             "Map/TileRegion.swift",
             "Map/TileSource.swift",
+            "MapView/MapView.swift",
+            "MapView/MapViewModel.swift",
+            "MapView/MapViewModifiers.swift",
             "Settings/Settings.swift",
             "Track/DrawTrackpoint.swift",
             "Track/Track.swift",
@@ -82,8 +86,21 @@
       ],
     },
     { "kind": "folder", "path": "Pure OSM Maps", "target-membership": [ "Pure OSM Maps" ] },
-    { "kind": "folder", "path": "Pure OSM Maps Watch App", "target-membership": [ "Pure OSM Maps Watch App" ] },
     {
+      "kind": "folder",
+      "path": "Pure OSM Maps Watch App",
+      "target-membership": [
+        "Pure OSM Maps Watch App",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Pure OSM Maps Watch App",
+          "exclusions": [
+            "Map/WatchMapStatus.swift",
+          ],
+        },
+      ],
+    }, {
       "kind": "group",
       "name": "Products",
       "children": [

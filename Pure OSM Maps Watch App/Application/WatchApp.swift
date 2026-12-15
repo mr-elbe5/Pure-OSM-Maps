@@ -19,7 +19,7 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
         Settings.load()
         Settings.shared.assertInitialTileDir()
         Settings.shared.followLocation = true
-        WatchMapStatus.shared.zoom = MapDefaults.startZoom
+        MapStatus.shared.setZoom(MapDefaults.startZoom)
         TrackRecorder.shared.delegate = TrackStatus.shared
         //TileProvider.shared?.dumpTiles()
     }
@@ -27,7 +27,7 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
     func applicationDidFinishLaunching() {
         Logger.error("app did finish launching")
         LocationService.shared.start()
-        LocationService.shared.delegate = WatchMapStatus.shared
+        LocationService.shared.delegate = LocationStatus.shared
         WatchHealthStatus.shared.startMonitoring()
     }
 
@@ -71,10 +71,10 @@ struct Watch_App: App {
                 WatchMainView()
             }
             .onAppear(){
-                WatchMapStatus.shared.screenSize = WKInterfaceDevice.current().screenBounds
-                WatchMapStatus.shared.locationChanged(to: LocationStatus.shared.location)
-                LocationService.shared.delegate = WatchMapStatus.shared
-                WatchMapStatus.shared.updateTiles()
+                MapStatus.shared.updateViewSize(WKInterfaceDevice.current().screenBounds.size)
+                MapStatus.shared.setCenterCoordinate(LocationStatus.shared.coordinate)
+                LocationService.shared.delegate = LocationStatus.shared
+                MapStatus.shared.updateTiles()
             }
         }
         

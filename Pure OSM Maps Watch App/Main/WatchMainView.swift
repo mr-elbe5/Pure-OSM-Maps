@@ -12,12 +12,11 @@ struct WatchMainView: View {
     @State var trackStatus = TrackStatus.shared
     @State var healthStatus = WatchHealthStatus.shared
     @State var settings = Settings.shared
-    @State var mapStatus = WatchMapStatus.shared
-    @State var zoomLevel: CGFloat = CGFloat(WatchMapStatus.shared.zoom)
+    @State var mapStatus = MapStatus.shared
     
     var body: some View {
         GeometryReader{ proxy in
-            WatchMapStatus.shared.screenSize = proxy.frame(in: .global)
+            MapStatus.shared.updateViewSize(proxy.size)
             return ZStack(){
                 MapView()
                     .frame(width: proxy.size.width, height: proxy.size.height)
@@ -34,7 +33,6 @@ struct WatchMainView: View {
                 }
                 AccuracyView()
                     .position(x: 30, y: 15)
-                    
                 if settings.showHeartRate, healthStatus.isMonitoring{
                     Text("❤️")
                         .font(.system(size: 12))
@@ -56,41 +54,41 @@ struct WatchMainView: View {
                 NavigationLink(destination: WatchSettingsView()) {
                     Image(systemName: "gear")
                 }
-                .mapButton()
+                .roundButton()
                 .position(x: proxy.size.width - 20, y: 20)
                 NavigationLink(destination: MapSettingsView()) {
                     Image(systemName: "map")
                 }
-                .mapButton()
+                .roundButton()
                 .position(x: proxy.size.width - 20, y: (proxy.size.height - 40)/3 + 20)
                 if !settings.followLocation{
                     Button(action: {
                         Settings.shared.followLocation = true
-                        WatchMapStatus.shared.locationChanged(to: LocationStatus.shared.location)
+                        MapStatus.shared.setCenterCoordinate(LocationStatus.shared.location.coordinate)
                     }) {
                         Image(systemName: "record.circle")
                     }
-                    .mapButton()
+                    .roundButton()
                     .position(x: proxy.size.width - 20, y: (proxy.size.height - 40)*2/3 + 20)
                 }
                 NavigationLink(destination: WatchTrackControlView()) {
                     Image(systemName: trackRecorder.isTracking ? "figure.walk" : "figure.stand")
                 }
-                .mapButton()
+                .roundButton()
                 .position(x: proxy.size.width - 20, y: proxy.size.height - 20)
                 Button(action: {
                     mapStatus.zoomIn()
                 }) {
                     Image(systemName: "plus.circle")
                 }
-                .mapButton()
+                .roundButton()
                 .position(x: 20, y: (proxy.size.height - 40)*2/3 + 20)
                 Button(action: {
                     mapStatus.zoomOut()
                 }) {
                     Image(systemName: "minus.circle")
                 }
-                .mapButton()
+                .roundButton()
                 .position(x: 20, y: proxy.size.height - 20)
             }
             .clipped()

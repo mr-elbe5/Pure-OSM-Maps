@@ -22,12 +22,25 @@ struct RoundButtonMod: ViewModifier {
     }
 }
 
+struct HintMod: ViewModifier {
+    
+    func body(content: Content) -> some View {
+        content
+            .font(.system(size: 12))
+    }
+}
+
 extension View{
     
     func roundButton() -> some View {
         modifier(RoundButtonMod())
     }
     
+    func hint() -> some View {
+        modifier(HintMod())
+    }
+    
 }
+
 
 

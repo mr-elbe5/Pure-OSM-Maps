@@ -43,6 +43,19 @@ class MapStatus: Identifiable, Codable{
     private var scaledWorldCenterPoint: CGPoint{
         World.scaledPoint(centerCoordinate, downScale: downScale)
     }
+    
+    var currentLocationOffset: CGSize{
+        let scaledWorldPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
+        let scaledLocationWorldPoint = World.scaledPoint(LocationStatus.shared.coordinate, downScale: downScale)
+        return CGSize(width: scaledWorldPoint.x - scaledLocationWorldPoint.x, height: scaledWorldPoint.y - scaledLocationWorldPoint.y)
+    }
+    
+    var coordinateRegion: CoordinateRegion{
+        let scaledCenter = World.scaledPoint(centerCoordinate, downScale: downScale)
+        let topLeft = CGPoint(x: scaledCenter.x - viewSize.width/2, y: scaledCenter.y - viewSize.height/2)
+        let bottomRight = CGPoint(x: scaledCenter.x + viewSize.width/2, y: scaledCenter.y + viewSize.height/2)
+        return CoordinateRegion(topLeft: World.coordinate(scaledPoint: topLeft, downScale: downScale), bottomRight: World.coordinate(scaledPoint: bottomRight, downScale: downScale))
+    }
 
     init(){
         centerCoordinate = MapDefaults.startLocation.coordinate
@@ -74,6 +87,10 @@ class MapStatus: Identifiable, Codable{
     
     func getCenterCoordinate() -> CLLocationCoordinate2D{
         centerCoordinate
+    }
+    
+    func setCenterCoordinate(_ coordinate: CLLocationCoordinate2D){
+        centerCoordinate = coordinate
     }
     
     func updateViewSize(_ size: CGSize){

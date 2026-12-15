@@ -8,7 +8,7 @@ import SwiftUI
 
 struct AccuracyView: View {
     
-    @State var locationStatus = WatchLocationStatus.shared
+    @State var locationStatus = LocationStatus.shared
     
     var body: some View {
         HStack(spacing: 3){
