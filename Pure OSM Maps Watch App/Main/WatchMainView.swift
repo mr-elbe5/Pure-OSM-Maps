@@ -12,29 +12,24 @@ struct WatchMainView: View {
     @State var trackStatus = TrackStatus.shared
     @State var healthStatus = WatchHealthStatus.shared
     @State var settings = Settings.shared
-    @State var mapStatus = WatchMapStatus.shared
-    @State var zoomLevel: CGFloat = CGFloat(WatchMapStatus.shared.zoom)
+    @State var mapStatus = MapStatus.shared
     
     var body: some View {
         GeometryReader{ proxy in
-            WatchMapStatus.shared.screenSize = proxy.frame(in: .global)
+            MapStatus.shared.updateViewSize(proxy.size)
             return ZStack(){
                 MapView()
+                    .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 1.0))
                     .frame(width: proxy.size.width, height: proxy.size.height)
-                    .background(.secondary)
                     .clipped()
-                    .focusable()
-                MapLinesCanvas(size: proxy.size)
+                MapDragLayer()
                     .frame(width: proxy.size.width, height: proxy.size.height)
-                    .background(.clear)
-                    .clipped()
                 if settings.showCurrentLocation{
-                    WatchLocationView()
+                    LocationView()
                         .offset(mapStatus.currentLocationOffset)
                 }
                 AccuracyView()
                     .position(x: 30, y: 15)
-                    
                 if settings.showHeartRate, healthStatus.isMonitoring{
                     Text("❤️")
                         .font(.system(size: 12))
@@ -66,7 +61,7 @@ struct WatchMainView: View {
                 if !settings.followLocation{
                     Button(action: {
                         Settings.shared.followLocation = true
-                        WatchMapStatus.shared.locationChanged(to: LocationStatus.shared.location)
+                        MapStatus.shared.setCenterCoordinate(LocationStatus.shared.coordinate)
                     }) {
                         Image(systemName: "record.circle")
                     }
@@ -97,7 +92,6 @@ struct WatchMainView: View {
             .frame(maxWidth: .infinity)
         }
     }
-        
 }
 
 #Preview {
@@ -105,3 +99,4 @@ struct WatchMainView: View {
         WatchMainView()
     }
 }
+

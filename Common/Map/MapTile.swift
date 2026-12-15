@@ -7,9 +7,13 @@
 import Foundation
 import OSLog
 
-struct MapTile: Identifiable{
+struct MapTile: Identifiable, Equatable{
     
     static let zero = MapTile(zoom: 0, x: 0, y: 0, tileSource: .defaultTileSource)
+    
+    static func == (lhs: borrowing Self, rhs: borrowing Self) -> Bool{
+        lhs.x == rhs.x && lhs.y == rhs.y && lhs.zoom == rhs.zoom && lhs.tileSource == rhs.tileSource
+    }
     
     static func tileSourcesChanged(){
         assertTileDirectories()
@@ -86,8 +90,6 @@ extension MapViewTiles {
     struct Layer: Identifiable {
         var id: String { tileSource.name }
         let tileSource: TileSource
-        var opacity: Double = 1.0
-        var isVisible = true
         var tiles: MapTileList = []
     }
     

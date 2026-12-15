@@ -16,7 +16,7 @@ import OSLog
     private var loading: Set<String> = []
     
     func loadTileImages() {
-        for layer in layers where layer.isVisible {
+        for layer in layers {
             for tile in layer.tiles where tile.imageData == nil && !loading.contains(tile.id) {
                 let layerId = layer.id
                 let tileId = tile.id

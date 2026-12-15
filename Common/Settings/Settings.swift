@@ -30,16 +30,13 @@ import OSLog
         case showDirection
         case distanceFilter
         case trackpointInterval
-#if os(iOS)
+        case showCurrentLocation
         case showCenterButton
         case minHorizontalTrackpointDistance
         case maxSearchResults
-#elseif os(watchOS)
         case followInBackground
-        case showCurrentLocation
         case countTrackpoints
         case showHeartRate
-#endif
     }
     
     var tileSource: TileSource = TileSource.defaultTileSource
@@ -57,23 +54,19 @@ import OSLog
             LocationService.shared.updateDistanceFilter()
         }
     }
-    
-#if os(iOS)
+    var showCurrentLocation : Bool = true
     var showCenterButton: Bool = false
     var maxSearchResults = MapDefaults.defaultMaxSearchResults
-#elseif os(watchOS)
     var followInBackground : Bool = true
-    var showCurrentLocation : Bool = true
     var countTrackpoints : Bool = true
     var showHeartRate : Bool = true
-#endif
     
     init(){
     }
 
     required init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
-        if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .tileSource){
+        /*if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .tileSource){
             tileSource = TileSources.shared.first(where: { $0.name == tileSourceString }) ?? TileSource.defaultTileSource
         }
         let overlayNames: [String] = try values.decodeIfPresent([String].self, forKey: .overlayTileSources) ?? []
@@ -81,7 +74,8 @@ import OSLog
             if let overlaySource = OverlayTileSources.shared.first(where: {$0.name == overlayName}){
                 overlayTileSources.append(overlaySource)
             }
-        }
+        }*/
+        tileSource = TileSource.defaultTileSource
         showOverlay = try values.decodeIfPresent(Bool.self, forKey: .showOverlay) ?? true
         followLocation = try values.decodeIfPresent(Bool.self, forKey: .followLocation) ?? false
         if let dist = try values.decodeIfPresent(String.self, forKey: .distanceFilter){
@@ -91,14 +85,11 @@ import OSLog
         if let interval = try values.decodeIfPresent(String.self, forKey: .trackpointInterval){
             trackpointInterval = TrackpointInterval(rawValue: interval) ?? .short
         }
-#if os(iOS)
+        showCurrentLocation = try values.decodeIfPresent(Bool.self, forKey: .showCurrentLocation) ?? true
         showCenterButton = try values.decodeIfPresent(Bool.self, forKey: .showCenterButton) ?? false
         maxSearchResults = try values.decodeIfPresent(Int.self, forKey: .maxSearchResults) ?? MapDefaults.defaultMaxSearchResults
-#elseif os(watchOS)
         followInBackground = try values.decodeIfPresent(Bool.self, forKey: .followInBackground) ?? true
-        showCurrentLocation = try values.decodeIfPresent(Bool.self, forKey: .showCurrentLocation) ?? true
         showHeartRate = try values.decodeIfPresent(Bool.self, forKey: .showHeartRate) ?? true
-#endif
     }
     
     func encode(to encoder: Encoder) throws {
@@ -113,14 +104,11 @@ import OSLog
         try container.encode(followLocation, forKey: .followLocation)
         try container.encode(showDirection, forKey: .showDirection)
         try container.encode(distanceFilter.rawValue, forKey: .distanceFilter)
-#if os(iOS)
+        try container.encode(showCurrentLocation, forKey: .showCurrentLocation)
         try container.encode(showCenterButton, forKey: .showCenterButton)
         try container.encode(maxSearchResults, forKey: .maxSearchResults)
-#elseif os(watchOS)
         try container.encode(followInBackground, forKey: .followInBackground)
-        try container.encode(showCurrentLocation, forKey: .showCurrentLocation)
         try container.encode(showHeartRate, forKey: .showHeartRate)
-#endif
     }
     
     func save(){

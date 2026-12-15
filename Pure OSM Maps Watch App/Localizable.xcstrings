@@ -41,13 +41,13 @@
       "shouldTranslate" : false
     },
     "%lld" : {
-      "shouldTranslate" : false
+
     },
     "%lld m" : {
-      "shouldTranslate" : false
+
     },
     "❤️" : {
-      "shouldTranslate" : false
+
     },
     "after" : {
       "extractionState" : "manual",
