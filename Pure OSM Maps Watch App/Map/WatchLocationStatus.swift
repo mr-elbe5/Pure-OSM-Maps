@@ -28,3 +28,6 @@ import CoreLocation
     }
 
 }
+
+typealias LocationStatus = WatchLocationStatus
+

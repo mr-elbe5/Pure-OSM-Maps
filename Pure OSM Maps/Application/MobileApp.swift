@@ -17,7 +17,7 @@ class MobileApp: NSObject, UIApplicationDelegate {
         OverlayTileSources.load()
         Settings.load()
         Settings.shared.assertInitialTileDir()
-        //MapStatus.load()
+        MapStatus.load()
         AppData.load()
     }
     
@@ -47,15 +47,7 @@ struct Mobile_App: App {
             .onAppear(){
                 LocationService.shared.start()
                 LocationService.shared.delegate = LocationStatus.shared
-                UIDevice.current.beginGeneratingDeviceOrientationNotifications()
-                OrientationStatus.shared.orientation = UIDevice.current.orientation
-                WatchConnector.shared.start()
-            }
-            .onReceive(NotificationCenter.default.publisher(
-                for: UIDevice.orientationDidChangeNotification
-            )) { _ in
-                OrientationStatus.shared.orientation = UIDevice.current.orientation
-                OrientationStatus.shared.orientationChanged()
+                //WatchConnector.shared.start()
             }
         }
         .onChange(of: scenePhase) { _, phase in

@@ -19,19 +19,50 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
         Settings.load()
         Settings.shared.assertInitialTileDir()
         Settings.shared.followLocation = true
-        MapStatus.shared.setZoom(MapDefaults.startZoom)
+        WatchMapStatus.shared.zoom = MapDefaults.startZoom
         TrackRecorder.shared.delegate = TrackStatus.shared
         //TileProvider.shared?.dumpTiles()
     }
     
+    func applicationDidFinishLaunching() {
+        Logger.error("app did finish launching")
+        LocationService.shared.start()
+        LocationService.shared.delegate = WatchMapStatus.shared
+        WatchHealthStatus.shared.startMonitoring()
+    }
+
+    func applicationDidBecomeActive(){
+        Logger.debug("app did become active")
+        LocationService.shared.start()
+    }
+    
+    func applicationWillResignActive(){
+        Logger.debug("app will resign active")
+        if !Settings.shared.followInBackground && !TrackRecorder.shared.isTracking {
+            Logger.debug("stopping location service")
+            LocationService.shared.stop()
+        }
+    }
+    
+    func applicationDidEnterBackground() {
+        Logger.debug("app did enter background")
+        if !Settings.shared.followInBackground && !TrackRecorder.shared.isTracking {
+            Logger.debug("stopping location service")
+            LocationService.shared.stop()
+        }
+    }
+    
+    func applicationWillEnterForeground() {
+        Logger.debug("app will enter foreground")
+        LocationService.shared.start()
+    }
+
 }
 
 @main
 struct Watch_App: App {
     
     @WKApplicationDelegateAdaptor var appDelegate: WatchAppDelegate
-    
-    @Environment(\.scenePhase) private var scenePhase
     
     @State var phoneConnector = PhoneConnector.shared
     var body: some Scene {
@@ -40,47 +71,12 @@ struct Watch_App: App {
                 WatchMainView()
             }
             .onAppear(){
-                LocationService.shared.start()
-                LocationService.shared.delegate = LocationStatus.shared
-                WatchHealthStatus.shared.startMonitoring()
+                WatchMapStatus.shared.screenSize = WKInterfaceDevice.current().screenBounds
+                WatchMapStatus.shared.locationChanged(to: LocationStatus.shared.location)
+                LocationService.shared.delegate = WatchMapStatus.shared
+                WatchMapStatus.shared.updateTiles()
             }
         }
-        .onChange(of: scenePhase) { _, phase in
-            switch phase {
-            case .inactive:
-                Logger.debug("inactive")
-                break
-            case .background:
-                Logger.debug("background")
-                TileSources.shared.save()
-                OverlayTileSources.shared.save()
-                Settings.shared.save()
-                MapStatus.shared.save()
-                AppData.shared.save()
-                pauseLocationServiceIfNotRecording()
-            case .active:
-                Logger.debug("active")
-                assertLocationService()
-            @unknown default:
-                break
-            }
-        }
-    }
-    
-    private func assertLocationService(){
-        if !LocationService.shared.running{
-            LocationService.shared.start()
-        }
-    }
-    
-    private func pauseLocationServiceIfNotRecording(){
-        if TrackRecorder.shared.isRecording{
-            if !LocationService.shared.authorizedForTracking{
-                LocationService.shared.requestAlwaysAuthorization()
-            }
-        }
-        else{
-            LocationService.shared.stop()
-        }
+        
     }
 }

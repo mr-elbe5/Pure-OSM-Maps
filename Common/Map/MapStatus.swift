@@ -44,19 +44,6 @@ class MapStatus: Identifiable, Codable{
     private var scaledWorldCenterPoint: CGPoint{
         World.scaledPoint(centerCoordinate, downScale: downScale)
     }
-    
-    var currentLocationOffset: CGSize{
-        let scaledWorldPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
-        let scaledLocationWorldPoint = World.scaledPoint(LocationStatus.shared.coordinate, downScale: downScale)
-        return CGSize(width: scaledWorldPoint.x - scaledLocationWorldPoint.x, height: scaledWorldPoint.y - scaledLocationWorldPoint.y)
-    }
-    
-    var coordinateRegion: CoordinateRegion{
-        let scaledCenter = World.scaledPoint(centerCoordinate, downScale: downScale)
-        let topLeft = CGPoint(x: scaledCenter.x - viewSize.width/2, y: scaledCenter.y - viewSize.height/2)
-        let bottomRight = CGPoint(x: scaledCenter.x + viewSize.width/2, y: scaledCenter.y + viewSize.height/2)
-        return CoordinateRegion(topLeft: World.coordinate(scaledPoint: topLeft, downScale: downScale), bottomRight: World.coordinate(scaledPoint: bottomRight, downScale: downScale))
-    }
 
     init(){
         centerCoordinate = MapDefaults.startLocation.coordinate
@@ -90,11 +77,6 @@ class MapStatus: Identifiable, Codable{
         centerCoordinate
     }
     
-    func setCenterCoordinate(_ coordinate: CLLocationCoordinate2D){
-        centerCoordinate = coordinate
-        updateTiles()
-    }
-    
     func updateViewSize(_ size: CGSize){
         if size.equalTo(.zero) || size.equalTo(viewSize){
             return
@@ -112,7 +94,7 @@ class MapStatus: Identifiable, Codable{
                 // new overlay layer count - reload layers, recycle only base
                 updateType = .recycleBase
             }
-            else if Settings.shared.overlayTileSources.count > 0{
+            else{
                 for i in 1..<Settings.shared.overlayTileSources.count{
                     if MapViewTiles.shared.layers[i].tileSource != Settings.shared.overlayTileSources[i]{
                         // different layer source - reload layers, recycle only base

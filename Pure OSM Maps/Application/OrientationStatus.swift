@@ -4,7 +4,7 @@
  Copyright: Michael Rönnau mr@elbe5.de
  */
 
-import SwiftUI
+import UIKit
 import AVFoundation
 
 class OrientationStatus {
@@ -22,9 +22,4 @@ class OrientationStatus {
         }
     }
     
-    func orientationChanged(){
-        MapStatus.shared.updateTiles()
-    }
-    
 }
-

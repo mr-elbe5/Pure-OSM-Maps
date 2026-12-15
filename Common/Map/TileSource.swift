@@ -17,7 +17,7 @@ class TileSource: Codable, Hashable{
     static var elbe5TopoSource: TileSource = TileSource(name: "elbe5Topo", displayName: "Elbe5 Topo", templateUrl: "https://tiles.elbe5.de/topo/{z}/{x}/{y}.png")
     static var openTopoSource: TileSource = TileSource(name: "openTopo", displayName: "Open Topomap", templateUrl: "https://a.tile.opentopomap.org/{z}/{x}/{y}.png")
     
-    static var defaultTileSource: TileSource = TileSource.elbe5TopoSource
+    static var defaultTileSource: TileSource = TileSource.osmSource
     
     enum CodingKeys: String, CodingKey {
         case name

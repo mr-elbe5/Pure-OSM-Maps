@@ -57,7 +57,7 @@ struct TilePreloadView: View {
     }
     
     func setTileGrid(){
-        let coordinateRegion = MapStatus.shared.coordinateRegion
+        let coordinateRegion = WatchMapStatus.shared.coordinateRegion
         let tileRegion = TileRegion(coordinateRegion: coordinateRegion, minZoom: World.minZoom, maxZoom: 8 + maxZoom)
         preloader.setTileRegion(tileRegion)
     }

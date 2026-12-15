@@ -8,7 +8,7 @@ import SwiftUI
 
 struct MapLinesCanvas: View{
     
-    @State var mapStatus = MapStatus.shared
+    @State var mapStatus = WatchMapStatus.shared
     @State var trackStatus = TrackStatus.shared
     
     @State private var lastOffset = CGSize.zero
