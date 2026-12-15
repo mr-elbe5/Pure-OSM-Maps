@@ -51,6 +51,8 @@ extension TrackStatus: TrackRecorderDelegate{
     }
     
     func saveTrack(_ track: Track, result: @escaping (Bool) -> Void){
+        //todo
+        /*
         let encoder = JSONEncoder()
         encoder.outputFormatting = .prettyPrinted
         encoder.dateEncodingStrategy = .iso8601
@@ -60,6 +62,8 @@ extension TrackStatus: TrackRecorderDelegate{
         else{
             result(false)
         }
+        */
+        result(track.distance != 0)
     }
     
 }

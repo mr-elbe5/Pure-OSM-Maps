@@ -15,7 +15,8 @@ extension CLPlacemark{
     }
     
     static func getPlacemark(for location: CLLocation, result: @escaping(CLPlacemark?) -> Void){
-        CLGeocoder().reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
+        //todo
+        /*CLGeocoder().reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
             if let error = error{
                 Logger.error(error: error)
                 result(nil)
@@ -29,7 +30,8 @@ extension CLPlacemark{
                 //Logger.debug("no placemark")
                 result(nil)
             }
-        })
+        })*/
+        result(nil)
     }
     
     static func getPlacemarks(for locations: [CLLocation], result: @escaping([CLPlacemark?]) -> Void){

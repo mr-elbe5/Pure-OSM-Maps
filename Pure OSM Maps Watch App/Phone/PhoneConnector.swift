@@ -134,6 +134,9 @@ extension PhoneConnector: WCSessionDelegate {
                     replyHandler(["success": false])
                 }
             case "trackUpload":
+                //todo
+                return
+                /*
                 if let json = message["json"] as? String, let track:Track = Track.fromJSON(encoded: json){
                     //todo TrackStatus.shared.setTrack(track)
                     replyHandler(["success": true])
@@ -141,6 +144,7 @@ extension PhoneConnector: WCSessionDelegate {
                 else{
                     replyHandler(["success": false])
                 }
+                */
             case "tileSourcesUpload":
                 if let tileJson = message["tileJson"] as? String, let tileSources:TileSources = TileSources.fromJSON(encoded: tileJson), let overlayJson = message["overlayJson"] as? String, let overlaySources:OverlayTileSources = OverlayTileSources.fromJSON(encoded: overlayJson){
                     TileSources.shared = tileSources
