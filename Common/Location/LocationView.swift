@@ -8,9 +8,10 @@ import Foundation
 import SwiftUI
 import CoreLocation
 
-struct WatchLocationView: View {
+struct LocationView: View {
     
-    @State var mapStatus = WatchMapStatus.shared
+    @State var mapStatus = MapStatus.shared
+    @State var locationStatus = LocationStatus.shared
     @State var settings = Settings.shared
     
     let currentDirectionColor = Color(red: 1.0, green: 0.2, blue: 0.2)
@@ -24,7 +25,7 @@ struct WatchLocationView: View {
                 .fill(Color(.blue))
                 .frame(width: 8, height: 8)
             if settings.showDirection{
-                Triangle(direction: $mapStatus.direction)
+                Triangle(direction: $locationStatus.direction)
                     .fill(currentDirectionColor)
                     .frame(width: 30, height: 30)
             }
@@ -54,5 +55,5 @@ struct Triangle: Shape {
 }
 
 #Preview {
-    WatchLocationView()
+    LocationView()
 }
