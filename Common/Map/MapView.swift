@@ -8,7 +8,7 @@ import SwiftUI
 
 struct MapView: View {
     
-    @State var data = MapViewTiles.shared
+    @State var data = MapViewModel.shared
     
     var body: some View {
         ZStack(alignment: .center){

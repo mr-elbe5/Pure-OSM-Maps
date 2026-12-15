@@ -22,8 +22,7 @@ class MapStatus: Identifiable, Codable{
     
     enum UpdateType: String{
         case complete
-        case recycleBase
-        case recycleAll
+        case recycle
         case offset
     }
     
@@ -88,19 +87,10 @@ class MapStatus: Identifiable, Codable{
     func updateTiles(){
         var updateType: UpdateType = .complete
         if centerTile.tileSource == Settings.shared.tileSource && centerTile.zoom == zoom{
-            updateType = .recycleAll
+            updateType = .recycle
             // +1 for base layer
-            if MapViewTiles.shared.layers.count != Settings.shared.overlayTileSources.count + 1{
-                // new overlay layer count - reload layers, recycle only base
-                updateType = .recycleBase
-            }
-            else{
-                for i in 1..<Settings.shared.overlayTileSources.count{
-                    if MapViewTiles.shared.layers[i].tileSource != Settings.shared.overlayTileSources[i]{
-                        // different layer source - reload layers, recycle only base
-                        updateType = .recycleBase
-                    }
-                }
+            if !MapViewModel.shared.hasLayersFromSettings(){
+                updateType = .complete
             }
         }
         //print("center coordinate: \(centerCoordinate.asString)")
@@ -112,7 +102,7 @@ class MapStatus: Identifiable, Codable{
         let tileOffsetX = (Double(centerX)*World.tileExtent - scaledCenterPoint.x + World.tileExtent/2)
         let tileOffsetY = (Double(centerY)*World.tileExtent - scaledCenterPoint.y + World.tileExtent/2)
         var offsetDiff: CGSize = .zero
-        if (updateType == .recycleBase || updateType == .recycleAll) && centerTile.x == centerX && centerTile.y == centerY{
+        if updateType == .recycle && centerTile.x == centerX && centerTile.y == centerY{
             updateType = .offset
             offsetDiff = CGSize(width: tileOffsetX - centerTile.offsetX, height: tileOffsetY - centerTile.offsetY)
         }
@@ -126,45 +116,33 @@ class MapStatus: Identifiable, Codable{
         //print("center tile offsets: \(centerTile.offsetX),\(centerTile.offsetY)")
         switch updateType{
         case .complete:
-            var layers: [MapViewTiles.Layer] = []
+            var layers: [MapViewModel.Layer] = []
             let tiles = getTiles(tileSource: Settings.shared.tileSource)
-            let layer = MapViewTiles.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
+            let layer = MapViewModel.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
             layers.append(layer)
             for i in 0..<Settings.shared.overlayTileSources.count{
                 let tiles = getTiles(tileSource: Settings.shared.overlayTileSources[i])
-                let layer = MapViewTiles.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
+                let layer = MapViewModel.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
                 layers.append(layer)
             }
-            MapViewTiles.shared.layers = layers
-            MapViewTiles.shared.loadTileImages()
-        case .recycleBase:
-            var layers: [MapViewTiles.Layer] = []
+            MapViewModel.shared.layers = layers
+            MapViewModel.shared.loadTileImages()
+        case .recycle:
+            var layers: [MapViewModel.Layer] = []
             let tiles = getTiles(tileSource: Settings.shared.tileSource, recycleFromLayer: 0)
-            let layer = MapViewTiles.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
+            let layer = MapViewModel.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
             layers.append(layer)
             for i in 0..<Settings.shared.overlayTileSources.count{
                 let tiles = getTiles(tileSource: Settings.shared.overlayTileSources[i], recycleFromLayer: i+1)
-                let layer = MapViewTiles.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
+                let layer = MapViewModel.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
                 layers.append(layer)
             }
-            MapViewTiles.shared.layers = layers
-            MapViewTiles.shared.loadTileImages()
-        case .recycleAll:
-            var layers: [MapViewTiles.Layer] = []
-            let tiles = getTiles(tileSource: Settings.shared.tileSource, recycleFromLayer: 0)
-            let layer = MapViewTiles.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
-            layers.append(layer)
-            for i in 0..<Settings.shared.overlayTileSources.count{
-                let tiles = getTiles(tileSource: Settings.shared.overlayTileSources[i], recycleFromLayer: i+1)
-                let layer = MapViewTiles.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
-                layers.append(layer)
-            }
-            MapViewTiles.shared.layers = layers
-            MapViewTiles.shared.loadTileImages()
+            MapViewModel.shared.layers = layers
+            MapViewModel.shared.loadTileImages()
         case .offset:
-            for i in 0..<MapViewTiles.shared.layers.count{
-                for j in 0..<MapViewTiles.shared.layers[i].tiles.count{
-                    MapViewTiles.shared.layers[i].tiles[j].changeOffset(by: offsetDiff)
+            for i in 0..<MapViewModel.shared.layers.count{
+                for j in 0..<MapViewModel.shared.layers[i].tiles.count{
+                    MapViewModel.shared.layers[i].tiles[j].changeOffset(by: offsetDiff)
                 }
             }
         }
@@ -181,7 +159,7 @@ class MapStatus: Identifiable, Codable{
                 let tileX = centerTile.x + x
                 let tileY = centerTile.y + y
                 var tile: MapTile? = nil
-                if recycleFromLayer != -1, let oldTile = MapViewTiles.shared.layers[recycleFromLayer].tiles.getTileByCoordinate(x: tileX, y: tileY){
+                if recycleFromLayer != -1, let oldTile = MapViewModel.shared.layers[recycleFromLayer].tiles.getTileByCoordinate(x: tileX, y: tileY){
                     tile = oldTile
                 }
                 else{

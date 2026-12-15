@@ -81,7 +81,7 @@ struct MapTile: Identifiable{
     
 }
 
-extension MapViewTiles {
+extension MapViewModel {
     
     struct Layer: Identifiable {
         var id: String { tileSource.name }

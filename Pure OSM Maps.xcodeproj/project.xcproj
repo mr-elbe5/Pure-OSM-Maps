@@ -63,7 +63,7 @@
             "Map/MapDefaults.swift",
             "Map/MapPointList.swift",
             "Map/MapTile.swift",
-            "Map/MapViewTiles.swift",
+            "Map/MapViewModel.swift",
             "Map/Mappoint.swift",
             "Map/OverlayTileSource.swift",
             "Map/TileData.swift",

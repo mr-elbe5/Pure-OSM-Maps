@@ -8,9 +8,9 @@ import SwiftUI
 import CoreLocation
 import OSLog
 
-@Observable class MapViewTiles{
+@Observable class MapViewModel{
     
-    static var shared = MapViewTiles()
+    static var shared = MapViewModel()
     
     var layers: [Layer] = []
     private var loading: Set<String> = []
@@ -34,4 +34,31 @@ import OSLog
             }
         }
     }
+    
+    func hasSameLayers(otherModel: MapViewModel) -> Bool{
+        if layers.count != otherModel.layers.count{
+            return false
+        }
+        for i in 0..<layers.count{
+            if layers[i].tileSource != otherModel.layers[i].tileSource{
+                return false
+            }
+        }
+        return true
+    }
+    
+    func hasLayersFromSettings() -> Bool{
+        if layers.count != Settings.shared.overlayTileSources.count + 1{
+            return false
+        }
+        if layers.count > 1{
+            for i in 0..<Settings.shared.overlayTileSources.count{
+                if layers[i + 1].tileSource != Settings.shared.overlayTileSources[i]{
+                    return false
+                }
+            }
+        }
+        return true
+    }
+    
 }
