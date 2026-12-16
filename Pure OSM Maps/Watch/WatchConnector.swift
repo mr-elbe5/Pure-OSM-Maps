@@ -112,8 +112,8 @@ extension WatchConnector: WCSessionDelegate {
             case "saveTrack":
                 print("receiving track from watch")
                 if let json = message["json"] as? String, let track = createTrack(json: json){
-                    AppData.shared.tracks.append(track)
-                    AppData.shared.save()
+                    TrackList.shared.tracks.append(track)
+                    TrackList.shared.save()
                     //print("saved track on phone")
                     replyHandler(["success": true as Any])
                 }

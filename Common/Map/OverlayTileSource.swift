@@ -58,13 +58,13 @@ extension OverlayTileSources{
     
     static func load(){
         if let list : OverlayTileSources = StatusManager.shared.getCodable(key: OverlayTileSources.storeKey){
-            OverlayTileSources.shared = list
-            OverlayTileSources.shared.updateIndices()
+            shared = list
+            shared.updateIndices()
         }
         else{
             print("no saved data available for overlay tile sources")
         }
-        OverlayTileSources.shared.assertTileDirs()
+        shared.assertTileDirs()
     }
     
     static func setDefaults(){

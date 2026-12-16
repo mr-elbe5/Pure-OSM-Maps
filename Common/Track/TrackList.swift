@@ -8,19 +8,19 @@ import Foundation
 import CoreLocation
 import CloudKit
 
-class AppData : Codable{
+class TrackList : Codable{
     
-    static var storeKey = "appData"
+    static var storeKey = "tracks"
     
-    static var shared = AppData()
+    static var shared = TrackList()
     
     static func load(){
-        if let data: AppData = StatusManager.shared.getCodable(key: storeKey){
+        if let data: TrackList = StatusManager.shared.getCodable(key: storeKey){
             print("got \(data.tracks.count) local tracks")
             shared = data
         }
         else{
-            shared = AppData()
+            shared = TrackList()
         }
     }
     
@@ -37,15 +37,14 @@ class AppData : Codable{
         case tracks
     }
     
-    var tracks: TrackList
+    var tracks: [Track] = []
     
     init(){
-        tracks = TrackList()
     }
     
     required init(from decoder: Decoder) throws {
         let values: KeyedDecodingContainer<CodingKeys> = try decoder.container(keyedBy: CodingKeys.self)
-        tracks = try values.decodeIfPresent(TrackList.self, forKey: .tracks) ?? TrackList()
+        tracks = try values.decodeIfPresent([Track].self, forKey: .tracks) ?? [Track]()
     }
     
     func encode(to encoder: Encoder) throws {

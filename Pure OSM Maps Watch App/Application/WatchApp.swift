@@ -16,11 +16,9 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
         TileSources.load()
         OverlayTileSources.load()
         Settings.load()
-        Settings.shared.assertInitialTileDir()
         Settings.shared.followLocation = true
         MapStatus.shared.setZoom(MapDefaults.startZoom)
         TrackRecorder.shared.delegate = TrackStatus.shared
-        //TileProvider.shared?.dumpTiles()
     }
     
     func applicationDidFinishLaunching() {

@@ -75,11 +75,12 @@ extension TileSources{
     
     static func load(){
         if let list : TileSources = StatusManager.shared.getCodable(key: TileSources.storeKey){
-            TileSources.shared = list
+            shared = list
         }
         else{
             print("no saved data available for tile sources")
         }
+        shared.assertTileDirs()
     }
     
     static func setDefaults(){

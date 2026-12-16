@@ -13,11 +13,11 @@ import Foundation
     
     static func load(){
         if let prefs : Settings = StatusManager.shared.getCodable(key: Settings.storeKey){
-            Settings.shared = prefs
+            shared = prefs
         }
         else{
             print("no saved data available for settings")
-            Settings.shared = Settings()
+            shared = Settings()
         }
     }
     
@@ -27,16 +27,16 @@ import Foundation
         case showOverlay
         case followLocation
         case showDirection
+        case showCurrentLocation
+        case countTrackpoints
         case distanceFilter
         case trackpointInterval
+        case minHorizontalTrackpointDistance
 #if os(iOS)
         case showCenterButton
-        case minHorizontalTrackpointDistance
         case maxSearchResults
 #elseif os(watchOS)
         case followInBackground
-        case showCurrentLocation
-        case countTrackpoints
         case showHeartRate
 #endif
     }
@@ -49,22 +49,21 @@ import Foundation
     }
     
     var followLocation : Bool = false
+    var showCurrentLocation : Bool = true
     var showDirection : Bool = true
+    var countTrackpoints : Bool = true
     var trackpointInterval: TrackpointInterval = MapDefaults.defaultTrackpointMinInterval
     var distanceFilter: LocationDistance = MapDefaults.defaultDistanceFilter{
         didSet{
             LocationService.shared.updateDistanceFilter()
         }
     }
-    
 #if os(iOS)
     var showCenterButton: Bool = false
     var maxSearchResults = MapDefaults.defaultMaxSearchResults
 #elseif os(watchOS)
-    var followInBackground : Bool = true
-    var showCurrentLocation : Bool = true
-    var countTrackpoints : Bool = true
-    var showHeartRate : Bool = true
+    var followInBackground: Bool = true
+    var showHeartRate: Bool = true
 #endif
     
     init(){
@@ -87,15 +86,18 @@ import Foundation
             distanceFilter = LocationDistance(rawValue: dist) ?? .tight
         }
         showDirection = try values.decodeIfPresent(Bool.self, forKey: .showDirection) ?? true
+        showCurrentLocation = try values.decodeIfPresent(Bool.self, forKey: .showCurrentLocation) ?? true
         if let interval = try values.decodeIfPresent(String.self, forKey: .trackpointInterval){
             trackpointInterval = TrackpointInterval(rawValue: interval) ?? .short
+        }
+        if let filterName = try values.decodeIfPresent(String.self, forKey: .distanceFilter){
+            distanceFilter = LocationDistance(rawValue: filterName) ?? MapDefaults.defaultDistanceFilter
         }
 #if os(iOS)
         showCenterButton = try values.decodeIfPresent(Bool.self, forKey: .showCenterButton) ?? false
         maxSearchResults = try values.decodeIfPresent(Int.self, forKey: .maxSearchResults) ?? MapDefaults.defaultMaxSearchResults
 #elseif os(watchOS)
         followInBackground = try values.decodeIfPresent(Bool.self, forKey: .followInBackground) ?? true
-        showCurrentLocation = try values.decodeIfPresent(Bool.self, forKey: .showCurrentLocation) ?? true
         showHeartRate = try values.decodeIfPresent(Bool.self, forKey: .showHeartRate) ?? true
 #endif
     }
@@ -111,13 +113,14 @@ import Foundation
         try container.encode(showOverlay, forKey: .showOverlay)
         try container.encode(followLocation, forKey: .followLocation)
         try container.encode(showDirection, forKey: .showDirection)
+        try container.encode(showCurrentLocation, forKey: .showCurrentLocation)
+        try container.encode(trackpointInterval.rawValue, forKey: .trackpointInterval)
         try container.encode(distanceFilter.rawValue, forKey: .distanceFilter)
 #if os(iOS)
         try container.encode(showCenterButton, forKey: .showCenterButton)
         try container.encode(maxSearchResults, forKey: .maxSearchResults)
 #elseif os(watchOS)
         try container.encode(followInBackground, forKey: .followInBackground)
-        try container.encode(showCurrentLocation, forKey: .showCurrentLocation)
         try container.encode(showHeartRate, forKey: .showHeartRate)
 #endif
     }
@@ -125,17 +128,6 @@ import Foundation
     func save(){
         StatusManager.shared.saveCodable(key: Settings.storeKey, value: self)
         print("Settings saved")
-    }
-    
-    func assertInitialTileDir(){
-        FileManager.default.assertDirectory(url: tileSource.tileDirURL)
-        let names = FileManager.default.listAllFiles(dirPath: BasePaths.tileDirURL.path())
-        for name in names{
-            if name.hasSuffix(".png"){
-                FileManager.default.moveFile(fromURL: BasePaths.tileDirURL.appendingPathComponent(name), toURL: tileSource.tileDirURL.appendingPathComponent(name))
-                print("moved file \(name)")
-            }
-        }
     }
     
 }

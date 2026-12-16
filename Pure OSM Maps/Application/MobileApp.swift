@@ -15,9 +15,8 @@ class MobileApp: NSObject, UIApplicationDelegate {
         TileSources.load()
         OverlayTileSources.load()
         Settings.load()
-        Settings.shared.assertInitialTileDir()
         MapStatus.load()
-        AppData.load()
+        TrackList.load()
     }
     
     func applicationWillTerminate(_ application: UIApplication) {
@@ -60,7 +59,7 @@ struct Mobile_App: App {
                 OverlayTileSources.shared.save()
                 Settings.shared.save()
                 MapStatus.shared.save()
-                AppData.shared.save()
+                TrackList.shared.save()
                 pauseLocationServiceIfNotRecording()
             case .active:
                 print("active")

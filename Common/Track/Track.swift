@@ -403,9 +403,7 @@ extension Track : XMLParserDelegate{
     
 }
 
-typealias TrackList = Array<Track>
-
-extension TrackList{
+extension [Track]{
     
     mutating func sortByDate(ascending: Bool){
         if ascending{
