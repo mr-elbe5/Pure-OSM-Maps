@@ -8,7 +8,7 @@ import Foundation
 import CoreLocation
 import CloudKit
 
-class TrackList : Codable{
+@Observable class TrackList : Codable{
     
     static var storeKey = "tracks"
     

@@ -19,7 +19,7 @@ struct TopMenuView: View {
                                 Image(systemName: "map")
                             }
                             .topButton()
-                            NavigationLink(destination: MapSettingsView()) {
+                            NavigationLink(destination: TracksView()) {
                                 Image(systemName: "figure.walk")
                             }
                             .topButton()

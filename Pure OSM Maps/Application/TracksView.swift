@@ -1,0 +1,120 @@
+import SwiftUI
+
+struct TracksView: View {
+
+    @State private var trackList = TrackList.shared
+    @State private var showFileImporter = false
+
+    var body: some View {
+        VStack{
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    ForEach(trackList.tracks) { track in
+                        ItemCard(track: track)
+                            .padding(.horizontal)
+                    }
+                }
+                .scrollTargetLayout()
+            }
+        }
+        //.background(.yellow)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .navigationTitle("tracks")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: {
+                    importTrack()
+                }) {
+                    Image(systemName: "square.and.arrow.down")
+                }
+            }
+        }
+        .fileImporter(isPresented: $showFileImporter, allowedContentTypes: [.gpx]) { result in
+            switch result {
+            case .success(let url):
+                loadTrack(from: url)
+            case .failure(let error):
+                print("could not import gpx file: \(error.localizedDescription)")
+            }
+        }
+
+    }
+
+    func importTrack(){
+        showFileImporter = true
+    }
+
+    /// Reads the selected GPX file and adds the parsed track to the track list.
+    /// Files picked via the importer are security-scoped and need explicit access.
+    func loadTrack(from url: URL){
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessing {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        Track.loadFromFile(gpxUrl: url) { track in
+            trackList.tracks.append(track)
+            trackList.save()
+        }
+    }
+    
+    struct ItemCard: View{
+        
+        var track: Track
+        
+        var body: some View {
+            VStack(alignment: .center){
+                Text(track.name)
+                Text(track.startTime.dateString)
+                HStack{
+                    Text(track.startTime.dateString)
+                    Spacer()
+                    HStack{
+                        Button(action: {
+                            showOnMap(track)
+                        }) {
+                            Image(systemName: "map")
+                        }
+                        .roundButton()
+                        Button(action: {
+                            export(track)
+                        }) {
+                            Image(systemName: "map")
+                        }
+                        .roundButton()
+                        Button(action: {
+                            delete(track)
+                        }) {
+                            Image(systemName: "trash")
+                        }
+                        .roundButton()
+                    }
+                    .fixedSize()
+                    .grayMenu()
+                }
+            }
+        }
+        
+        func showOnMap(_ track: Track){
+            
+        }
+        
+        func export(_ track: Track){
+            
+        }
+        
+        func delete(_ track: Track){
+            
+        }
+        
+    }
+
+}
+
+#Preview {
+    NavigationStack{
+        TracksView()
+    }
+}

@@ -17,7 +17,10 @@ class Track: NSObject, Codable, Identifiable{
             let parser = XMLParser(data: data)
             let track = Track()
             parser.delegate = track
-            guard parser.parse() else { return }
+            guard parser.parse(), !track.trackpoints.isEmpty else { return }
+            // compute distances and region from the parsed trackpoints
+            track.updateFromTrackpoints()
+            result(track)
         }
     }
     
