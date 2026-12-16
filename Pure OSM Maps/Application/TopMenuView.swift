@@ -10,22 +10,43 @@ struct TopMenuView: View {
     
     var body: some View {
         GeometryReader{ proxy in
-            ZStack(alignment: .top){
-                Color.white
-                Button(action: {
-                    MapStatus.shared.zoomIn()
-                }) {
-                    Image(systemName: "plus.circle")
+            ZStack(alignment: .topLeading){
+                Color.black
+                ZStack(alignment: .topLeading){
+                    HStack{
+                        HStack{
+                            NavigationLink(destination: MapSettingsView()) {
+                                Image(systemName: "map")
+                            }
+                            .topButton()
+                            NavigationLink(destination: MapSettingsView()) {
+                                Image(systemName: "figure.walk")
+                            }
+                            .topButton()
+                            NavigationLink(destination: SearchView()) {
+                                Image(systemName: "magnifyingglass")
+                            }
+                            .topButton()
+                        }
+                        .fixedSize()
+                        Spacer()
+                        HStack{
+                            NavigationLink(destination: PreloadView()) {
+                                Image(systemName: "square.and.arrow.down")
+                            }
+                            .topButton()
+                            NavigationLink(destination: SettingsView()) {
+                                Image(systemName: "gear")
+                            }
+                            .topButton()
+                            NavigationLink(destination: HelpView()) {
+                                Image(systemName: "info")
+                            }
+                            .topButton()
+                        }
+                        .fixedSize()
+                    }
                 }
-                .roundButton()
-                .offset(x: -proxy.size.width/2 + 20, y: 0)
-                Button(action: {
-                    MapStatus.shared.zoomOut()
-                }) {
-                    Image(systemName: "minus.circle")
-                }
-                .roundButton()
-                .offset(x: proxy.size.width/2 - 20, y: 0)
             }
             .frame(width: proxy.size.width, height: 30)
         }

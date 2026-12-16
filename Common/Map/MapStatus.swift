@@ -131,9 +131,22 @@ class MapStatus: Identifiable, Codable{
         }
         centerTile.setOffset(offsetX: tileOffsetX, offsetY: tileOffsetY)
         //print("center tile offsets: \(centerTile.offsetX),\(centerTile.offsetY)")
+        if updateType == .offset{
+            for i in 0..<MapViewModel.shared.layers.count{
+                for j in 0..<MapViewModel.shared.layers[i].tiles.count{
+                    MapViewModel.shared.layers[i].tiles[j].changeOffset(by: offsetDiff)
+                }
+            }
+        }
+        else{
+            loadTiles(updateType: updateType)
+        }
+    }
+    
+    func loadTiles(updateType: UpdateType){
+        var layers: [MapViewModel.Layer] = []
         switch updateType{
         case .complete:
-            var layers: [MapViewModel.Layer] = []
             let tiles = getTiles(tileSource: Settings.shared.tileSource)
             let layer = MapViewModel.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
             layers.append(layer)
@@ -142,10 +155,7 @@ class MapStatus: Identifiable, Codable{
                 let layer = MapViewModel.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
                 layers.append(layer)
             }
-            MapViewModel.shared.layers = layers
-            MapViewModel.shared.loadTileImages()
         case .recycle:
-            var layers: [MapViewModel.Layer] = []
             let tiles = getTiles(tileSource: Settings.shared.tileSource, recycleFromLayer: 0)
             let layer = MapViewModel.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
             layers.append(layer)
@@ -154,15 +164,15 @@ class MapStatus: Identifiable, Codable{
                 let layer = MapViewModel.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
                 layers.append(layer)
             }
-            MapViewModel.shared.layers = layers
-            MapViewModel.shared.loadTileImages()
-        case .offset:
-            for i in 0..<MapViewModel.shared.layers.count{
-                for j in 0..<MapViewModel.shared.layers[i].tiles.count{
-                    MapViewModel.shared.layers[i].tiles[j].changeOffset(by: offsetDiff)
-                }
-            }
+        default:
+            break
         }
+        MapViewModel.shared.layers = layers
+        MapViewModel.shared.loadTileImages()
+    }
+    
+    func refresh(){
+        loadTiles(updateType: .complete)
     }
     
     private func getTiles(tileSource: TileSource, recycleFromLayer: Int = -1) -> MapTileList{
@@ -209,6 +219,15 @@ class MapStatus: Identifiable, Codable{
             setZoom(zoom - 1)
             save()
         }
+    }
+    
+    func moveToCurrentLocation(){
+        moveToCoordinate(LocationStatus.shared.coordinate)
+    }
+    
+    func moveToCoordinate(_ coordinate: CLLocationCoordinate2D){
+        setCenterCoordinate(coordinate)
+        updateTiles()
     }
     
     func moveBy(offset: CGSize){

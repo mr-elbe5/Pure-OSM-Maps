@@ -33,6 +33,9 @@ extension LocationStatus: LocationServiceDelegate{
     
     func locationChanged(to location: CLLocation) {
         self.location = location
+        if Settings.shared.followLocation{
+            MapStatus.shared.moveToCoordinate(coordinate)
+        }
     }
     
     func directionChanged(to direction: CLLocationDirection) {

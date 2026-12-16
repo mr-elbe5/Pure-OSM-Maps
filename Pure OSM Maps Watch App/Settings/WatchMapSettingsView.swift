@@ -7,7 +7,7 @@
 import SwiftUI
 import OSLog
 
-struct MapSettingsView: View {
+struct WatchMapSettingsView: View {
     
     @State var settings = Settings.shared
     @State var sourceName:String = Settings.shared.tileSource.displayName

@@ -56,7 +56,7 @@ struct WatchMainView: View {
                 }
                 .roundButton()
                 .position(x: proxy.size.width - 20, y: 20)
-                NavigationLink(destination: MapSettingsView()) {
+                NavigationLink(destination: WatchMapSettingsView()) {
                     Image(systemName: "map")
                 }
                 .roundButton()

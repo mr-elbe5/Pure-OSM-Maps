@@ -160,6 +160,11 @@ class TrackRecorder: NSObject{
         delegate?.trackRecordingChanged()
     }
     
+    func pauseRecording(){
+        isRecording = false
+        delegate?.trackRecordingChanged()
+    }
+    
     func cancelTracking(){
         track = nil
         isRecording = false

@@ -9,6 +9,7 @@ import SwiftUI
 struct MainView: View {
     
     @State var mapStatus = MapStatus.shared
+    @State var settings = Settings.shared
     
     var body: some View {
         GeometryReader{ proxy in
@@ -21,17 +22,30 @@ struct MainView: View {
                         .clipped()
                     MapDragLayer()
                         .frame(width: proxy.size.width, height: proxy.size.height)
+                    if settings.showCenterButton{
+                        Button(action: {
+                            
+                        }) {
+                            Image(systemName: "circle.dotted.circle")
+                        }
+                        .roundButton()
+                    }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                AccuracyView()
+                    .position(x: 40, y: 60)
+                Button(action: {
+                    Settings.shared.followLocation = false
+                    MapStatus.shared.moveToCurrentLocation()
+                }) {
+                    Image(systemName: "record.circle")
+                }
+                .roundButton()
+                .grayMenu()
+                .position(x: proxy.size.width/2, y: 60)
                 TopMenuView()
-                LeftMenuView()
-                    .padding(10)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                    .offset(x: 0, y: 50)
                 RightMenuView()
-                    .padding(10)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                    .offset(x: 0, y: 50)
+                    .offset(x: proxy.size.width - 40, y: 40)
             }
         }
     }
