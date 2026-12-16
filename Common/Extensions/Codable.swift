@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 extension Decodable{
     
@@ -18,7 +17,7 @@ extension Decodable{
                 return result
             }
             catch (let err){
-                Logger.error(error: err)
+                print(err.localizedDescription)
             }
         }
         return nil
@@ -33,7 +32,7 @@ extension Decodable{
                 return result
             }
             catch (let err){
-                Logger.error(error: err)
+                print(err.localizedDescription)
             }
         }
         return nil

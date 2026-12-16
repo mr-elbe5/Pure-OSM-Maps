@@ -6,7 +6,6 @@
 
 import UIKit
 import UniformTypeIdentifiers
-import OSLog
 
 enum PreloaderStatus{
     case idle

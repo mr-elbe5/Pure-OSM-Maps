@@ -13,7 +13,6 @@
  */
 
 import SwiftUI
-import OSLog
 
 struct TilePreloadView: View {
     

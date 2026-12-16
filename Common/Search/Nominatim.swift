@@ -6,12 +6,11 @@
 
 import Foundation
 import CoreLocation
-import OSLog
 
 class Nominatim {
     
     static func getLocation(query: String, completion: @escaping (_ result: Array<NominatimLocation>) -> Void)  {
-        //Logger.debug(query)
+        //print(query)
         if let queryURL = URL(string: query){
             let session = URLSession.shared
             session.dataTask(with: queryURL, completionHandler: { data, response, err -> Void in
@@ -35,7 +34,7 @@ class Nominatim {
                             completion(result)
                         }
                     } catch let err {
-                        Logger.error("Nominatim error: \(err)")
+                        print("Nominatim error: \(err)")
                         completion(result)
                     }
                 } else {

@@ -6,7 +6,6 @@
 
 import SwiftUI
 import CoreLocation
-import OSLog
 
 class MapStatus: Identifiable, Codable{
     
@@ -201,9 +200,9 @@ class MapStatus: Identifiable, Codable{
     }
     
     func setZoom(_ zoom: Int){
-        //Logger.debug("setZoom \(zoom)")
+        //print("setZoom \(zoom)")
         downScale = World.downScaleFromWorld(to: zoom)
-        //Logger.debug("scale is \(scale)")
+        //print("scale is \(scale)")
         updateTiles()
     }
     

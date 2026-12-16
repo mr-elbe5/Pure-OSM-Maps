@@ -6,7 +6,6 @@
 
 import Foundation
 import CoreLocation
-import OSLog
 
 protocol TrackRecorderDelegate{
     func trackStarted()
@@ -96,7 +95,7 @@ class TrackRecorder: NSObject{
                 lastAltitude = location.altitude
                 uphill = 0
                 downhill = 0
-                Logger.debug("starting track at \(tp.coordinate.debugString)")
+                print("starting track at \(tp.coordinate.debugString)")
                 track.upDistance = 0
                 return tp
             }
@@ -104,37 +103,37 @@ class TrackRecorder: NSObject{
             // check time interval
             if let prevTimestamp = previousTrackpoint.timestamp, let timestamp = tp.timestamp{
                 let timeDiff = prevTimestamp.distance(to: timestamp)
-                //Logger.debug("timeDiff = \(timeDiff)")
+                //print("timeDiff = \(timeDiff)")
                 if timeDiff < Settings.shared.trackpointInterval.interval{
-                    //Logger.debug("skipping by time")
+                    //print("skipping by time")
                     return nil
                 }
             }
             // check distance
             let horizontalDiff = lastCoordinate.distance(to: tp.coordinate)
-            //Logger.debug("horizontalDiff = \(horizontalDiff)")
-            //Logger.debug("horizontalAccuracy = \(location.horizontalAccuracy)")
+            //print("horizontalDiff = \(horizontalDiff)")
+            //print("horizontalAccuracy = \(location.horizontalAccuracy)")
             if Settings.shared.distanceFilter == .gps{
                 if location.horizontalAccuracy >= 0, horizontalDiff < location.horizontalAccuracy{
-                    //Logger.debug("skipping location (missing accuracy)")
+                    //print("skipping location (missing accuracy)")
                     return nil
                 }
             }
             else{
                 if location.horizontalAccuracy >= 0, horizontalDiff < Settings.shared.distanceFilter.distance{
-                    //Logger.debug("skipping location (missing accuracy)")
+                    //print("skipping location (missing accuracy)")
                     return nil
                 }
             }
             lastCoordinate = location.coordinate
-            //Logger.debug("adding trackpoint at \(tp.coordinate.debugString)")
+            //print("adding trackpoint at \(tp.coordinate.debugString)")
             track.addTrackpoint(tp)
             track.distance += horizontalDiff
             //checking uphill
             if let tpAlt = tp.altitude{
                 let verticalDiff = tpAlt - lastAltitude
-                //Logger.debug("verticalDiff = \(verticalDiff)")
-                //Logger.debug("verticalAccuracy = \(location.verticalAccuracy)")
+                //print("verticalDiff = \(verticalDiff)")
+                //print("verticalAccuracy = \(location.verticalAccuracy)")
                 if location.verticalAccuracy >= 0, verticalDiff >= location.verticalAccuracy{
                     if verticalDiff > 0{
                         uphill += verticalDiff
@@ -145,7 +144,7 @@ class TrackRecorder: NSObject{
                     lastAltitude = tpAlt
                 }
                 else{
-                    //Logger.debug("skipping altitude (missing accuracy)")
+                    //print("skipping altitude (missing accuracy)")
                 }
             }
             

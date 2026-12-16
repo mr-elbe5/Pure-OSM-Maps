@@ -7,7 +7,6 @@
 import Foundation
 import CoreLocation
 import CloudKit
-import OSLog
 
 class AppData : Codable{
     
@@ -17,7 +16,7 @@ class AppData : Codable{
     
     static func load(){
         if let data: AppData = StatusManager.shared.getCodable(key: storeKey){
-            Logger.debug("got \(data.tracks.count) local tracks")
+            print("got \(data.tracks.count) local tracks")
             shared = data
         }
         else{
@@ -27,10 +26,10 @@ class AppData : Codable{
     
     func save(){
         if StatusManager.shared.saveCodable(key: Self.storeKey, value: self){
-            Logger.debug("saved \(tracks.count) local tracks")
+            print("saved \(tracks.count) local tracks")
         }
         else{
-            Logger.error("could not save map items data to StatusManager")
+            print("could not save map items data to StatusManager")
         }
     }
     

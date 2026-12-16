@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 class OverlayTileSource: TileSource{
     
@@ -63,7 +62,7 @@ extension OverlayTileSources{
             OverlayTileSources.shared.updateIndices()
         }
         else{
-            Logger.error("no saved data available for overlay tile sources")
+            print("no saved data available for overlay tile sources")
         }
         OverlayTileSources.shared.assertTileDirs()
     }
@@ -83,7 +82,7 @@ extension OverlayTileSources{
     func save(){
         assertTileDirs()
         StatusManager.shared.saveCodable(key: Self.storeKey, value: self)
-        Logger.debug("overlay tile sources saved")
+        print("overlay tile sources saved")
     }
     
     var names: Array<String>{

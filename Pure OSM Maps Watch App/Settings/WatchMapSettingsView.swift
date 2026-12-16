@@ -5,7 +5,6 @@
  */
 
 import SwiftUI
-import OSLog
 
 struct WatchMapSettingsView: View {
     
@@ -25,11 +24,11 @@ struct WatchMapSettingsView: View {
                 }
                 .pickerStyle(.navigationLink)
                 /*.onChange(of: sourceName) { oldValue, newValue in
-                    Logger.debug("source name changed from \(oldValue) to \(newValue)")
+                    print("source name changed from \(oldValue) to \(newValue)")
                     if let newSource = TileSources.shared.first(where: { $0.displayName == newValue }) {
                         Settings.shared.tileSource = newSource
                         TileProvider.shared.tileSourcesChanged()
-                        Logger.debug("set tileSource to \(newSource.name)")
+                        print("set tileSource to \(newSource.name)")
                         Settings.shared.save()
                         MapStatus.shared.tilesLoaded = false
                         MapStatus.shared.updateTiles()

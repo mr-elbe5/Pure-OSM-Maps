@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 struct MapTile: Identifiable{
     
@@ -27,7 +26,7 @@ struct MapTile: Identifiable{
     
     static func deleteTiles(dirURL: URL){
         let count = FileManager.default.deleteAllFiles(dirURL: dirURL)
-        Logger.info("MapTile \(count) tiles deleted")
+        print("MapTile \(count) tiles deleted")
     }
     
     let x: Int

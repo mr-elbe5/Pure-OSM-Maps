@@ -6,7 +6,6 @@
 
 import SwiftUI
 import CoreLocation
-import OSLog
 
 class TileProvider{
     
@@ -27,7 +26,7 @@ class TileProvider{
     
     nonisolated func fetch(request: URLRequest, tries: Int = 1) async -> Data? {
         do {
-            print("loading tile from \(request.url!)")
+            //print("loading tile from \(request.url!)")
             let (data, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse {
                 if http.statusCode == 200 { return data }
@@ -71,7 +70,7 @@ class TileProvider{
     
     func deleteTiles(dirURL: URL){
         let count = FileManager.default.deleteAllFiles(dirURL: dirURL)
-        Logger.info("TileProvider \(count) tiles deleted")
+        print("TileProvider \(count) tiles deleted")
     }
     
 }

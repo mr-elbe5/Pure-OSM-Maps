@@ -6,7 +6,6 @@
 
 import SwiftUI
 import WatchKit
-import OSLog
 
 class WatchAppDelegate: NSObject, WKApplicationDelegate {
     
@@ -25,35 +24,35 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
     }
     
     func applicationDidFinishLaunching() {
-        Logger.error("app did finish launching")
+        print("app did finish launching")
         LocationService.shared.start()
         LocationService.shared.delegate = LocationStatus.shared
         WatchHealthStatus.shared.startMonitoring()
     }
 
     func applicationDidBecomeActive(){
-        Logger.debug("app did become active")
+        print("app did become active")
         LocationService.shared.start()
     }
     
     func applicationWillResignActive(){
-        Logger.debug("app will resign active")
+        print("app will resign active")
         if !Settings.shared.followInBackground && !TrackRecorder.shared.isTracking {
-            Logger.debug("stopping location service")
+            print("stopping location service")
             LocationService.shared.stop()
         }
     }
     
     func applicationDidEnterBackground() {
-        Logger.debug("app did enter background")
+        print("app did enter background")
         if !Settings.shared.followInBackground && !TrackRecorder.shared.isTracking {
-            Logger.debug("stopping location service")
+            print("stopping location service")
             LocationService.shared.stop()
         }
     }
     
     func applicationWillEnterForeground() {
-        Logger.debug("app will enter foreground")
+        print("app will enter foreground")
         LocationService.shared.start()
     }
 

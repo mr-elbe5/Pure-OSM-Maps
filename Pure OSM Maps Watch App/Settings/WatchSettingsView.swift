@@ -5,7 +5,6 @@
  */
 
 import SwiftUI
-import OSLog
 
 struct WatchSettingsView: View {
     

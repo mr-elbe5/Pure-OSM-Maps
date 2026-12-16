@@ -6,7 +6,6 @@
 
 import Foundation
 import CoreLocation
-import OSLog
 
 class SearchStatus: Identifiable, Codable{
     
@@ -19,7 +18,7 @@ class SearchStatus: Identifiable, Codable{
             SearchStatus.shared = status
         }
         else{
-            Logger.error("no saved data available for search status")
+            print("no saved data available for search status")
             SearchStatus.shared = SearchStatus()
         }
     }

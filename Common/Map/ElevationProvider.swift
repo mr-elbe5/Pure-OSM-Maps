@@ -5,7 +5,6 @@
  */
 
 import CoreLocation
-import OSLog
 
 class ElevationProvider{
     
@@ -16,7 +15,7 @@ class ElevationProvider{
             let request = URLRequest(url: url, cachePolicy: .reloadIgnoringCacheData, timeoutInterval: 5.0)
             let task = getElevationTask(request: request, result: result)
             DispatchQueue.global(qos: .userInitiated).async{
-                //Logger.debug("getting elevation")
+                //print("getting elevation")
                 task.resume()
             }
         }
@@ -33,20 +32,20 @@ class ElevationProvider{
                 statusCode = httpResponse.statusCode
             }
             if statusCode == 200, let data = data, let string = String(data: data, encoding: .utf8), let elevation = Double(string){
-                //Logger.debug("ElevationProvider got elevation \(elevation)")
+                //print("ElevationProvider got elevation \(elevation)")
                 result(elevation)
                 return
             }
             if let err = err {
                 switch (err as? URLError)?.code {
                 case .some(.timedOut):
-                    Logger.error("ElevationProvider timeout getting elevation, error: \(err.localizedDescription)")
+                    print("ElevationProvider timeout getting elevation, error: \(err.localizedDescription)")
                 default:
-                    Logger.error("ElevationProvider getting elevation failed, error: \(err.localizedDescription)")
+                    print("ElevationProvider getting elevation failed, error: \(err.localizedDescription)")
                 }
             }
             else{
-                Logger.debug("ElevationProvider getting elevation , statusCode=\(statusCode)")
+                print("ElevationProvider getting elevation , statusCode=\(statusCode)")
             }
             result(0)
         }

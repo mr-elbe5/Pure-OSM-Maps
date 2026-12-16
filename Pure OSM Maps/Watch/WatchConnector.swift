@@ -5,7 +5,6 @@
  */
 
 import WatchConnectivity
-import OSLog
 
 class WatchConnector: NSObject {
     
@@ -27,9 +26,9 @@ class WatchConnector: NSObject {
     }
     
     func sendTrack(_ track: Track, completion: @escaping (Bool) -> Void) {
-        Logger.debug("sending track")
+        print("sending track")
         if !isWatchConnected {
-            Logger.error("not connected to phone")
+            print("not connected to phone")
             completion(false)
             return
         }
@@ -47,14 +46,14 @@ class WatchConnector: NSObject {
                 }
             }
         }) { error in
-            Logger.error("error sending route: \(error)")
+            print("error sending route: \(error)")
         }
     }
     
     func sendTileSources(completion: @escaping (Bool) -> Void){
-        Logger.debug("sending tile sources")
+        print("sending tile sources")
         if !isWatchConnected {
-            Logger.error("not connected to phone")
+            print("not connected to phone")
             completion(false)
             return
         }
@@ -74,7 +73,7 @@ class WatchConnector: NSObject {
                 }
             }
         }) { error in
-            Logger.error("error sending tileSources: \(error)")
+            print("error sending tileSources: \(error)")
         }
     }
     
@@ -84,38 +83,38 @@ extension WatchConnector: WCSessionDelegate {
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
         if let error = error{
-            Logger.error("Watch session failed with:\(String(describing: error))")
+            print("Watch session failed with:\(String(describing: error))")
             return
         }
-        Logger.debug("Watch session is paired: \(session.isPaired)")
-        Logger.debug("Watch session is activated: \(session.activationState == .activated)")
+        print("Watch session is paired: \(session.isPaired)")
+        print("Watch session is activated: \(session.activationState == .activated)")
     }
     
     func sessionReachabilityDidChange(_ session: WCSession) {
-        Logger.debug("Watch session reachability is: \(session.isReachable)")
+        print("Watch session reachability is: \(session.isReachable)")
     }
 
     func sessionDidBecomeInactive(_ session: WCSession) {
-        Logger.debug("sessionDidBecomeInactive: \(session)")
+        print("sessionDidBecomeInactive: \(session)")
     }
 
     func sessionDidDeactivate(_ session: WCSession) {
-        Logger.debug("sessionDidDeactivate: \(session)")
+        print("sessionDidDeactivate: \(session)")
     }
 
     func session(_: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
-        //Logger.debug("didReceiveMessage: \(message)")
+        //print("didReceiveMessage: \(message)")
         if let request = message["request"] as? String {
             switch request {
             case "connection":
-                //Logger.debug("got connection request")
+                //print("got connection request")
                 replyHandler(["connected": true as Any])
             case "saveTrack":
-                Logger.debug("receiving track from watch")
+                print("receiving track from watch")
                 if let json = message["json"] as? String, let track = createTrack(json: json){
                     AppData.shared.tracks.append(track)
                     AppData.shared.save()
-                    //Logger.debug("saved track on phone")
+                    //print("saved track on phone")
                     replyHandler(["success": true as Any])
                 }
                 else{
@@ -140,7 +139,7 @@ extension WatchConnector: WCSessionDelegate {
                     return track
                 }
                 catch (let err){
-                    Logger.error(err.localizedDescription)
+                    print(err.localizedDescription)
                 }
             }
             return nil

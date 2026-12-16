@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 protocol DownloadDelegate {
     func downloadSucceeded()
@@ -33,7 +32,7 @@ class TileDownloadOperation : AsyncOperation, @unchecked Sendable {
             }
             else{
                 DispatchQueue.main.async { [self] in
-                    Logger.debug("TileDownloadOperation loading \(tile.shortDescription)")
+                    print("TileDownloadOperation loading \(tile.shortDescription)")
                     delegate?.downloadWithError()
                 }
             }

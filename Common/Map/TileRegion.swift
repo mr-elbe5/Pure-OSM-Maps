@@ -5,7 +5,6 @@
  */
 
 import SwiftUI
-import OSLog
 
 class TileRegion : CoordinateRegion{
     
@@ -46,7 +45,7 @@ class TileRegion : CoordinateRegion{
     
     func getJson() -> String{
         let json:String = toJSON()
-        Logger.debug("encoded tile region size: \(json.size())")
+        print("encoded tile region size: \(json.size())")
         return json
     }
     

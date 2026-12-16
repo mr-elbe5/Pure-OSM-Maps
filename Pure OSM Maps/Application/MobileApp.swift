@@ -5,12 +5,11 @@
  */
 
 import SwiftUI
-import OSLog
 
 class MobileApp: NSObject, UIApplicationDelegate {
     
     override init(){
-        Logger.debug("App init")
+        print("App init")
         BasePaths.initializeDirs()
         MapDefaults.startZoom = 14
         TileSources.load()
@@ -22,10 +21,10 @@ class MobileApp: NSObject, UIApplicationDelegate {
     }
     
     func applicationWillTerminate(_ application: UIApplication) {
-        Logger.debug("app will terminate")
+        print("app will terminate")
         let count = FileManager.default.deleteTemporaryFiles()
         if count > 0{
-            Logger.debug("\(count) temporary file(s) deleted")
+            print("\(count) temporary file(s) deleted")
         }
     }
     
@@ -53,10 +52,10 @@ struct Mobile_App: App {
         .onChange(of: scenePhase) { _, phase in
             switch phase {
             case .inactive:
-                Logger.debug("inactive")
+                print("inactive")
                 break
             case .background:
-                Logger.debug("background")
+                print("background")
                 TileSources.shared.save()
                 OverlayTileSources.shared.save()
                 Settings.shared.save()
@@ -64,7 +63,7 @@ struct Mobile_App: App {
                 AppData.shared.save()
                 pauseLocationServiceIfNotRecording()
             case .active:
-                Logger.debug("active")
+                print("active")
                 assertLocationService()
             @unknown default:
                 break

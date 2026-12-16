@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 class TileSource: Codable, Hashable{
     
@@ -79,7 +78,7 @@ extension TileSources{
             TileSources.shared = list
         }
         else{
-            Logger.error("no saved data available for tile sources")
+            print("no saved data available for tile sources")
         }
     }
     
@@ -91,7 +90,7 @@ extension TileSources{
     func save(){
         assertTileDirs()
         StatusManager.shared.saveCodable(key: Self.storeKey, value: self)
-        Logger.debug("tile sources saved")
+        print("tile sources saved")
     }
     
     var names: Array<String>{

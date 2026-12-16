@@ -6,7 +6,6 @@
 
 import Foundation
 import HealthKit
-import OSLog
 
 @Observable class WatchHealthStatus: NSObject {
     
@@ -53,7 +52,7 @@ import OSLog
     }
     
     private func process(samples: [HKQuantitySample]) {
-        //Logger.info("process heart rate")
+        //print("process heart rate")
         for sample in samples {
             if sample.endDate > appStartTime {
                 let heartRateUnit = HKUnit.count().unitDivided(by: HKUnit.minute())

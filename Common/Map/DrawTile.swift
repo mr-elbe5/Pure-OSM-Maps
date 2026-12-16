@@ -5,7 +5,6 @@
  */
 
 import SwiftUI
-import OSLog
 
 class DrawTileData{
     
@@ -39,7 +38,7 @@ class DrawTileData{
     }
     
     func draw(){
-        if let imageData = tile.imageData, let image = OSImage(data: imageData){
+        if let imageData = tile.imageData, let image = UIImage(data: imageData){
             image.draw(in: drawRect)
         }
     }

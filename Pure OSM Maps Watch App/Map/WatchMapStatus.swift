@@ -7,7 +7,6 @@
 import Foundation
 import CoreLocation
 import WatchKit
-import OSLog
 
 typealias MapTileRow = [MapTile]
 typealias MapTileGrid = [MapTileRow]
@@ -59,7 +58,7 @@ typealias MapTileGrid = [MapTileRow]
         centerCoordinate = LocationStatus.shared.coordinate
         gridWidth = 2 * (Int(floor(screenSize.width/2 / World.tileExtent)) + 2) + 1
         gridHeight = 2 * (Int(floor(screenSize.height/2 / World.tileExtent)) + 2) + 1
-        //Logger.debug("grid size = \(gridWidth) x \(gridHeight)")
+        //print("grid size = \(gridWidth) x \(gridHeight)")
         for _ in 0..<gridHeight {
             var row = MapTileRow()
             for _ in 0..<gridWidth {
@@ -213,7 +212,7 @@ typealias MapTileGrid = [MapTileRow]
 extension WatchMapStatus: LocationServiceDelegate{
     
     func locationChanged(to location: CLLocation) {
-        //Logger.debug("locationChanged to \(location.coordinate)")
+        //print("locationChanged to \(location.coordinate)")
         self.setCurrentCoordinate(location.coordinate)
         if Settings.shared.followLocation {
             self.setCenterCoordinate(location.coordinate)

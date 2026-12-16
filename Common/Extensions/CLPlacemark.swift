@@ -6,7 +6,6 @@
 
 import Foundation
 import CoreLocation
-import OSLog
 
 extension CLPlacemark{
     
@@ -18,16 +17,16 @@ extension CLPlacemark{
         //todo
         /*CLGeocoder().reverseGeocodeLocation(location, completionHandler: { (placemarks, error) in
             if let error = error{
-                Logger.error(error: error)
+                print(error: error)
                 result(nil)
                 return
             }
             if let placemark =  placemarks?[0]{
-                //Logger.debug("got placemark")
+                //print("got placemark")
                 result(placemark)
             }
             else{
-                //Logger.debug("no placemark")
+                //print("no placemark")
                 result(nil)
             }
         })*/

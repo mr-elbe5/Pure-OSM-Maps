@@ -6,7 +6,6 @@
 
 import SwiftUI
 import CoreLocation
-import OSLog
 
 @Observable class MapViewModel{
     

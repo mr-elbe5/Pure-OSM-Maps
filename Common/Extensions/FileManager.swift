@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 extension FileManager {
     
@@ -53,10 +52,10 @@ extension FileManager {
         if !fileExists(atPath: url.path, isDirectory: &isDir) {
             do{
                 try createDirectory(at: url, withIntermediateDirectories: true)
-                Logger.info("created directory: \(url.path)")
+                print("created directory: \(url.path)")
             }
             catch let err{
-                Logger.error("FileController could not create directory \(url.path)", err)
+                print("FileController could not create directory \(url.path)", err)
                 return false
             }
         }
@@ -72,7 +71,7 @@ extension FileManager {
                 try createDirectory(at: dirUrl, withIntermediateDirectories: true)
             }
             catch let err{
-                Logger.error("FileController could not create directory", err)
+                print("FileController could not create directory", err)
                 return false
             }
         }
@@ -86,7 +85,7 @@ extension FileManager {
             try data.write(to: url, options: .atomic)
             return true
         } catch let err{
-            Logger.error("FileController could not save file", err)
+            print("FileController could not save file", err)
             return false
         }
     }
@@ -98,7 +97,7 @@ extension FileManager {
             try text.write(to: url, atomically: true, encoding: .utf8)
             return true
         } catch let err{
-            Logger.error("FileController could not save file", err)
+            print("FileController could not save file", err)
             return false
         }
     }
@@ -119,7 +118,7 @@ extension FileManager {
             try copyItem(at: fromDir.appendingPathComponent(name), to: toDir.appendingPathComponent(name))
             return true
         } catch let err{
-            Logger.error("FileController could not copy file", err)
+            print("FileController could not copy file", err)
             return false
         }
     }
@@ -133,7 +132,7 @@ extension FileManager {
             try FileManager.default.copyItem(at: fromURL, to: toURL)
             return true
         } catch let err{
-            Logger.error("FileController could not copy file", err)
+            print("FileController could not copy file", err)
             return false
         }
     }
@@ -147,7 +146,7 @@ extension FileManager {
             try FileManager.default.moveItem(at: fromURL, to: toURL)
             return true
         } catch let err{
-            Logger.error("FileController could not move file", err)
+            print("FileController could not move file", err)
             return false
         }
     }
@@ -198,11 +197,11 @@ extension FileManager {
         var count = 0
         for name in names{
             if deleteFile(url: dirURL.appendingPathComponent(name)){
-                Logger.debug("deleted \(name)")
+                print("deleted \(name)")
                 count += 1
             }
         }
-        Logger.debug("deleted \(count) file(s)")
+        print("deleted \(count) file(s)")
         return count
     }
     

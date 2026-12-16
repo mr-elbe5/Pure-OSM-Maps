@@ -6,7 +6,6 @@
 
 import SwiftUI
 import CoreLocation
-import OSLog
 
 class TrackImageCreator{
     
@@ -38,7 +37,7 @@ class TrackImageCreator{
         if let data = img.jpegData(compressionQuality: 0.85){
             _ = FileManager.default.assertDirectoryFor(url: track.previewURL)
             if !FileManager.default.saveFile(data: data, url: track.previewURL){
-                Logger.error("preview could not be saved at \(track.previewURL)")
+                print("preview could not be saved at \(track.previewURL)")
                 return nil
             }
         }
@@ -52,7 +51,7 @@ class TrackImageCreator{
                 let trackpoint = track.trackpoints[idx]
                 let mapPoint = CGPoint(trackpoint.coordinate)
                 let drawPoint = CGPoint(x: (mapPoint.x - worldViewRect.minX)*downScale, y: (mapPoint.y - worldViewRect.minY)*downScale)
-                //Logger.debug("drawPoint = \(drawPoint)")
+                //print("drawPoint = \(drawPoint)")
                 drawPoints.append(drawPoint)
             }
             ctx.beginPath()

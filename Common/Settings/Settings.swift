@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 @Observable class Settings: Identifiable, Codable{
     
     static var storeKey = "settings"
@@ -17,7 +16,7 @@ import OSLog
             Settings.shared = prefs
         }
         else{
-            Logger.error("no saved data available for settings")
+            print("no saved data available for settings")
             Settings.shared = Settings()
         }
     }
@@ -125,7 +124,7 @@ import OSLog
     
     func save(){
         StatusManager.shared.saveCodable(key: Settings.storeKey, value: self)
-        Logger.debug("Settings saved")
+        print("Settings saved")
     }
     
     func assertInitialTileDir(){
@@ -134,7 +133,7 @@ import OSLog
         for name in names{
             if name.hasSuffix(".png"){
                 FileManager.default.moveFile(fromURL: BasePaths.tileDirURL.appendingPathComponent(name), toURL: tileSource.tileDirURL.appendingPathComponent(name))
-                Logger.info("moved file \(name)")
+                print("moved file \(name)")
             }
         }
     }

@@ -5,7 +5,6 @@
  */
 
 import Foundation
-import OSLog
 
 class TileData: Codable{
     

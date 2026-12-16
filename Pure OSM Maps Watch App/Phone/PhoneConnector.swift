@@ -6,7 +6,6 @@
 
 import WatchKit
 import WatchConnectivity
-import OSLog
 
 @Observable class PhoneConnector: NSObject {
     
@@ -36,26 +35,26 @@ import OSLog
     }
     
     func requestConnection() {
-        //Logger.debug("sending connection request")
+        //print("sending connection request")
         let request = ["request": "connection"]
         session?.sendMessage(
             request,
             replyHandler: { response in
-                //Logger.debug("Received response \(response)")
+                //print("Received response \(response)")
                 DispatchQueue.main.async {
                     let result = response["connected"] as? Bool ?? false
                     self.connectionState = result ? .connectionEstablished : .connectionFailed
                 }
             },
             errorHandler: { error in
-                Logger.error("Error sending message:", error)
+                print("Error sending message:", error)
                 self.connectionState = .connectionFailed
             }
         )
     }
     
     func saveTrack(json: String, completion: @escaping (Bool) -> Void) {
-        //Logger.info("watch saving track")
+        //print("watch saving track")
         let request = ["request": "saveTrack", "json": json] as [String : Any]
         session?.sendMessage(
             request,
@@ -63,11 +62,11 @@ import OSLog
                 DispatchQueue.main.async {
                     if let success = response["success"] as? Bool {
                         if success {
-                            //Logger.info("track saved on phone")
+                            //print("track saved on phone")
                             completion(true)
                         }
                         else{
-                            Logger.error("track not saved on phone")
+                            print("track not saved on phone")
                             completion(false)
                         }
                     }
@@ -77,14 +76,14 @@ import OSLog
                 }
             },
             errorHandler: { error in
-                Logger.error("Error sending message:", error)
+                print("Error sending message:", error)
                 completion(false)
             }
         )
     }
     
     func preloadTiles(completion: @escaping (Bool) -> Void) {
-        //Logger.info("watch saving track")
+        //print("watch saving track")
         let request = ["request": "preparePreload"] as [String : Any]
         session?.sendMessage(
             request,
@@ -92,7 +91,7 @@ import OSLog
                 
             },
             errorHandler: { error in
-                Logger.error("Error sending message:", error)
+                print("Error sending message:", error)
                 completion(false)
             }
         )
@@ -101,15 +100,15 @@ import OSLog
 
 extension PhoneConnector: WCSessionDelegate {
     func session(_: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {
-        Logger.debug("activationDidCompleteWith activationState:\(activationState.rawValue), error: \(String(describing: error))")
+        print("activationDidCompleteWith activationState:\(activationState.rawValue), error: \(String(describing: error))")
     }
     
     func session(_: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
-        //Logger.debug("didReceiveMessage: \(message["request"] as? String ?? "")")
+        //print("didReceiveMessage: \(message["request"] as? String ?? "")")
         if let request = message["request"] as? String {
             switch request {
             case "connection":
-                Logger.debug("got connection request")
+                print("got connection request")
                 replyHandler(["connected": true as Any])
             case "tileUpload":
                 let zoom = message["zoom"] as? Int ?? 0
@@ -122,11 +121,11 @@ extension PhoneConnector: WCSessionDelegate {
                         FileManager.default.deleteFile(url: tile.fileUrl)
                     }
                     if FileManager.default.saveFile(data: data, url: tile.fileUrl){
-                        //Logger.debug("file \(tile.fileUrl.lastPathComponent) received from phone")
+                        //print("file \(tile.fileUrl.lastPathComponent) received from phone")
                         replyHandler(["success": true])
                     }
                     else{
-                        Logger.error("could not save file \(tile.fileUrl.lastPathComponent)")
+                        print("could not save file \(tile.fileUrl.lastPathComponent)")
                         replyHandler(["success": false])
                     }
                 }
