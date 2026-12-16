@@ -1,12 +1,12 @@
 /*
- OSM Maps (Watch)
+ OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
 
 import SwiftUI
 
-struct MapLinesCanvas: View{
+struct TrackCanvas: View{
     
     @State var mapStatus = MapStatus.shared
     @State var trackStatus = TrackStatus.shared
@@ -24,18 +24,6 @@ struct MapLinesCanvas: View{
                 context.stroke(path, with: .color(.yellow), lineWidth: 3)
             }
         }
-        .gesture(DragGesture()
-            .onChanged { gesture in
-                Settings.shared.followLocation = false
-                let dragOffset = gesture.translation
-                let diff = CGSize(width: dragOffset.width - lastOffset.width, height: dragOffset.height - lastOffset.height)
-                mapStatus.moveBy(offset: diff)
-                lastOffset = dragOffset
-            }
-            .onEnded { _ in
-                lastOffset = .zero
-            }
-        )
     }
     
 }

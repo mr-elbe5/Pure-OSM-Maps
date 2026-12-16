@@ -23,12 +23,12 @@ struct WatchMainView: View {
                     .background(.secondary)
                     .clipped()
                     .focusable()
-                MapLinesCanvas(size: proxy.size)
+                TrackCanvas(size: proxy.size)
                     .frame(width: proxy.size.width, height: proxy.size.height)
                     .background(.clear)
                     .clipped()
                 if settings.showCurrentLocation{
-                    WatchLocationView()
+                    LocationView()
                         .offset(mapStatus.currentLocationOffset)
                 }
                 AccuracyView()

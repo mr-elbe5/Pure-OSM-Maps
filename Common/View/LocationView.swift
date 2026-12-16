@@ -1,5 +1,5 @@
 /*
- OSM Maps (Watch)
+ OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -8,7 +8,7 @@ import Foundation
 import SwiftUI
 import CoreLocation
 
-struct WatchLocationView: View {
+struct LocationView: View {
     
     @State var locationStatus = LocationStatus.shared
     @State var settings = Settings.shared
@@ -54,5 +54,5 @@ struct Triangle: Shape {
 }
 
 #Preview {
-    WatchLocationView()
+    LocationView()
 }

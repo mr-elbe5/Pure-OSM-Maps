@@ -12,6 +12,7 @@ import CoreLocation
     static var shared = MapViewModel()
     
     var layers: [Layer] = []
+    var currentLocationOffset: CGSize = .zero
     private var loading: Set<String> = []
     
     func loadTileImages() {

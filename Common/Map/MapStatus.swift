@@ -7,7 +7,7 @@
 import SwiftUI
 import CoreLocation
 
-class MapStatus: Identifiable, Codable{
+@Observable class MapStatus: Identifiable, Codable{
     
     static var storeKey = "mapstatus"
     
@@ -38,15 +38,10 @@ class MapStatus: Identifiable, Codable{
     private var centerCoordinate: CLLocationCoordinate2D = MapDefaults.startLocation.coordinate
     private var viewSize: CGSize = .zero
     private var centerTile: MapTile = .zero
+    var currentLocationOffset: CGSize = .zero
     
     private var scaledWorldCenterPoint: CGPoint{
         World.scaledPoint(centerCoordinate, downScale: downScale)
-    }
-    
-    var currentLocationOffset: CGSize{
-        let scaledWorldPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
-        let scaledLocationWorldPoint = World.scaledPoint(LocationStatus.shared.coordinate, downScale: downScale)
-        return CGSize(width: scaledWorldPoint.x - scaledLocationWorldPoint.x, height: scaledWorldPoint.y - scaledLocationWorldPoint.y)
     }
     
     var coordinateRegion: CoordinateRegion{
@@ -126,7 +121,7 @@ class MapStatus: Identifiable, Codable{
             centerTile = MapTile(zoom: zoom, x: centerX, y: centerY, tileSource: Settings.shared.tileSource)
         }
         if updateType != .offset{
-            print("update type: \(updateType.rawValue)")
+            //print("update type: \(updateType.rawValue)")
         }
         centerTile.setOffset(offsetX: tileOffsetX, offsetY: tileOffsetY)
         //print("center tile offsets: \(centerTile.offsetX),\(centerTile.offsetY)")
@@ -199,6 +194,12 @@ class MapStatus: Identifiable, Codable{
         return list
     }
     
+    func updateCurrentLocationOffset(){
+        let scaledWorldPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
+        let scaledLocationWorldPoint = World.scaledPoint(LocationStatus.shared.coordinate, downScale: downScale)
+        currentLocationOffset = CGSize(width: scaledLocationWorldPoint.x - scaledWorldPoint.x, height: scaledLocationWorldPoint.y - scaledWorldPoint.y)
+    }
+    
     func setZoom(_ zoom: Int){
         //print("setZoom \(zoom)")
         downScale = World.downScaleFromWorld(to: zoom)
@@ -227,15 +228,15 @@ class MapStatus: Identifiable, Codable{
     func moveToCoordinate(_ coordinate: CLLocationCoordinate2D){
         setCenterCoordinate(coordinate)
         updateTiles()
+        updateCurrentLocationOffset()
     }
     
     func moveBy(offset: CGSize){
         var scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
         scaledCenterPoint.x -= offset.width
         scaledCenterPoint.y -= offset.height
-        centerCoordinate = World.coordinate(scaledPoint: scaledCenterPoint, downScale: downScale)
-        //print("moving to coordinate \(centerCoordinate)")
-        updateTiles()
+        let coordinate = World.coordinate(scaledPoint: scaledCenterPoint, downScale: downScale)
+        moveToCoordinate(coordinate)
     }
         
     func getScreenPoints(_ mappoints: [Mappoint], size: CGSize) -> [CGPoint]{

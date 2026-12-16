@@ -20,8 +20,16 @@ struct MainView: View {
                         .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 1.0))
                         .frame(width: proxy.size.width, height: proxy.size.height)
                         .clipped()
+                    TrackCanvas(size: proxy.size)
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                        .background(.clear)
+                        .clipped()
                     MapDragLayer()
                         .frame(width: proxy.size.width, height: proxy.size.height)
+                    if settings.showCurrentLocation{
+                        LocationView()
+                            .offset(mapStatus.currentLocationOffset)
+                    }
                     if settings.showCenterButton{
                         Button(action: {
                             
@@ -30,6 +38,8 @@ struct MainView: View {
                         }
                         .roundButton()
                     }
+                    RightMenuView()
+                        .offset(x: proxy.size.width/2 - 20, y: 0)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 AccuracyView()
@@ -41,11 +51,8 @@ struct MainView: View {
                     Image(systemName: "record.circle")
                 }
                 .roundButton()
-                .grayMenu()
                 .position(x: proxy.size.width/2, y: 60)
                 TopMenuView()
-                RightMenuView()
-                    .offset(x: proxy.size.width - 40, y: 40)
             }
         }
     }
