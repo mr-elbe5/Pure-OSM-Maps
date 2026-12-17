@@ -17,7 +17,6 @@ struct TracksView: View {
                 .scrollTargetLayout()
             }
         }
-        //.background(.yellow)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .navigationTitle("tracks")
         .navigationBarTitleDisplayMode(.inline)
@@ -55,6 +54,7 @@ struct TracksView: View {
             }
         }
         Track.loadFromFile(gpxUrl: url) { track in
+            track.assertPreview()
             trackList.tracks.append(track)
             trackList.save()
         }
@@ -81,7 +81,7 @@ struct TracksView: View {
                         Button(action: {
                             export(track)
                         }) {
-                            Image(systemName: "map")
+                            Image(systemName: "square.and.arrow.up")
                         }
                         .roundButton()
                         Button(action: {
@@ -93,6 +93,11 @@ struct TracksView: View {
                     }
                     .fixedSize()
                     .grayMenu()
+                }
+                if track.previewExists, let image = track.getPreview(){
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
                 }
             }
         }

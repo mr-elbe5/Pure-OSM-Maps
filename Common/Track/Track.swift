@@ -8,7 +8,7 @@ import SwiftUI
 import CoreLocation
 import CloudKit
 
-class Track: NSObject, Codable, Identifiable{
+@Observable class Track: NSObject, Codable, Identifiable{
     
     static var previewSize: CGFloat = 512
     
@@ -64,6 +64,7 @@ class Track: NSObject, Codable, Identifiable{
     var downDistance : CGFloat
     var coordinateRegion : CoordinateRegion? = nil
     var centerCoordinate : CLLocationCoordinate2D? = nil
+    var previewExists: Bool = false
     
     var currentTag: String? = nil
     var currentPoint: Trackpoint? = nil
@@ -105,8 +106,6 @@ class Track: NSObject, Codable, Identifiable{
         trackpoints.last?.coordinate
     }
     
-#if !os(watchOS)
-    
     var fileName: String{
         "track_\(id).jpg"
     }
@@ -114,8 +113,6 @@ class Track: NSObject, Codable, Identifiable{
     var previewURL: URL{
         BasePaths.previewDirURL.appendingPathComponent(fileName)
     }
-    
-#endif
     
     override init(){
         id = UUID()
@@ -148,6 +145,7 @@ class Track: NSObject, Codable, Identifiable{
         if coordinateRegion == nil{
             updateCoordinateRegion()
         }
+        assertPreview()
     }
     
     func encode(to encoder: Encoder) throws {
@@ -164,39 +162,6 @@ class Track: NSObject, Codable, Identifiable{
         try container.encodeIfPresent(centerCoordinate?.longitude, forKey: .centerCoordinateLongitude)
         
     }
- 
-#if !os(watchOS)
-    
-    func getPreviewFile() -> Data?{
-        FileManager.default.readFile(url: previewURL)
-    }
-    
-    func assertPreview(){
-        if !FileManager.default.fileExists(url: previewURL){
-            TrackImageCreator.createImage(track: self)
-        }
-    }
-    
-    func getPreview() -> UIImage?{
-        if let data = getPreviewFile(){
-            return UIImage(data: data)
-        } else{
-            return TrackImageCreator.createImage(track: self)
-        }
-    }
-    
-    func prepareToDelete(){
-        if FileManager.default.fileExists(url: previewURL){
-            FileManager.default.deleteFile(url: previewURL)
-        }
-    }
-    
-#else
-    
-    func prepareToDelete(){
-    }
-    
-#endif
     
     func update(from track: Track){
         trackpoints.removeAll()
@@ -354,6 +319,54 @@ class Track: NSObject, Codable, Identifiable{
         return str
     }
     
+}
+
+extension Track{
+    
+#if !os(watchOS)
+    
+    func getPreviewFile() -> Data?{
+        FileManager.default.readFile(url: previewURL)
+    }
+    
+    func assertPreview(){
+        if FileManager.default.fileExists(url: previewURL){
+            if !previewExists{
+                previewExists = true
+            }
+        } else{
+            Task{
+                if await TrackImageCreator.createImage(track: self){
+                    await MainActor.run{
+                        previewExists = true
+                    }
+                }
+            }
+        }
+    }
+
+    func getPreview() -> UIImage?{
+        if previewExists, let data = getPreviewFile(){
+            return UIImage(data: data) ?? nil
+        }
+        return nil
+    }
+    
+    func prepareToDelete(){
+        if FileManager.default.fileExists(url: previewURL){
+            FileManager.default.deleteFile(url: previewURL)
+        }
+    }
+    
+#else
+    
+    func assertPreview(){
+    }
+    
+    func prepareToDelete(){
+    }
+    
+#endif
 }
 
 extension Track : XMLParserDelegate{
