@@ -15,7 +15,7 @@ struct HelpView: View {
             Color.blue
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("help")
+        .navigationTitle("help".localize())
     }
 }
     

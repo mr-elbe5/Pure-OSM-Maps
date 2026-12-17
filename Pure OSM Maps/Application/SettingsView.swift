@@ -15,7 +15,7 @@ struct SettingsView: View {
             Color.yellow
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("settings")
+        .navigationTitle("settings".localize())
     }
 }
     

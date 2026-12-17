@@ -9,7 +9,7 @@ import SwiftUI
 struct WatchMainView: View {
     
     @State var trackRecorder = TrackRecorder.shared
-    @State var trackStatus = TrackStatus.shared
+    @State var visibleTrack = VisibleTrack.shared
     @State var healthStatus = WatchHealthStatus.shared
     @State var settings = Settings.shared
     @State var mapStatus = MapStatus.shared
@@ -23,10 +23,7 @@ struct WatchMainView: View {
                     .background(.secondary)
                     .clipped()
                     .focusable()
-                TrackCanvas(size: proxy.size)
-                    .frame(width: proxy.size.width, height: proxy.size.height)
-                    .background(.clear)
-                    .clipped()
+                MapTopLayer()
                 if settings.showCurrentLocation{
                     LocationView()
                         .offset(mapStatus.currentLocationOffset)

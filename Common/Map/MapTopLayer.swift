@@ -6,17 +6,25 @@
 
 import SwiftUI
 
-struct MapDragLayer: View{
+struct MapTopLayer: View{
     
     @State var mapStatus = MapStatus.shared
-    @State var trackStatus = TrackStatus.shared
+    @State var trackStatus = VisibleTrack.shared
     
     @State private var lastOffset = CGSize.zero
     
     var body: some View{
         Canvas { context, size in
-            if trackStatus.isTracking, let track = TrackRecorder.shared.track {
-                let points = mapStatus.getScreenPoints(track.trackpoints, size: size)
+            if !trackStatus.trackpoints.isEmpty{
+                var points = [CGPoint]()
+                let scaledCenterPoint = World.scaledPoint(mapStatus.getCenterCoordinate(), downScale: mapStatus.getDownScale())
+                let originX: Double = scaledCenterPoint.x - size.width/2.0
+                let originY: Double = scaledCenterPoint.y - size.height/2.0
+                for point in trackStatus.trackpoints{
+                    let pnt = World.scaledPoint(point.coordinate, downScale: mapStatus.getDownScale())
+                    let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
+                    points.append(cgpnt)
+                }
                 var path = Path()
                 path.addLines(points)
                 context.stroke(path, with: .color(.yellow), lineWidth: 3)

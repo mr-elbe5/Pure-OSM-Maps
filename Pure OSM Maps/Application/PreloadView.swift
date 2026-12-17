@@ -15,7 +15,7 @@ struct PreloadView: View {
             Color.yellow
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("preload")
+        .navigationTitle("preload".localize())
     }
 }
     

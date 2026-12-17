@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct TracksView: View {
+struct TrackListView: View {
 
     @State private var trackList = TrackList.shared
     @State private var showFileImporter = false
@@ -18,7 +18,7 @@ struct TracksView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("tracks")
+        .navigationTitle("tracks".localize())
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -120,6 +120,6 @@ struct TracksView: View {
 
 #Preview {
     NavigationStack{
-        TracksView()
+        TrackListView()
     }
 }

@@ -15,7 +15,7 @@ struct SearchView: View {
             Color.green
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("settings")
+        .navigationTitle("search".localize())
     }
 }
     

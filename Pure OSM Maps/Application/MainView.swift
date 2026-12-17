@@ -9,6 +9,7 @@ import SwiftUI
 struct MainView: View {
     
     @State var mapStatus = MapStatus.shared
+    @State var visibleTrack = VisibleTrack.shared
     @State var settings = Settings.shared
     
     var body: some View {
@@ -20,11 +21,7 @@ struct MainView: View {
                         .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 1.0))
                         .frame(width: proxy.size.width, height: proxy.size.height)
                         .clipped()
-                    TrackCanvas(size: proxy.size)
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .background(.clear)
-                        .clipped()
-                    MapDragLayer()
+                    MapTopLayer()
                         .frame(width: proxy.size.width, height: proxy.size.height)
                     if settings.showCurrentLocation{
                         LocationView()

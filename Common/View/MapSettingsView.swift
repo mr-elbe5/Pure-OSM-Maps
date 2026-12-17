@@ -15,7 +15,7 @@ struct MapSettingsView: View {
             Color.green
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("mapSettings")
+        .navigationTitle("mapSettings".localize())
     }
 }
     

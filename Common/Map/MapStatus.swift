@@ -238,19 +238,6 @@ import CoreLocation
         let coordinate = World.coordinate(scaledPoint: scaledCenterPoint, downScale: downScale)
         moveToCoordinate(coordinate)
     }
-        
-    func getScreenPoints(_ mappoints: [Mappoint], size: CGSize) -> [CGPoint]{
-        var points = [CGPoint]()
-        let scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
-        let originX: Double = scaledCenterPoint.x - size.width/2.0
-        let originY: Double = scaledCenterPoint.y - size.height/2.0
-        for point in mappoints{
-            let pnt = World.scaledPoint(point.coordinate, downScale: downScale)
-            let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
-            points.append(cgpnt)
-        }
-        return points
-    }
     
     func save(){
         StatusManager.shared.saveCodable(key: MapStatus.storeKey, value: self)
