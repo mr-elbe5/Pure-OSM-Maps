@@ -48,12 +48,12 @@ struct WatchMainView: View {
                         .foregroundColor(.black)
                         .offset(x: 35, y: proxy.size.height/2 - 18)
                 }
-                NavigationLink(destination: WatchSettingsView()) {
+                NavigationLink(destination: SettingsView()) {
                     Image(systemName: "gear")
                 }
                 .roundButton()
                 .position(x: proxy.size.width - 20, y: 20)
-                NavigationLink(destination: WatchMapSettingsView()) {
+                NavigationLink(destination: MapSettingsView()) {
                     Image(systemName: "map")
                 }
                 .roundButton()
@@ -68,7 +68,7 @@ struct WatchMainView: View {
                     .roundButton()
                     .position(x: proxy.size.width - 20, y: (proxy.size.height - 40)*2/3 + 20)
                 }
-                NavigationLink(destination: WatchTrackControlView()) {
+                NavigationLink(destination: TrackStatusView()) {
                     Image(systemName: trackRecorder.isTracking ? "figure.walk" : "figure.stand")
                 }
                 .roundButton()

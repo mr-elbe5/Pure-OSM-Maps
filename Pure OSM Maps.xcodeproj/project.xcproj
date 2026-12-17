@@ -12,6 +12,7 @@
     ],
   },
   "files": [
+    { "path": "Pure-OSM-Maps-Watch-App-Info.plist" },
     { "path": "Pure-OSM-Maps-Info.plist" },
     {
       "kind": "folder",
@@ -21,6 +22,13 @@
       ],
       "membership-exceptions": [
         {
+          "target": "Pure OSM Maps",
+          "exclusions": [
+            "Map/Preloader.swift",
+            "Track/TrackStatus.swift",
+            "View/TrackStatusView.swift",
+          ],
+        }, {
           "target": "Pure OSM Maps Watch App",
           "inclusions": [
             "Application/BasePaths.swift",
@@ -60,8 +68,10 @@
             "Map/MapStatus.swift",
             "Map/MapTile.swift",
             "Map/MapTopLayer.swift",
+            "Map/MapViewModel.swift",
             "Map/Mappoint.swift",
             "Map/OverlayTileSource.swift",
+            "Map/Preloader.swift",
             "Map/TileData.swift",
             "Map/TileDownloadOperation.swift",
             "Map/TileProvider.swift",
@@ -71,35 +81,42 @@
             "Track/Track.swift",
             "Track/TrackList.swift",
             "Track/TrackRecorder.swift",
+            "Track/TrackStatus.swift",
             "Track/Trackpoint.swift",
             "Track/TrackpointInterval.swift",
+            "Track/VisibleTrack.swift",
             "View/AccuracyView.swift",
             "View/LocationView.swift",
             "View/MapSettingsView.swift",
             "View/MapView.swift",
-            "View/MapViewModel.swift",
+            "View/SettingsView.swift",
+            "View/TrackStatusView.swift",
             "View/ViewModifiers.swift",
-            "View/VisibleTrack.swift",
-          ],
-        },
-      ],
-    },
-    { "kind": "folder", "path": "Pure OSM Maps", "target-membership": [ "Pure OSM Maps" ] },
-    {
-      "kind": "folder",
-      "path": "Pure OSM Maps Watch App",
-      "target-membership": [
-        "Pure OSM Maps Watch App",
-      ],
-      "membership-exceptions": [
-        {
-          "target": "Pure OSM Maps Watch App",
-          "exclusions": [
-            "Map/WatchMapStatus.swift",
           ],
         },
       ],
     }, {
+      "kind": "folder",
+      "path": "Pure OSM Maps",
+      "target-membership": [
+        "Pure OSM Maps",
+      ],
+      "membership-exceptions": [
+        {
+          "target": "Pure OSM Maps",
+          "exclusions": [
+            "TilePreloadView.swift",
+          ],
+        }, {
+          "target": "Pure OSM Maps Watch App",
+          "inclusions": [
+            "TilePreloadView.swift",
+          ],
+        },
+      ],
+    },
+    { "kind": "folder", "path": "Pure OSM Maps Watch App", "target-membership": [ "Pure OSM Maps Watch App" ] },
+    {
       "kind": "group",
       "name": "Products",
       "children": [
@@ -177,12 +194,16 @@
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
         "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "CODE_SIGN_ENTITLEMENTS": "Pure OSM Maps Watch App/Pure OSM Maps Watch App.entitlements",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "5UG99476V8",
         "ENABLE_PREVIEWS": "YES",
         "GENERATE_INFOPLIST_FILE": "YES",
+        "INFOPLIST_FILE": "Pure-OSM-Maps-Watch-App-Info.plist",
         "INFOPLIST_KEY_CFBundleDisplayName": "Pure OSM Maps",
+        "INFOPLIST_KEY_NSHealthClinicalHealthRecordsShareUsageDescription": "Used for heartbeat display",
+        "INFOPLIST_KEY_NSHealthShareUsageDescription": "Used for heartbeat display",
         "INFOPLIST_KEY_UISupportedInterfaceOrientations": "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown",
         "INFOPLIST_KEY_WKCompanionAppBundleIdentifier": "de.elbe5.Pure-OSM-Maps",
         "LD_RUNPATH_SEARCH_PATHS": [

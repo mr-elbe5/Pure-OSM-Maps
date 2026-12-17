@@ -1,17 +1,19 @@
 /*
- OSM Maps (Watch)
+ OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
 
 import SwiftUI
 
-struct WatchSettingsView: View {
+struct SettingsView: View {
     
     @State var settings = Settings.shared
     @State var sourceName:String = Settings.shared.tileSource.displayName
     @State var overlaySources: OverlayTileSources = OverlayTileSources.shared
+    #if os(watchOS)
     @State var phoneConnector = PhoneConnector.shared
+    #endif
     
     var body: some View {
         ScrollView {
@@ -39,6 +41,7 @@ struct WatchSettingsView: View {
                 .onChange(of: settings.followLocation) { oldValue, newValue in
                     settings.save()
                 }
+#if os(watchOS)
                 Toggle(isOn: $settings.followInBackground) {
                     Text("followInBackground".localize())
                     }
@@ -54,6 +57,7 @@ struct WatchSettingsView: View {
                     Settings.shared.save()
                 }
                 Spacer(minLength: 20)
+#endif
                 Toggle(isOn: $settings.countTrackpoints) {
                     Text("countTrackpoints".localize())
                     }
@@ -89,6 +93,7 @@ struct WatchSettingsView: View {
                 }
                 Text("distanceFilterHint".localize(table: "Hints"))
                     .hint()
+#if os(watchOS)
                 Spacer(minLength: 20)
                 HStack{
                     Button("testConnection".localize()) {
@@ -108,11 +113,13 @@ struct WatchSettingsView: View {
                             .foregroundColor(.yellow)
                     }
                 }
+#endif
             }
         }
+        .navigationTitle("settings".localize())
     }
 }
 
 #Preview {
-    WatchSettingsView()
+    SettingsView()
 }

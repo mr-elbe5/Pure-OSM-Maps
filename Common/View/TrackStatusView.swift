@@ -1,12 +1,12 @@
 /*
- OSM Maps (Watch)
+ OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
 
 import SwiftUI
 
-struct WatchTrackControlView: View {
+struct TrackStatusView: View {
     
     @State var trackStatus = TrackStatus.shared
     @State var settings = Settings.shared
@@ -95,5 +95,5 @@ struct WatchTrackControlView: View {
 }
 
 #Preview {
-    WatchTrackControlView()
+    TrackStatusView()
 }
