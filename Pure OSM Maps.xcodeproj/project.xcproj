@@ -24,7 +24,6 @@
         {
           "target": "Pure OSM Maps",
           "exclusions": [
-            "Map/Preloader.swift",
             "Track/TrackStatus.swift",
             "View/TrackStatusView.swift",
           ],
@@ -110,6 +109,7 @@
         }, {
           "target": "Pure OSM Maps Watch App",
           "inclusions": [
+            "PreloadView.swift",
             "TilePreloadView.swift",
           ],
         },
