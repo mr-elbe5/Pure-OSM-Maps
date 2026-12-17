@@ -56,6 +56,7 @@
             "Extensions/UIImage.swift",
             "Extensions/URL.swift",
             "Extensions/UTType.swift",
+            "Localizable.xcstrings",
             "Location/CoordinateRegion.swift",
             "Location/LocationService.swift",
             "Location/LocationStatus.swift",
