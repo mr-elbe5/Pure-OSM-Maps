@@ -78,7 +78,7 @@ struct Mobile_App: App {
     }
     
     private func pauseLocationServiceIfNotRecording(){
-        if TrackRecorder.shared.isRecording{
+        if TrackStatus.shared.recording{
             if !LocationService.shared.authorizedForTracking{
                 LocationService.shared.requestAlwaysAuthorization()
             }

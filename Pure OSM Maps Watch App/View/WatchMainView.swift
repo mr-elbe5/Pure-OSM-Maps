@@ -8,7 +8,7 @@ import SwiftUI
 
 struct WatchMainView: View {
     
-    @State var trackRecorder = TrackRecorder.shared
+    @State var trackStatus = TrackStatus.shared
     @State var visibleTrack = VisibleTrack.shared
     @State var healthStatus = WatchHealthStatus.shared
     @State var settings = Settings.shared
@@ -69,7 +69,7 @@ struct WatchMainView: View {
                     .position(x: proxy.size.width - 20, y: (proxy.size.height - 40)*2/3 + 20)
                 }
                 NavigationLink(destination: TrackStatusView()) {
-                    Image(systemName: trackRecorder.isTracking ? "figure.walk" : "figure.stand")
+                    Image(systemName: trackStatus.recording ? "figure.walk" : "figure.stand")
                 }
                 .roundButton()
                 .position(x: proxy.size.width - 20, y: proxy.size.height - 20)

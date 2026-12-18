@@ -18,17 +18,17 @@ struct TrackStatusView: View {
             VStack(){
                 Text("recordTrack".localize()).font(Font.headline)
                 Spacer()
-                if !trackStatus.isTracking{
+                if !trackStatus.recording{
                     Button("start".localize(), action: {
-                        TrackRecorder.shared.startTrack()
+                        TrackStatus.shared.startRecording()
                     })
                     Spacer()
                 }
                 else{
-                    if trackStatus.isRecording{
+                    if trackStatus.recording{
                         HStack{
                             Button("stop".localize(), action: {
-                                TrackRecorder.shared.stopRecording()
+                                TrackStatus.shared.stopRecording()
                             })
                         }
                         
@@ -37,12 +37,12 @@ struct TrackStatusView: View {
                         VStack{
                             HStack{
                                 Button("resume".localize(), action: {
-                                    TrackRecorder.shared.resumeRecording()
+                                    TrackStatus.shared.resumeRecording()
                                 })
                             }
                             HStack{
                                 Button("save".localize(), action: {
-                                    TrackRecorder.shared.saveTrack(){ success in
+                                    TrackStatus.shared.saveTrack(){ success in
                                         if success{
                                             TrackStatus.shared.reset()
                                         }
@@ -63,7 +63,7 @@ struct TrackStatusView: View {
                                 .tint(.red)
                                 .alert("reallyDeleteTrack".localize(), isPresented: $showDeleteAlert) {
                                     Button("yes".localize()) {
-                                        TrackRecorder.shared.cancelTracking()
+                                        TrackStatus.shared.cancelTracking()
                                     }
                                     Button("no".localize()) {
                                     }

@@ -22,12 +22,6 @@
       ],
       "membership-exceptions": [
         {
-          "target": "Pure OSM Maps",
-          "exclusions": [
-            "Track/TrackStatus.swift",
-            "View/TrackStatusView.swift",
-          ],
-        }, {
           "target": "Pure OSM Maps Watch App",
           "inclusions": [
             "Data/ArrayIterator.swift",
@@ -82,7 +76,6 @@
             "Map/TileSource.swift",
             "Track/Track.swift",
             "Track/TrackList.swift",
-            "Track/TrackRecorder.swift",
             "Track/TrackStatus.swift",
             "Track/Trackpoint.swift",
             "Track/TrackpointInterval.swift",
