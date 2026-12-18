@@ -11,44 +11,54 @@ struct MapSettingsView: View {
     @State var settings = Settings.shared
     @State var sourceName:String = Settings.shared.tileSource.displayName
     @State var overlaySources: OverlayTileSources = OverlayTileSources.shared
+    @State var overlayActive: [Bool] = OverlayTileSources.shared.map { $0.active }
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .center) {
-                Text("mapSettings".localize()).font(Font.headline)
-                Spacer(minLength: 20)
-                Picker("tileSource".localizeWithColon(), selection: $sourceName) {
+            VStack(alignment: Statics.scrollAlignment) {
+                Text("tileSource".localizeWithColon())
+                Spacer(minLength: 10)
+                Picker("", selection: $sourceName) {
                     ForEach(TileSources.shared, id: \.self.displayName) { option in
                         Text(option.displayName)
                     }
                 }
-                .pickerStyle(.navigationLink)
-                /*.onChange(of: sourceName) { oldValue, newValue in
+                .defaultPickerStyle()
+                .onChange(of: sourceName) { oldValue, newValue in
                     print("source name changed from \(oldValue) to \(newValue)")
                     if let newSource = TileSources.shared.first(where: { $0.displayName == newValue }) {
                         Settings.shared.tileSource = newSource
                         TileProvider.shared.tileSourcesChanged()
                         print("set tileSource to \(newSource.name)")
                         Settings.shared.save()
-                        MapStatus.shared.tilesLoaded = false
                         MapStatus.shared.updateTiles()
                     }
-                }*/
+                }
                 Spacer(minLength: 20)
-                Text("overlays".localize())
+                Text("overlays".localizeWithColon())
                 Spacer(minLength: 10)
-                ForEach($overlaySources.indices, id: \.self) { i in
-                    Toggle(overlaySources[i].displayName, isOn: $overlaySources[i].active)
-                        .onChange(of: overlaySources[i].active){ oldValue, newValue in
-                            OverlayTileSources.shared.save()
-                            MapStatus.shared.updateTiles()
-                        }
+                ForEach(overlayActive.indices, id: \.self) { i in
+                    Toggle(overlaySources[i].displayName, isOn: $overlayActive[i])
+                        .defaultToggleStyle()
+                }
+                .onChange(of: overlayActive) { oldValue, newValue in
+                    for (i, active) in newValue.enumerated() where i < overlaySources.count {
+                        overlaySources[i].active = active
+                    }
+                    OverlayTileSources.shared.save()
+                    MapStatus.shared.updateTiles()
                 }
                 
                 Spacer(minLength: 20)
+                #if os(watchOS)
                 NavigationLink(destination: PreloadView()) {
                     Text("preloadTiles".localize())
                 }
+                #else
+                Text("preloadTiles".localize()).font(Font.headline)
+                Spacer(minLength: 20)
+                PreloadView()
+                #endif
                 Spacer(minLength: 20)
                 Button("clearMapTiles".localize(), action: {
                     TileProvider.shared.resetTileDirectories()
@@ -56,12 +66,15 @@ struct MapSettingsView: View {
                     .foregroundStyle(.red)
             }
         }
+        .padding(Statics.defaultPadding)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("mapSettings".localize())
+        .defaultNavStyle("mapSettings".localize())
     }
 }
     
 #Preview {
-    MapSettingsView()
+    NavigationStack{
+        MapSettingsView()
+    }
 }
 

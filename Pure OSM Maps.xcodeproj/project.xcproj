@@ -30,11 +30,13 @@
         }, {
           "target": "Pure OSM Maps Watch App",
           "inclusions": [
-            "Application/BasePaths.swift",
             "Data/ArrayIterator.swift",
             "Data/AsyncOperation.swift",
+            "Data/BasePaths.swift",
             "Data/GenericError.swift",
             "Data/Selectable.swift",
+            "Data/Settings.swift",
+            "Data/Statics.swift",
             "Data/StatusManager.swift",
             "Extensions/Array.swift",
             "Extensions/CGPoint+CL.swift",
@@ -53,6 +55,7 @@
             "Extensions/String.swift",
             "Extensions/StringProtocol.swift",
             "Extensions/TimeInterval.swift",
+            "Extensions/ToggleStyle.swift",
             "Extensions/UIImage.swift",
             "Extensions/URL.swift",
             "Extensions/UTType.swift",
@@ -77,7 +80,6 @@
             "Map/TileProvider.swift",
             "Map/TileRegion.swift",
             "Map/TileSource.swift",
-            "Settings/Settings.swift",
             "Track/Track.swift",
             "Track/TrackList.swift",
             "Track/TrackRecorder.swift",
@@ -89,33 +91,15 @@
             "View/LocationView.swift",
             "View/MapSettingsView.swift",
             "View/MapView.swift",
+            "View/PreloadView.swift",
             "View/SettingsView.swift",
             "View/TrackStatusView.swift",
             "View/ViewModifiers.swift",
           ],
         },
       ],
-    }, {
-      "kind": "folder",
-      "path": "Pure OSM Maps",
-      "target-membership": [
-        "Pure OSM Maps",
-      ],
-      "membership-exceptions": [
-        {
-          "target": "Pure OSM Maps",
-          "exclusions": [
-            "TilePreloadView.swift",
-          ],
-        }, {
-          "target": "Pure OSM Maps Watch App",
-          "inclusions": [
-            "PreloadView.swift",
-            "TilePreloadView.swift",
-          ],
-        },
-      ],
     },
+    { "kind": "folder", "path": "Pure OSM Maps", "target-membership": [ "Pure OSM Maps" ] },
     { "kind": "folder", "path": "Pure OSM Maps Watch App", "target-membership": [ "Pure OSM Maps Watch App" ] },
     {
       "kind": "group",

@@ -13,16 +13,19 @@ struct SettingsView: View {
     @State var overlaySources: OverlayTileSources = OverlayTileSources.shared
     #if os(watchOS)
     @State var phoneConnector = PhoneConnector.shared
+    var watchOnly = true
+    var mobileOnly = false
     #endif
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .center) {
+            VStack(alignment: Statics.scrollAlignment) {
                 Text("settings".localize()).font(Font.headline)
                 Spacer(minLength: 20)
                 Toggle(isOn: $settings.showCurrentLocation) {
                     Text("showCurrentLocation".localize())
                     }
+                .defaultToggleStyle()
                 .onChange(of: settings.showCurrentLocation) { oldValue, newValue in
                     Settings.shared.save()
                 }
@@ -30,6 +33,7 @@ struct SettingsView: View {
                 Toggle(isOn: $settings.showDirection) {
                     Text("showDirection".localize())
                     }
+                .defaultToggleStyle()
                 .onChange(of: settings.showDirection) { oldValue, newValue in
                     Settings.shared.save()
                     LocationService.shared.updateShowDirection()
@@ -38,6 +42,7 @@ struct SettingsView: View {
                 Toggle(isOn: $settings.followLocation) {
                     Text("followLocation".localize())
                     }
+                .defaultToggleStyle()
                 .onChange(of: settings.followLocation) { oldValue, newValue in
                     settings.save()
                 }
@@ -45,6 +50,7 @@ struct SettingsView: View {
                 Toggle(isOn: $settings.followInBackground) {
                     Text("followInBackground".localize())
                     }
+                .defaultToggleStyle()
                 .onChange(of: settings.followInBackground) { oldValue, newValue in
                     settings.save()
                 }
@@ -53,6 +59,7 @@ struct SettingsView: View {
                 Toggle(isOn: $settings.showHeartRate) {
                     Text("showHeartrate".localize())
                     }
+                .defaultToggleStyle()
                 .onChange(of: settings.showHeartRate) { oldValue, newValue in
                     Settings.shared.save()
                 }
@@ -61,22 +68,26 @@ struct SettingsView: View {
                 Toggle(isOn: $settings.countTrackpoints) {
                     Text("countTrackpoints".localize())
                     }
+                .defaultToggleStyle()
                 .onChange(of: settings.countTrackpoints) { oldValue, newValue in
                     Settings.shared.save()
                 }
                 Spacer(minLength: 20)
-                Picker("trackpointInterval".localizeWithColon(), selection: $settings.trackpointInterval) {
+                Text("trackpointInterval".localizeWithColon())
+                Picker("", selection: $settings.trackpointInterval) {
                     ForEach(TrackpointInterval.allCases) { option in
                         Text("\(option.rawValue)s")
                     }
                 }
-                .pickerStyle(.navigationLink)
+                .defaultPickerStyle()
                 .onChange(of: settings.trackpointInterval) { oldValue, newValue in
                     Settings.shared.save()
                 }
-                Text("trackpointIntervalHint".localize(table: "Hints"))
+                Text("trackpointIntervalHint".localize())
                     .hint()
-                Picker("distanceFilter".localizeWithColon(), selection: $settings.distanceFilter) {
+                Spacer(minLength: 10)
+                Text("distanceFilter".localizeWithColon())
+                Picker("", selection: $settings.distanceFilter) {
                     ForEach(LocationDistance.allCases) { option in
                         if option == .gps{
                             Text("gpsAccuracy".localize())
@@ -86,12 +97,12 @@ struct SettingsView: View {
                         }
                     }
                 }
-                .pickerStyle(.navigationLink)
+                .defaultPickerStyle()
                 .onChange(of: settings.distanceFilter) { oldValue, newValue in
                     LocationService.shared.updateDistanceFilter()
                     Settings.shared.save()
                 }
-                Text("distanceFilterHint".localize(table: "Hints"))
+                Text("distanceFilterHint".localize())
                     .hint()
 #if os(watchOS)
                 Spacer(minLength: 20)
@@ -116,6 +127,7 @@ struct SettingsView: View {
 #endif
             }
         }
+        .padding(Statics.defaultPadding)
         .navigationTitle("settings".localize())
     }
 }

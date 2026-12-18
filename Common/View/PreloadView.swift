@@ -1,11 +1,3 @@
-//
-//  MapSettingsView.swift
-//  OSM Maps
-//
-//  Created by miro on 05.11.26.
-//
-
-
 /*
  OSM Maps (Watch)
  Display and use of OSM maps
@@ -14,7 +6,7 @@
 
 import SwiftUI
 
-struct TilePreloadView: View {
+struct PreloadView: View {
     
     @State var settings = Settings.shared
     @State var maxZoom:Int = 0
@@ -22,16 +14,14 @@ struct TilePreloadView: View {
     
     var body: some View {
         ScrollView {
-            VStack(alignment: .center) {
-                Text("preloadTiles".localize()).font(Font.headline)
-                Spacer(minLength: 20)
+            VStack(alignment: Statics.scrollAlignment) {
                 Picker("maxZoom".localizeWithColon(), selection: $maxZoom) {
                     // zoom from 8 .. 16
                     ForEach(0..<9) { i in
                         Text(String(i + 8))
                     }
                 }
-                .pickerStyle(.navigationLink)
+                .defaultPickerStyle()
                 .onChange(of: maxZoom) { oldValue, newValue in
                     setTileGrid()
                 }
@@ -46,13 +36,13 @@ struct TilePreloadView: View {
                 Button("cancelPreload".localize(), action:{
                     preloader.cancelDownload()
                 })
-                Spacer(minLength: 20)
-                Button("clearMapTiles".localize(), action: {
-                    TileProvider.shared.resetTileDirectories()
-                    })
-                    .foregroundStyle(.red)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        #if os(watchOS)
+        .navigationTitle("preloadTiles".localize())
+        .navigationBarTitleDisplayMode(.automatic)
+        #endif
     }
     
     func setTileGrid(){
@@ -61,7 +51,9 @@ struct TilePreloadView: View {
         preloader.setTileRegion(tileRegion)
     }
 }
-
+    
 #Preview {
-    MapSettingsView()
+    NavigationStack{
+        PreloadView()
+    }
 }

@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -2385,13 +2388,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karteneinstellungen"
+            "value" : "Karten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Map Settings"
+            "value" : "Maps"
           }
         }
       }
@@ -4211,6 +4214,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sorting"
+          }
+        }
+      }
+    },
+    "source" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source"
           }
         }
       }

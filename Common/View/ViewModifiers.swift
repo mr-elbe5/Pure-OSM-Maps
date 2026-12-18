@@ -8,6 +8,13 @@ import Foundation
 import SwiftUI
 import CoreLocation
 
+struct HintMod: ViewModifier {
+    
+    func body(content: Content) -> some View {
+        content
+            .font(.system(size: 12))
+    }
+}
 
 struct RoundButtonMod: ViewModifier {
     
@@ -45,11 +52,50 @@ struct GrayMenuMod: ViewModifier {
     }
 }
 
-struct HintMod: ViewModifier {
+struct DefaultToggleMod: ViewModifier {
     
     func body(content: Content) -> some View {
+#if os(iOS)
         content
-            .font(.system(size: 12))
+            .toggleStyle(.checkboxStyle)
+#else
+        content
+            .toggleStyle(.switch)
+#endif
+    }
+}
+
+struct DefaultPickerMod: ViewModifier {
+    
+    func body(content: Content) -> some View {
+#if os(iOS)
+        content
+            .pickerStyle(.segmented)
+#else
+        content
+            .pickerStyle(.navigationLink)
+#endif
+    }
+}
+
+struct DefaultNavMod: ViewModifier {
+    
+    private var title: String
+    
+    init(_ title: String) {
+        self.title = title
+    }
+    
+    func body(content: Content) -> some View {
+#if os(iOS)
+        content
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.inline)
+#else
+        content
+            .navigationTitle(title)
+            .navigationBarTitleDisplayMode(.automatic)
+#endif
     }
 }
 
@@ -57,6 +103,22 @@ extension View{
     
     func roundButton() -> some View {
         modifier(RoundButtonMod())
+    }
+    
+    func defaultToggleStyle() -> some View{
+        modifier(DefaultToggleMod())
+    }
+    
+    func defaultPickerStyle() -> some View{
+        modifier(DefaultPickerMod())
+    }
+    
+    func defaultNavStyle(_ title: String) -> some View{
+        modifier(DefaultNavMod(title))
+    }
+    
+    func hint() -> some View {
+        modifier(HintMod())
     }
     
     func topButton() -> some View {
@@ -67,11 +129,9 @@ extension View{
         modifier(GrayMenuMod())
     }
     
-    func hint() -> some View {
-        modifier(HintMod())
-    }
-    
 }
+
+
 
 
 

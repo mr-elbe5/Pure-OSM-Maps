@@ -6,19 +6,24 @@
 
 import SwiftUI
 
-struct SearchView: View {
+struct HelpView: View {
     
     @State var data = MapViewModel.shared
     
     var body: some View {
-        ZStack(alignment: .center){
-            Color.green
+        ScrollView{
+            VStack(alignment: .center){
+                Color.green
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("search".localize())
+        .navigationTitle("help".localize())
+        .navigationBarTitleDisplayMode(.automatic)
     }
 }
     
 #Preview {
-    SearchView()
+    NavigationStack{
+        HelpView()
+    }
 }

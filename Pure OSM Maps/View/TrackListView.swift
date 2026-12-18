@@ -37,15 +37,12 @@ struct TrackListView: View {
                 print("could not import gpx file: \(error.localizedDescription)")
             }
         }
-
     }
 
     func importTrack(){
         showFileImporter = true
     }
 
-    /// Reads the selected GPX file and adds the parsed track to the track list.
-    /// Files picked via the importer are security-scoped and need explicit access.
     func loadTrack(from url: URL){
         let accessing = url.startAccessingSecurityScopedResource()
         defer {

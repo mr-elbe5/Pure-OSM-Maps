@@ -95,5 +95,7 @@ struct TrackStatusView: View {
 }
 
 #Preview {
-    TrackStatusView()
+    NavigationStack{
+        TrackStatusView()
+    }
 }
