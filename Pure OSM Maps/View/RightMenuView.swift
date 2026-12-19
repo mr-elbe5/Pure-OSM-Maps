@@ -6,6 +6,8 @@
 
 import SwiftUI
 
+/// The vertical button menu on the right edge of the iOS map: zoom in/out,
+/// reload tiles, toggle the center button, and start/pause/stop recording.
 struct RightMenuView: View {
     
     let space = 20.0

@@ -6,21 +6,31 @@
 
 import SwiftUI
 
-/// Value-based navigation targets. Pushing these (instead of using
-/// `NavigationLink(destination:)`) keeps `NavigationModel.path` in sync,
-/// which is required for `popToRoot()` to work.
+/// The screens that can be pushed onto the navigation stack.
+///
+/// To open one, append it to ``NavigationModel/path``. The app's
+/// `NavigationStack` shows it with ``view``. Some screens exist only on one
+/// platform.
 enum NavigationDestination: Hashable {
+    /// General settings.
     case settings
+    /// Tile source and overlay settings.
     case mapSettings
+    /// Preloading tiles for offline use.
     case preload
 #if os(watchOS)
+    /// Track recording controls (Watch).
     case trackStatus
 #else
+    /// Saved tracks.
     case trackList
+    /// Place search.
     case search
+    /// Help.
     case help
 #endif
 
+    /// The view for this destination.
     @ViewBuilder var view: some View {
         switch self {
         case .settings: SettingsView()
@@ -37,12 +47,16 @@ enum NavigationDestination: Hashable {
     }
 }
 
+/// The app's navigation state: the stack of screens shown over the main map.
 @Observable class NavigationModel {
 
+    /// The app-wide navigation state, bound to the app's `NavigationStack`.
     static var shared = NavigationModel()
 
+    /// The pushed ``NavigationDestination`` values.
     var path = NavigationPath()
 
+    /// Closes all pushed screens and returns to the map.
     func popToRoot() {
         path.removeLast(path.count)
     }

@@ -6,6 +6,8 @@
 
 import SwiftUI
 
+/// The black menu bar at the top of the iOS map: tracks and search on the
+/// left; map settings, settings and help on the right.
 struct TopMenuView: View {
     
     var body: some View {

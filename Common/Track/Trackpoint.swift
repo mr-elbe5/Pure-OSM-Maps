@@ -7,8 +7,11 @@
 import Foundation
 import CoreLocation
 
+/// A point of a track. Adds GPX export to ``Mappoint``.
 class Trackpoint: Mappoint{
-    
+
+    /// The point as a GPX `trkpt` element, with `ele` (meters, 1 decimal) and
+    /// `time` (ISO 8601) if available. Coordinates have 7 decimals (~1 cm).
     var gpxString: String
     {
         var str = """
@@ -29,6 +32,12 @@ class Trackpoint: Mappoint{
 
 extension Trackpoint{
     
+    /// Returns a new point halfway between two points.
+    ///
+    /// Coordinates are averaged directly, which is accurate enough for nearby
+    /// points but wrong across the 180° meridian. Altitude and timestamp are
+    /// averaged if both points have them.
+    /// - Note: Currently not used.
     static func getTrackpointBetween(pnt1: Trackpoint, pnt2: Trackpoint) -> Trackpoint{
         let newLatitude = (pnt1.coordinate.latitude + pnt2.coordinate.latitude)/2
         let newLongitude = (pnt1.coordinate.longitude + pnt2.coordinate.longitude)/2
@@ -45,4 +54,5 @@ extension Trackpoint{
     
 }
 
+/// The points of a track, with the helpers of ``MapPointList``.
 typealias TrackpointList = MapPointList<Trackpoint>

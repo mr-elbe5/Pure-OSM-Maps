@@ -7,8 +7,18 @@
 import SwiftUI
 import WatchKit
 
+/// The Watch app's lifecycle handling.
+///
+/// At creation it sets up the directories and loads the tile sources and
+/// settings (in that order, see `Settings`). On the Watch the map always
+/// follows the current location at start, and horizontal scrolling is limited
+/// to one world width.
+///
+/// Location updates run while the app is active. When it goes inactive or to
+/// the background, they stop unless `Settings.shared.followInBackground` is on
+/// or a track is being recorded.
 class WatchAppDelegate: NSObject, WKApplicationDelegate {
-    
+
     override init(){
         BasePaths.initializeDirs()
         World.scrollWidthFactor = 1.0
@@ -20,6 +30,7 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
         MapStatus.shared.setZoom(MapDefaults.startZoom)
     }
     
+    /// Starts location updates and heart rate monitoring.
     func applicationDidFinishLaunching() {
         print("app did finish launching")
         LocationService.shared.start()
@@ -55,9 +66,13 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
 
 }
 
+/// The Watch app: a navigation stack with the map (`WatchMainView`) as root.
+///
+/// When the UI appears, the map is sized to the screen and centered on the
+/// last known location.
 @main
 struct Watch_App: App {
-    
+
     @WKApplicationDelegateAdaptor var appDelegate: WatchAppDelegate
     @State var navigation = NavigationModel.shared
     @State var phoneConnector = PhoneConnector.shared

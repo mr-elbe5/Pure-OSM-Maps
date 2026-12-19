@@ -6,8 +6,11 @@
 
 import Foundation
 
+/// JSON decoding helpers. Dates are expected in ISO 8601. Errors are logged
+/// and return `nil`.
 extension Decodable{
-    
+
+    /// Decodes from Base64-encoded JSON (see `serialize()`).
     static func deserialize<T: Decodable>(encoded : String) -> T?{
         if let data = Data(base64Encoded: encoded){
             let decoder = JSONDecoder()
@@ -23,6 +26,7 @@ extension Decodable{
         return nil
     }
     
+    /// Decodes from a JSON string.
     static func fromJSON<T: Decodable>(encoded : String) -> T?{
         if let data =  encoded.data(using: .utf8){
             let decoder = JSONDecoder()
@@ -40,8 +44,11 @@ extension Decodable{
     
 }
 
+/// JSON encoding helpers: pretty-printed, ISO 8601 dates. On failure they
+/// return an empty string.
 extension Encodable{
-    
+
+    /// Encodes as JSON and then Base64.
     func serialize() -> String{
         let encoder = JSONEncoder()
         encoder.outputFormatting = .prettyPrinted
@@ -52,6 +59,8 @@ extension Encodable{
         return ""
     }
     
+    /// Encodes as a JSON string. Used for saved state (``StatusManager``) and
+    /// most Watch messages.
     func toJSON() -> String{
         let encoder = JSONEncoder()
         encoder.outputFormatting = .prettyPrinted

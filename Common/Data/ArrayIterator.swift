@@ -6,6 +6,8 @@
 
 import Foundation
 
+/// An iterator over a copy of an array, from first to last element.
+/// - Note: Currently not used.
 struct ArrayIterator<T: Any>: IteratorProtocol {
     
     let array: Array<T>

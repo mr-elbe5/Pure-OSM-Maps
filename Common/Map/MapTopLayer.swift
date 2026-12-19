@@ -6,13 +6,24 @@
 
 import SwiftUI
 
+/// The top layer of the map: draws the visible track and handles drag gestures.
+///
+/// The view is placed over the tile layers in `MainView` (iOS) and
+/// `WatchMainView` (watchOS).
+///
+/// - The trackpoints of ``VisibleTrack`` are converted to scaled world
+///   coordinates and drawn as a yellow line relative to the map center.
+/// - Dragging moves the map with ``MapStatus/moveBy(offset:)`` and turns off
+///   following the current location.
 struct MapTopLayer: View{
-    
+
     @State var mapStatus = MapStatus.shared
     @State var trackStatus = VisibleTrack.shared
-    
+
+    /// The drag translation at the last change, used to compute the
+    /// difference to the next one.
     @State private var lastOffset = CGSize.zero
-    
+
     var body: some View{
         Canvas { context, size in
             if !trackStatus.trackpoints.isEmpty{

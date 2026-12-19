@@ -8,6 +8,10 @@ import Foundation
 import SwiftUI
 import CoreLocation
 
+/// The current location marker: a blue dot in a ring, with a red heading
+/// wedge if `Settings.shared.showDirection` is on.
+///
+/// The parent places it with ``MapStatus/currentLocationOffset``.
 struct LocationView: View {
     
     @State var locationStatus = LocationStatus.shared
@@ -34,6 +38,7 @@ struct LocationView: View {
     
 }
 
+/// A 30° wedge from the center, pointing in `direction` (degrees, 0 = up/north).
 struct Triangle: Shape {
     
     let locationRadius : CGFloat = 15

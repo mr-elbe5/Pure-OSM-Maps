@@ -7,6 +7,8 @@
 import Foundation
 import CloudKit
 
+/// CloudKit helper: reads the asset's file. Part of a CloudKit sync layer that
+/// the app does not use yet.
 extension CKAsset{
     
     var data: Data? {

@@ -7,43 +7,83 @@
 import SwiftUI
 import CoreLocation
 
+/// The current map viewport (center and zoom), and the logic that decides
+/// which tiles are needed.
+///
+/// ## Coordinate system
+/// Positions are computed in *world coordinates* (see ``World``): the
+/// Web Mercator plane in pixels at ``World/maxZoom``. Dividing by ``downScale``
+/// gives *scaled* coordinates, the pixels at the current zoom level. Screen
+/// positions are scaled coordinates relative to the scaled map center.
+///
+/// ## Tile updates
+/// When the viewport changes, ``updateTiles()`` uses the cheapest of three
+/// update types:
+/// - **offset**: same center tile, zoom and sources. The existing tiles are
+///   only moved.
+/// - **recycle**: same zoom and sources, but a new center tile. A new tile set
+///   is built, reusing tiles (and their image data) from the current layers.
+/// - **complete**: zoom, base map or overlays changed. All tiles are rebuilt.
+///
+/// The resulting layers go to ``MapViewModel``, which loads the images.
+///
+/// ## Persistence
+/// Only the zoom (as ``downScale``) and the center coordinate are saved, with
+/// ``StatusManager`` under ``storeKey``.
 @Observable class MapStatus: Identifiable, Codable{
-    
+
+    /// The key under which the status is saved by ``StatusManager``.
     static var storeKey = "mapstatus"
-    
+
+    /// The app-wide map status.
     static var shared = MapStatus()
-    
+
+    /// Replaces ``shared`` with the saved status, if there is one. Called at app start.
     static func load(){
         if let status : MapStatus = StatusManager.shared.getCodable(key: MapStatus.storeKey){
             shared = status
         }
     }
-    
+
+    /// How much work a tile update needs. See the class documentation.
     enum UpdateType: String{
+        /// Rebuild all layers and tiles.
         case complete
+        /// Build a new tile set, reusing existing tiles where possible.
         case recycle
+        /// Only move the existing tiles.
         case offset
     }
-    
+
     enum CodingKeys: String, CodingKey {
         case downScale
         case latitude
         case longitude
     }
-    
+
+    /// The factor between world coordinates and scaled coordinates at the
+    /// current zoom (see ``World/downScaleFromWorld(to:)``).
     private var downScale : CGFloat = World.downScaleFromWorld(to: MapDefaults.startZoom)
+    /// The current zoom level, derived from ``downScale``.
     private var zoom: Int{
         World.zoomLevelAtDownScale(downScale)
     }
+    /// The coordinate at the center of the map view.
     private var centerCoordinate: CLLocationCoordinate2D = MapDefaults.startLocation.coordinate
+    /// The size of the map view in points.
     private var viewSize: CGSize = .zero
+    /// The tile that contains the map center, with its offset from the center.
     private var centerTile: MapTile = .zero
+    /// The position of the current location relative to the map center, in
+    /// points. Used to place the location marker.
     var currentLocationOffset: CGSize = .zero
-    
+
+    /// The map center in scaled coordinates.
     private var scaledWorldCenterPoint: CGPoint{
         World.scaledPoint(centerCoordinate, downScale: downScale)
     }
-    
+
+    /// The geographic area currently visible in the map view.
     var coordinateRegion: CoordinateRegion{
         let scaledCenter = World.scaledPoint(centerCoordinate, downScale: downScale)
         let topLeft = CGPoint(x: scaledCenter.x - viewSize.width/2, y: scaledCenter.y - viewSize.height/2)
@@ -51,10 +91,13 @@ import CoreLocation
         return CoordinateRegion(topLeft: World.coordinate(scaledPoint: topLeft, downScale: downScale), bottomRight: World.coordinate(scaledPoint: bottomRight, downScale: downScale))
     }
 
+    /// Creates a status centered on ``MapDefaults/startLocation`` at
+    /// ``MapDefaults/startZoom``.
     init(){
         centerCoordinate = MapDefaults.startLocation.coordinate
     }
 
+    /// Decodes a saved status. Missing values fall back to the defaults.
     required init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         downScale = try values.decodeIfPresent(Double.self, forKey: .downScale) ?? World.downScaleFromWorld(to: MapDefaults.startZoom)
@@ -75,18 +118,24 @@ import CoreLocation
         try container.encode(centerCoordinate.longitude, forKey: .longitude)
     }
     
+    /// Returns the current scale factor between world and scaled coordinates.
     func getDownScale() -> CGFloat{
         downScale
     }
-    
+
+    /// Returns the coordinate at the center of the map view.
     func getCenterCoordinate() -> CLLocationCoordinate2D{
         centerCoordinate
     }
-    
+
+    /// Sets the map center without updating the tiles. Use
+    /// ``moveToCoordinate(_:)`` to move the map visibly.
     func setCenterCoordinate(_ coordinate: CLLocationCoordinate2D){
         centerCoordinate = coordinate
     }
-    
+
+    /// Updates the tiles for a new view size, e.g. after a rotation.
+    /// Ignored for a zero size or an unchanged size.
     func updateViewSize(_ size: CGSize){
         if size.equalTo(.zero) || size.equalTo(viewSize){
             return
@@ -95,6 +144,13 @@ import CoreLocation
         updateTiles()
     }
     
+    /// Recomputes the center tile and updates the tiles of all layers for the
+    /// current center, zoom and view size.
+    ///
+    /// The center tile is the one whose area contains the map center. Its offset
+    /// is the distance from the map center to the tile's center, in points.
+    /// All other tiles are placed relative to it. See ``UpdateType`` for how
+    /// much work is done.
     func updateTiles(){
         var updateType: UpdateType = .complete
         if centerTile.tileSource == Settings.shared.tileSource && centerTile.zoom == zoom{
@@ -137,6 +193,11 @@ import CoreLocation
         }
     }
     
+    /// Builds new layers (base map first, then overlays from the settings),
+    /// passes them to ``MapViewModel`` and starts loading the tile images.
+    ///
+    /// - Parameter updateType: `.complete` creates all tiles new, `.recycle`
+    ///   reuses matching tiles from the current layers. `.offset` does nothing.
     func loadTiles(updateType: UpdateType){
         var layers: [MapViewModel.Layer] = []
         switch updateType{
@@ -165,10 +226,18 @@ import CoreLocation
         MapViewModel.shared.loadTileImages()
     }
     
+    /// Rebuilds all layers, e.g. after the tile sources changed in the settings.
     func refresh(){
         loadTiles(updateType: .complete)
     }
-    
+
+    /// Returns the tiles for one layer: a grid around the center tile that
+    /// covers the view plus a margin of two tiles on each side.
+    ///
+    /// - Parameters:
+    ///   - tileSource: The source of the new tiles.
+    ///   - recycleFromLayer: The index of the current layer to reuse tiles from,
+    ///     or `-1` to create all tiles new.
     private func getTiles(tileSource: TileSource, recycleFromLayer: Int = -1) -> MapTileList{
         var list = MapTileList()
         //print("view size: \(viewSize.width),\(viewSize.height)")
@@ -194,12 +263,16 @@ import CoreLocation
         return list
     }
     
+    /// Recomputes ``currentLocationOffset`` from the current location and the
+    /// map center.
     func updateCurrentLocationOffset(){
         let scaledWorldPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
         let scaledLocationWorldPoint = World.scaledPoint(LocationStatus.shared.coordinate, downScale: downScale)
         currentLocationOffset = CGSize(width: scaledLocationWorldPoint.x - scaledWorldPoint.x, height: scaledLocationWorldPoint.y - scaledWorldPoint.y)
     }
     
+    /// Sets the zoom level and updates the tiles. The value is not checked
+    /// against ``World/minZoom`` and ``World/maxZoom``, and it is not saved.
     func setZoom(_ zoom: Int){
         //print("setZoom \(zoom)")
         downScale = World.downScaleFromWorld(to: zoom)
@@ -207,6 +280,7 @@ import CoreLocation
         updateTiles()
     }
     
+    /// Zooms in one level, up to ``World/maxZoom``, and saves the status.
     func zoomIn(){
         if zoom < World.maxZoom{
             setZoom(zoom + 1)
@@ -214,6 +288,7 @@ import CoreLocation
         }
     }
     
+    /// Zooms out one level, down to ``World/minZoom``, and saves the status.
     func zoomOut(){
         if zoom > World.minZoom{
             setZoom(zoom - 1)
@@ -221,16 +296,24 @@ import CoreLocation
         }
     }
     
+    /// Centers the map on the current location from ``LocationStatus``.
     func moveToCurrentLocation(){
         moveToCoordinate(LocationStatus.shared.coordinate)
     }
     
+    /// Centers the map on a coordinate and updates the tiles and the location marker.
     func moveToCoordinate(_ coordinate: CLLocationCoordinate2D){
         setCenterCoordinate(coordinate)
         updateTiles()
         updateCurrentLocationOffset()
     }
     
+    /// Moves the map by a screen distance, e.g. from a drag gesture.
+    ///
+    /// The content moves with the finger, so the center moves in the
+    /// opposite direction.
+    ///
+    /// - Parameter offset: The distance in points.
     func moveBy(offset: CGSize){
         var scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
         scaledCenterPoint.x -= offset.width
@@ -239,6 +322,7 @@ import CoreLocation
         moveToCoordinate(coordinate)
     }
     
+    /// Saves the center and zoom with ``StatusManager``.
     func save(){
         StatusManager.shared.saveCodable(key: MapStatus.storeKey, value: self)
     }

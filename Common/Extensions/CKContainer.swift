@@ -7,6 +7,9 @@
 import Foundation
 import CloudKit
 
+/// CloudKit configuration: the app's container (`iCloud.OSMMaps`), record
+/// zone and private database, and an account status check. Not used by the
+/// app yet.
 extension CKContainer{
     
     static var osmMapsContainerName = "iCloud.OSMMaps"

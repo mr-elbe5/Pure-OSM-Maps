@@ -25,6 +25,8 @@ extension URL {
         UTType(filenameExtension: self.pathExtension)
     }
     
+    /// Reads a file from a security-scoped URL (e.g. from a file picker).
+    /// Returns `nil` if access is not granted.
     func getSecureData() -> Data? {
         var data: Data? = nil
         let gotAccess = startAccessingSecurityScopedResource()

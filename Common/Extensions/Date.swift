@@ -6,6 +6,7 @@
 
 import Foundation
 
+/// Date formatting, rounding and construction helpers.
 extension Date{
     
     static var zero = Date(year: 1970, month: 1, day: 1)
@@ -59,6 +60,8 @@ extension Date{
         DateFormats.exifDateFormatter.string(from: self)
     }
 
+    /// Creates a date from milliseconds since 1970. The integer division
+    /// drops the milliseconds part.
     init(milliseconds:Int) {
         self = Date(timeIntervalSince1970: TimeInterval(milliseconds / 1000))
     }
@@ -94,6 +97,11 @@ extension Date{
     
 }
 
+/// Fixed-format date formatters (file names, ISO 8601, EXIF, IPTC).
+///
+/// - Note: These are computed properties, so each access creates a new
+///   formatter, which is relatively expensive. The formatters also use the
+///   current locale and time zone.
 class DateFormats{
     
     static var simpleDateFormatter : DateFormatter{

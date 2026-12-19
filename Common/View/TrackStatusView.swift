@@ -6,6 +6,8 @@
 
 import SwiftUI
 
+/// Track recording controls and live values (duration, distance, trackpoint
+/// count). Used on the Watch.
 struct TrackStatusView: View {
     
     @State var trackStatus = TrackStatus.shared

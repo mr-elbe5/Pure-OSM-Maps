@@ -6,6 +6,7 @@
 
 import SwiftUI
 
+/// The place search screen (iOS).
 struct SearchView: View {
     
     @State var data = MapViewModel.shared

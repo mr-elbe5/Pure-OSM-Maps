@@ -6,6 +6,8 @@
 
 import CoreLocation
 
+/// Helpers for world rectangles (see ``World``), including rectangles that
+/// extend past the 180° meridian on the right.
 extension CGRect{
     
     var centerInWorld: CGPoint{

@@ -9,7 +9,13 @@ import ImageIO
 import UniformTypeIdentifiers
 
 extension Data{
-    
+
+    /// Returns a copy of this image data with date (EXIF/IPTC), time offset
+    /// and GPS metadata set. Only the given values are changed.
+    ///
+    /// - Important: Crashes if the image's properties can't be read
+    ///   (force unwrap).
+    /// - Returns: The new image data, or `nil` if the data is not an image.
     func setImageProperties( dateTime: Date? = nil, 
                                     offsetTime: String? = nil,
                                     altitude: Double? = nil,

@@ -7,21 +7,37 @@
 import Foundation
 import CoreLocation
 
+/// The device's latest known location and heading.
+///
+/// Updated by ``LocationService``. It is also the service's delegate, and
+/// moves the map to the new location when `Settings.shared.followLocation`
+/// is on.
+///
+/// - Note: This class is not `@Observable`, so views are not updated
+///   automatically when the location changes.
 class LocationStatus: Identifiable{
-    
+
+    /// The app-wide location status.
     static var shared = LocationStatus()
-    
+
+    /// The latest location. Until the first update this is
+    /// ``MapDefaults/startLocation``, which has an accuracy of `0`.
     var location: CLLocation
+    /// The latest true heading in degrees (0 = north).
     var direction: CLLocationDirection
-    
+
+    /// The coordinate of the latest location.
     var coordinate: CLLocationCoordinate2D {
         return location.coordinate
     }
-    
+
+    /// The horizontal accuracy of the latest location in meters
+    /// (negative if invalid).
     var accuracy: CLLocationAccuracy {
         return location.horizontalAccuracy
     }
 
+    /// Creates a status at ``MapDefaults/startLocation``, facing north.
     init(){
         location = MapDefaults.startLocation
         direction = 0
@@ -30,7 +46,8 @@ class LocationStatus: Identifiable{
 }
 
 extension LocationStatus: LocationServiceDelegate{
-    
+
+    /// Stores the new location and, if following is on, centers the map on it.
     func locationChanged(to location: CLLocation) {
         self.location = location
         if Settings.shared.followLocation{
@@ -38,6 +55,7 @@ extension LocationStatus: LocationServiceDelegate{
         }
     }
     
+    /// Stores the new heading.
     func directionChanged(to direction: CLLocationDirection) {
         self.direction = direction
     }

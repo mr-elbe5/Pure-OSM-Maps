@@ -7,8 +7,25 @@
 import Foundation
 import CoreLocation
 
+/// A map point with an address (street and city) and an elevation, both
+/// looked up online.
+///
+/// Call ``updateLocation(onCompletion:)`` to fill in the address (reverse
+/// geocoding with `CLPlacemark`) and the altitude (``ElevationProvider``).
+///
+/// - Note: Currently not used outside this file.
 class LocationData: Mappoint{
-    
+
+    /// Updates the address and elevation of several locations.
+    ///
+    /// `nil` entries count as errors.
+    ///
+    /// - Warning: The completion counter is updated from the callbacks, which
+    ///   can run on different threads, so it is not thread-safe. `result` is
+    ///   never called for an empty list.
+    ///
+    /// - Parameter result: Called once, when all locations are done, with
+    ///   `false` if there was a `nil` entry.
     static func updateLocations(for locations: [LocationData?], result: @escaping(Bool) -> Void){
         var done = 0
         var hasErrors: Bool = false
@@ -36,15 +53,20 @@ class LocationData: Mappoint{
         case city
     }
     
+    /// The street (and house number, if known), or empty.
     var street: String
+    /// The city, or empty.
     var city: String
-    
+
+    /// Whether address and elevation have been looked up. Not saved.
     var isUpdated: Bool = false
-    
+
+    /// `false` for the placeholder coordinate 0°, 0°.
     var hasValidCoordinate: Bool {
         return coordinate != .zero
     }
-    
+
+    /// Creates a location without a coordinate (0°, 0°).
     init(){
         street = ""
         city = ""
@@ -63,6 +85,7 @@ class LocationData: Mappoint{
         super.init(location: location)
     }
     
+    /// Creates a copy of another location. `selected` and `isUpdated` are not copied.
     init(original: LocationData){
         self.street = original.street
         self.city = original.city
@@ -83,10 +106,12 @@ class LocationData: Mappoint{
         try container.encode(self.city, forKey: .city)
     }
     
+    /// The location in world coordinates (see ``World``).
     var worldPoint: CGPoint{
         CGPoint(coordinate)
     }
-    
+
+    /// Street and city on separate lines, or whichever is known.
     var address: String{
         if !street.isEmpty{
             if !city.isEmpty{
@@ -100,6 +125,7 @@ class LocationData: Mappoint{
         return ""
     }
     
+    /// Street and city separated by a comma, or whichever is known.
     var flatAddress: String{
         if !street.isEmpty{
             if !city.isEmpty{
@@ -113,6 +139,14 @@ class LocationData: Mappoint{
         return ""
     }
     
+    /// Looks up the address and then the elevation, unless this was already
+    /// done or the coordinate is not valid.
+    ///
+    /// If the address lookup fails, street and city are kept. If the elevation
+    /// lookup fails, the altitude is set to `0`.
+    ///
+    /// - Parameter onCompletion: Called when done, possibly on a background
+    ///   thread. Called immediately if there is nothing to do.
     func updateLocation(onCompletion: (() -> Void)? = nil){
         if !isUpdated, hasValidCoordinate{
             CLPlacemark.getPlacemark(for: coordinate, result: { placemark in
@@ -134,10 +168,14 @@ class LocationData: Mappoint{
 
 }
 
+/// A list of locations with selection helpers.
+///
+/// The helpers are the same as those of ``MapPointList``, which also covers
+/// `LocationData` because it is a `Mappoint`.
 typealias LocationList<T: LocationData> = Array<T>
 
 extension LocationList{
-    
+
     var allSelected: Bool{
         get{
             allSatisfy({

@@ -6,6 +6,11 @@
 
 import Foundation
 
+/// Localization, trimming, date parsing and simple path helpers.
+///
+/// The `localize…` methods look up the string as a key in
+/// `Localizable.xcstrings` (or the given table) and insert the parameters
+/// with `String(format:)`.
 extension String {
     
     func localize() -> String{
@@ -67,6 +72,8 @@ extension String {
         return self
     }
     
+    /// Parses an ISO 8601 date, e.g. from GPX files. Fractional seconds are
+    /// removed first if the string ends with "Z".
     func ISO8601Date() -> Date?{
         ISO8601DateFormatter().date(from: self.removeTimeStringMilliseconds())
     }
@@ -87,6 +94,8 @@ extension String {
         return self
     }
 
+    /// The text after the *first* dot, or the whole string if there is none.
+    /// For "a.b.gpx" this is "b.gpx", not "gpx".
     func pathExtension() -> String {
         if let idx = index(of: ".", from: startIndex) {
             return String(self[index(after: idx)..<endIndex])
@@ -94,6 +103,7 @@ extension String {
         return self
     }
 
+    /// The text before the *first* dot, or the whole string if there is none.
     func pathWithoutExtension() -> String {
         if let idx = index(of: ".", from: startIndex) {
             return String(self[startIndex..<idx])

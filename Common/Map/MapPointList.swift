@@ -7,10 +7,15 @@
 import SwiftUI
 import CoreLocation
 
+/// A list of map points, e.g. the trackpoints of a track.
+///
+/// The extension adds selection handling, bounding boxes and nearest-point
+/// searches.
 typealias MapPointList<T: Mappoint> = [T]
 
 extension MapPointList{
-    
+
+    /// `true` if every point is selected. Also `true` for an empty list.
     var allSelected: Bool{
         get{
             allSatisfy({
@@ -19,6 +24,7 @@ extension MapPointList{
         }
     }
     
+    /// `true` if no point is selected.
     var allUnselected: Bool{
         get{
             allSatisfy({
@@ -27,6 +33,7 @@ extension MapPointList{
         }
     }
     
+    /// `true` if at least one point is selected.
     var anySelected: Bool{
         get{
             !allUnselected
@@ -45,6 +52,7 @@ extension MapPointList{
         }
     }
     
+    /// Deselects all points if any point is selected, otherwise selects all.
     mutating func toggleSelection(){
         var selected = false
         for item in self{
@@ -58,6 +66,10 @@ extension MapPointList{
         }
     }
     
+    /// The north-west and south-east corners of the smallest box containing all
+    /// points, or `nil` for an empty list.
+    ///
+    /// The box does not handle lists that cross the 180° meridian.
     var boundingCoordinates: (topLeft: CLLocationCoordinate2D, bottomRight: CLLocationCoordinate2D)?{
         get{
             if isEmpty{
@@ -78,6 +90,7 @@ extension MapPointList{
         }
     }
     
+    /// The bounding box as a region, or an empty region for an empty list.
     var coordinateRegion: CoordinateRegion{
         if let boundingCoordinates = boundingCoordinates{
             return CoordinateRegion(topLeft: boundingCoordinates.topLeft, bottomRight: boundingCoordinates.bottomRight)
@@ -85,6 +98,8 @@ extension MapPointList{
         return CoordinateRegion()
     }
     
+    /// The bounding box in world coordinates (see ``World/worldPoint(coordinate:)``),
+    /// or `nil` for an empty list.
     var boundingMapRect: CGRect?{
         if let boundingCoordinates = boundingCoordinates{
             let topLeftPoint: CGPoint = World.worldPoint(coordinate: boundingCoordinates.topLeft)
@@ -95,6 +110,11 @@ extension MapPointList{
         return nil
     }
     
+    /// Finds the point closest to a coordinate.
+    ///
+    /// - Parameter coordinate: The reference coordinate.
+    /// - Returns: The nearest point and its distance in meters, or `nil` for an
+    ///   empty list.
     func findNearestPoint(to coordinate: CLLocationCoordinate2D) -> (Mappoint, Double)? {
         var nearestPoint: Mappoint?
         var minDistance: Double?
@@ -111,6 +131,16 @@ extension MapPointList{
         return nil
     }
     
+    /// Finds the point recorded closest in time to a date, ignoring points
+    /// without a timestamp.
+    ///
+    /// - Note: The comparison uses the signed time difference (`timestamp` to
+    ///   `date`), not the absolute value. Points after `date` have negative
+    ///   differences and are therefore preferred.
+    ///
+    /// - Parameter date: The reference date.
+    /// - Returns: The point and the time difference in seconds, or `nil` if no
+    ///   point has a timestamp.
     func findClosestPoint(to date: Date) -> (Mappoint, TimeInterval)?{
         var closestPoint: Mappoint?
         var minTimeDiff: TimeInterval?

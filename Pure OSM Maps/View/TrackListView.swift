@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// The list of saved tracks (iOS), with preview images and GPX import.
 struct TrackListView: View {
 
     @State private var trackList = TrackList.shared
@@ -39,10 +40,13 @@ struct TrackListView: View {
         }
     }
 
+    /// Opens the file picker for GPX files.
     func importTrack(){
         showFileImporter = true
     }
 
+    /// Imports a picked GPX file, creates its preview, and adds it to the
+    /// track list. Files without trackpoints are silently ignored.
     func loadTrack(from url: URL){
         let accessing = url.startAccessingSecurityScopedResource()
         defer {
@@ -57,6 +61,7 @@ struct TrackListView: View {
         }
     }
     
+    /// One track in the list: name, date, actions and preview image.
     struct ItemCard: View{
         
         var track: Track
@@ -99,6 +104,7 @@ struct TrackListView: View {
             }
         }
         
+        /// Shows the track on the map, centers the map on it, and returns to the map.
         func showOnMap(_ track: Track){
             VisibleTrack.shared.setTrack(track)
             track.updateCoordinateRegion()

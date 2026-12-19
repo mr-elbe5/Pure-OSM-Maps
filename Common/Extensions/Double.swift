@@ -8,6 +8,7 @@ import Foundation
 
 extension Double{
     
+    /// The value rounded to `num` decimal places.
     func withMaxDigits(num: Int) -> Double{
         let factor = pow(10,Double(num))
         return (self*factor).rounded()/factor

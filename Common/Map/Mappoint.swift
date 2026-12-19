@@ -7,10 +7,21 @@
 import Foundation
 import CoreLocation
 
+/// A geographic point with optional altitude and timestamp.
+///
+/// This is the base class for points on the map, e.g. `Trackpoint`.
+/// Because it is a class, points in a list can be changed in place, e.g. the
+/// ``selected`` flag used by ``MapPointList``.
+///
+/// Only latitude, longitude, altitude and timestamp are saved.
+/// ``selected`` exists only while the app runs.
 class Mappoint: Codable, Equatable{
-    
+
+    /// A point at latitude 0, longitude 0.
     static var zero = Mappoint(coordinate: .zero)
-    
+
+    /// Two points are equal if they have the same coordinate. Altitude and
+    /// timestamp are ignored.
     static func == (lhs: Mappoint, rhs: Mappoint) -> Bool {
         lhs.coordinate.latitude == rhs.coordinate.latitude && lhs.coordinate.longitude == rhs.coordinate.longitude
     }
@@ -22,14 +33,20 @@ class Mappoint: Codable, Equatable{
         case timestamp
     }
     
+    /// Latitude in degrees.
     var latitude: Double
+    /// Longitude in degrees.
     var longitude: Double
+    /// Altitude in meters, if known.
     var altitude: Double? = nil
+    /// The time the point was recorded, if known.
     var timestamp: Date? = nil
-    
+
     //runtime
+    /// Whether the point is selected in a list. Not saved.
     var selected: Bool = false
-    
+
+    /// The point's coordinate. Setting it updates ``latitude`` and ``longitude``.
     var coordinate: CLLocationCoordinate2D{
         get{
             CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
@@ -40,6 +57,10 @@ class Mappoint: Codable, Equatable{
         }
     }
     
+    /// The point as a `CLLocation`.
+    ///
+    /// Accuracy, course and speed are `0`. If the point has an altitude but no
+    /// timestamp, `Date.zero` is used as the timestamp.
     var location: CLLocation{
         get{
             if let altitude = altitude{
@@ -66,6 +87,7 @@ class Mappoint: Codable, Equatable{
         self.timestamp = timestamp
     }
     
+    /// Creates a point from a location, including its altitude and timestamp.
     init(location: CLLocation) {
         self.latitude = location.coordinate.latitude
         self.longitude = location.coordinate.longitude

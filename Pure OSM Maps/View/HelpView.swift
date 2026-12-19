@@ -6,6 +6,7 @@
 
 import SwiftUI
 
+/// The help screen (iOS).
 struct HelpView: View {
     
     @State var data = MapViewModel.shared

@@ -7,12 +7,19 @@
 import Foundation
 import CoreLocation
 
+/// The user's search settings: text, target, region type and radius.
+///
+/// Read by ``SearchQuery`` to build the request. Saved and loaded with
+/// ``StatusManager`` through ``save()`` and ``load()``.
 class SearchStatus: Identifiable, Codable{
-    
+
+    /// The key under which the status is saved by ``StatusManager``.
     static var storeKey = "searchStatus"
-    
+
+    /// The app-wide search status.
     static var shared = SearchStatus()
-    
+
+    /// Replaces ``shared`` with the saved status, or a new default status.
     static func load(){
         if let status : SearchStatus = StatusManager.shared.getCodable(key: SearchStatus.storeKey){
             SearchStatus.shared = status
@@ -30,14 +37,19 @@ class SearchStatus: Identifiable, Codable{
         case searchRadius
     }
     
+    /// The text to search for.
     var searchString : String = ""
+    /// What to search for.
     var searchTarget : SearchQuery.SearchTarget = .any
+    /// Where to search.
     var searchRegion : SearchQuery.SearchRegion = .unlimited
+    /// The radius for the `.radius` region type.
     var searchRadius : Double = MapDefaults.defaultSearchRadius
-    
+
     init(){
     }
 
+    /// Decodes a saved status. Missing or unknown values get the defaults.
     required init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         searchString = try values.decodeIfPresent(String.self, forKey: .searchString) ?? ""
@@ -56,6 +68,7 @@ class SearchStatus: Identifiable, Codable{
         try container.encode(searchRadius, forKey: .searchRadius)
     }
     
+    /// Saves the status with ``StatusManager``.
     func save(){
         StatusManager.shared.saveCodable(key: SearchStatus.storeKey, value: self)
     }

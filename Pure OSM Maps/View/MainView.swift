@@ -6,6 +6,17 @@
 
 import SwiftUI
 
+/// The iOS main screen: the map with its overlays and controls.
+///
+/// Layers from bottom to top: tiles (``MapView``), track and drag handling
+/// (``MapTopLayer``), the location marker, the zoom/recording menu
+/// (``RightMenuView``) on the right, the accuracy indicator, a button that
+/// centers the map on the current location, and the ``TopMenuView``.
+///
+/// - Note: The view size is passed to ``MapStatus`` inside the
+///   `GeometryReader` body. Changing observed state during a view update can
+///   cause SwiftUI runtime warnings and extra redraws; `onGeometryChange`
+///   would avoid that.
 struct MainView: View {
     
     @State var mapStatus = MapStatus.shared

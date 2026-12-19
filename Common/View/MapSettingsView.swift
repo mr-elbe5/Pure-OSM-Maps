@@ -6,6 +6,13 @@
 
 import SwiftUI
 
+/// Settings for the map: base map, overlays, preloading and clearing the tile cache.
+///
+/// On iOS the preload controls are embedded; on watchOS they open as a
+/// separate screen.
+///
+/// The overlay toggles set ``OverlayTileSource/active`` and copy the active
+/// overlays to `Settings.shared.overlayTileSources`, which the map draws.
 struct MapSettingsView: View {
     
     @State var settings = Settings.shared
@@ -46,6 +53,9 @@ struct MapSettingsView: View {
                         overlaySources[i].active = active
                     }
                     OverlayTileSources.shared.save()
+                    // the map draws the overlays from the settings, in list order
+                    Settings.shared.overlayTileSources = OverlayTileSources.shared.filter { $0.active }
+                    Settings.shared.save()
                     MapStatus.shared.updateTiles()
                 }
                 

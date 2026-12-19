@@ -8,6 +8,10 @@ import Foundation
 import SwiftUI
 import CoreLocation
 
+// Shared styles for the iOS and watchOS views. Use them through the `View`
+// extension at the end of this file, e.g. `.roundButton()`.
+
+/// Small text for explanations below a setting.
 struct HintMod: ViewModifier {
     
     func body(content: Content) -> some View {
@@ -16,6 +20,7 @@ struct HintMod: ViewModifier {
     }
 }
 
+/// A 30-point icon-only button with a black icon, for use over the map.
 struct RoundButtonMod: ViewModifier {
     
     func body(content: Content) -> some View {
@@ -29,6 +34,7 @@ struct RoundButtonMod: ViewModifier {
     }
 }
 
+/// Like ``RoundButtonMod`` with a white icon, for the black top menu.
 struct TopButtonMod: ViewModifier {
     
     func body(content: Content) -> some View {
@@ -43,6 +49,7 @@ struct TopButtonMod: ViewModifier {
     }
 }
 
+/// A translucent light gray rounded background for button groups.
 struct GrayMenuMod: ViewModifier {
     
     func body(content: Content) -> some View {
@@ -52,6 +59,7 @@ struct GrayMenuMod: ViewModifier {
     }
 }
 
+/// Toggles as checkboxes on iOS and switches on watchOS.
 struct DefaultToggleMod: ViewModifier {
     
     func body(content: Content) -> some View {
@@ -65,6 +73,7 @@ struct DefaultToggleMod: ViewModifier {
     }
 }
 
+/// Pickers as segmented controls on iOS and navigation lists on watchOS.
 struct DefaultPickerMod: ViewModifier {
     
     func body(content: Content) -> some View {
@@ -78,6 +87,7 @@ struct DefaultPickerMod: ViewModifier {
     }
 }
 
+/// Sets the navigation title: inline on iOS, automatic on watchOS.
 struct DefaultNavMod: ViewModifier {
     
     private var title: String
@@ -100,31 +110,38 @@ struct DefaultNavMod: ViewModifier {
 }
 
 extension View{
-    
+
+    /// Applies ``RoundButtonMod``.
     func roundButton() -> some View {
         modifier(RoundButtonMod())
     }
-    
+
+    /// Applies ``DefaultToggleMod``.
     func defaultToggleStyle() -> some View{
         modifier(DefaultToggleMod())
     }
-    
+
+    /// Applies ``DefaultPickerMod``.
     func defaultPickerStyle() -> some View{
         modifier(DefaultPickerMod())
     }
-    
+
+    /// Applies ``DefaultNavMod`` with a title.
     func defaultNavStyle(_ title: String) -> some View{
         modifier(DefaultNavMod(title))
     }
-    
+
+    /// Applies ``HintMod``.
     func hint() -> some View {
         modifier(HintMod())
     }
-    
+
+    /// Applies ``TopButtonMod``.
     func topButton() -> some View {
         modifier(TopButtonMod())
     }
-    
+
+    /// Applies ``GrayMenuMod``.
     func grayMenu() -> some View {
         modifier(GrayMenuMod())
     }

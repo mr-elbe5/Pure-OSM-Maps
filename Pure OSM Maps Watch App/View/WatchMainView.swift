@@ -6,6 +6,14 @@
 
 import SwiftUI
 
+/// The Watch main screen: the map with location marker, accuracy, heart rate
+/// and altitude, plus buttons along the edges for settings, map settings,
+/// re-centering, track recording and zoom.
+///
+/// - Note: Like `MainView`, it passes the view size to ``MapStatus`` inside
+///   the `GeometryReader` body. The re-center button only sets the center
+///   coordinate without updating the tiles, so the map moves with the next
+///   location update.
 struct WatchMainView: View {
     
     @State var trackStatus = TrackStatus.shared

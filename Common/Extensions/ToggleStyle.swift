@@ -6,6 +6,8 @@
 
 import SwiftUI
 
+/// A toggle drawn as a checkbox with its label, used on iOS
+/// (see `DefaultToggleMod`).
 struct CheckboxToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button {

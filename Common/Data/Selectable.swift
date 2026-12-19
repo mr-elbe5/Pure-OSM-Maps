@@ -6,16 +6,21 @@
 
 import Foundation
 
+/// An object that can be selected in a list.
+/// - Note: Currently no type conforms to it. `Mappoint` has its own
+///   `selected` property and `MapPointList` its own selection helpers.
 protocol Selectable: AnyObject{
-    
+
+    /// Whether the object is selected.
     var selected: Bool  { get set }
-    
+
 }
 
+/// A list of selectable objects with selection helpers.
 typealias SelectableList<T: Selectable> = Array<T>
 
 extension SelectableList{
-    
+
     var allSelected: Bool{
         get{
             allSatisfy({

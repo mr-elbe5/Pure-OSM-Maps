@@ -6,6 +6,10 @@
 
 import Foundation
 
+/// Index, substring and escaping helpers.
+///
+/// - Important: The integer-based methods (`charAt`, `substr`) crash for
+///   out-of-range positions.
 extension StringProtocol{
 
     func indexOf(_ str: String) -> String.Index? {
@@ -86,6 +90,8 @@ extension StringProtocol{
         toHtml().replacingOccurrences(of: "\n", with: "<br/>\n")
     }
 
+    /// Percent-encodes reserved URI characters.
+    /// - Note: `"` is encoded as `%5C` (backslash) instead of `%22`.
     func toUri() -> String {
         var result = ""
         var code = ""
@@ -121,6 +127,7 @@ extension StringProtocol{
         return result
     }
 
+    /// Escapes `"`, `'`, `&`, `<` and `>` for use in XML text.
     func toXml() -> String {
         var result = ""
         for ch in self {

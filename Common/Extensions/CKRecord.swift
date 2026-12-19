@@ -7,6 +7,8 @@
 import Foundation
 import CloudKit
 
+/// CloudKit record accessors for the fields `json`, `itemType`, `version`,
+/// `changeDate` and `file`. Not used by the app yet.
 extension CKRecord{
     
     var json: String?{
@@ -14,6 +16,8 @@ extension CKRecord{
     }
     
     //all records created with uuid
+    /// The record name as a UUID.
+    /// - Important: Crashes if the record name is not a UUID.
     var uuid: UUID{
         return UUID(uuidString: self.recordID.recordName)!
     }
@@ -36,6 +40,7 @@ extension CKRecord{
     
 }
 
+/// Record IDs named by UUID in the app's zone.
 extension CKRecord.ID{
     
     convenience init(uuid: UUID){

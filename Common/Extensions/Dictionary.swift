@@ -6,6 +6,7 @@
 
 import Foundation
 
+/// Type-filtered access and removal by key or value.
 extension Dictionary{
     
     mutating func addAll<K, V>(from src: [K:V]){

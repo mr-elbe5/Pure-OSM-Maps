@@ -7,8 +7,23 @@
 import SwiftUI
 import CoreLocation
 
+/// Renders the preview image of a track: the map tiles around it with the
+/// track drawn on top (iOS only).
+///
+/// The image is a square of ``Track/previewSize`` pixels. The zoom level is the
+/// highest one at which the whole track fits. Tiles come from the current base
+/// map through ``TileProvider``, so missing tiles are downloaded and cached.
 class TrackImageCreator{
-    
+
+    /// Creates the preview image of a track and saves it as JPEG at
+    /// ``Track/previewURL``.
+    ///
+    /// Tiles are loaded one after another, so this can take a while when they
+    /// are not cached. Tiles that fail to load are left blank.
+    ///
+    /// - Parameter track: The track to render.
+    /// - Returns: `false` if the track has no points, the view area is empty,
+    ///   or the file could not be saved; otherwise `true`.
     @discardableResult
     static func createImage(track: Track) async -> Bool{
         if track.trackpoints.isEmpty{
@@ -46,6 +61,8 @@ class TrackImageCreator{
         return true
     }
     
+    /// Loads all tiles that overlap the image area, with their draw position
+    /// in the image.
     private static func getTiles(size: CGSize, zoom: Int, downScale: CGFloat, scaledWorldViewRect: CGRect) async -> [TileData]{
         let tileExtent = World.tileExtent
         let minTileX = Int(floor(scaledWorldViewRect.minX/tileExtent))
@@ -65,6 +82,8 @@ class TrackImageCreator{
         return drawTileList
     }
     
+    /// Draws the track as an orange line, converting each trackpoint from world
+    /// coordinates to image coordinates.
     private static func drawTrack(track: Track, ctx: CGContext, size: CGSize, zoom: Int, downScale: CGFloat, worldViewRect: CGRect) {
         if !track.trackpoints.isEmpty{
             var drawPoints = Array<CGPoint>()
@@ -86,19 +105,26 @@ class TrackImageCreator{
         }
     }
     
+    /// A tile to draw into the preview image.
+    ///
+    /// Not related to the module-level `TileData` used for preloading.
     struct TileData{
-        
+
         let zoom: Int
         let x: Int
         let y: Int
         let tileSource: TileSource
+        /// Where the tile is drawn in the image, in pixels.
         let drawRect: CGRect
+        /// The image data, or `nil` until loaded or if loading failed.
         var imageData: Data? = nil
-        
+
+        /// The download URL, built from the source's URL template.
         var tileUrl: URL{
             URL(string: tileSource.templateUrl.replacingOccurrences(of: "{z}", with: String(zoom)).replacingOccurrences(of: "{x}", with: String(x)).replacingOccurrences(of: "{y}", with: String(y)))!
         }
         
+        /// The location of the tile in the cache.
         var fileUrl: URL{
             BasePaths.tileDirURL.appendingPathComponent(tileSource.name).appendingPathComponent("\(shortDescription).png")
         }
@@ -107,10 +133,13 @@ class TrackImageCreator{
             "\(zoom)-\(x)-\(y)"
         }
         
+        /// Loads the image data from the cache or the network.
         mutating func loadImage() async{
             imageData = await TileProvider.shared.loadData(fileUrl: fileUrl, tileUrl: tileUrl)
         }
         
+        /// Draws the tile into the current graphics context. Does nothing if
+        /// there is no image data.
         func draw(){
             if let imageData = imageData, let image = UIImage(data: imageData){
                 image.draw(in: drawRect)

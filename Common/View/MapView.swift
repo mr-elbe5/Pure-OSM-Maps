@@ -6,6 +6,10 @@
 
 import SwiftUI
 
+/// Draws the map tiles of all ``MapViewModel`` layers, stacked base map first.
+///
+/// Each tile is placed by its offset from the view center (see ``MapTile``).
+/// Tiles without image data are left out.
 struct MapView: View {
     
     @State var data = MapViewModel.shared

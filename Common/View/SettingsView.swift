@@ -6,6 +6,10 @@
 
 import SwiftUI
 
+/// General settings: location display, following, track recording filters,
+/// and on watchOS background following, heart rate and a phone connection test.
+///
+/// Each change is saved right away.
 struct SettingsView: View {
     
     @State var settings = Settings.shared

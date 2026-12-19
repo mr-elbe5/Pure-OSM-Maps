@@ -7,6 +7,7 @@
 import Foundation
 import CoreLocation
 
+/// Equality, distances, regions and display strings for coordinates.
 extension CLLocationCoordinate2D : @retroactive Equatable{
     
     static var zero = CLLocationCoordinate2D()
@@ -23,6 +24,9 @@ extension CLLocationCoordinate2D : @retroactive Equatable{
         lhs.latitude == rhs.latitude && lhs.longitude == rhs.longitude
     }
     
+    /// An approximate distance in meters (flat-earth approximation at the
+    /// mean latitude). Good for short distances such as between trackpoints;
+    /// wrong across the 180° meridian.
     func distance(to coord: CLLocationCoordinate2D) -> CLLocationDistance{
         let lat = (self.latitude + coord.latitude) / 2
         let latMetersPerDegree = CLLocationCoordinate2D.circleMetersPerDegree
@@ -32,6 +36,9 @@ extension CLLocationCoordinate2D : @retroactive Equatable{
         return sqrt(pow( latDelta * latMetersPerDegree,2) + pow( lonDelta * lonMetersPerDegree,2))
     }
     
+    /// Like ``distance(to:)``, with a more accurate meters-per-degree formula
+    /// for latitude. The longitude factor uses this point's latitude, not the
+    /// mean latitude.
     func exactDistance(to coord: CLLocationCoordinate2D) -> CLLocationDistance{
         let lat = (self.latitude + coord.latitude) / 2
         let angle = lat/180*Double.pi
@@ -42,6 +49,8 @@ extension CLLocationCoordinate2D : @retroactive Equatable{
         return sqrt(pow( latDelta * latMetersPerDegree,2) + pow( lonDelta * lonMetersPerDegree,2))
     }
     
+    /// A square region reaching `radiusMeters` north, south, east and west
+    /// of this coordinate.
     func coordinateRegion(radiusMeters: CGFloat) -> CoordinateRegion{
         let angle = latitude/180*Double.pi
         let latMetersPerDegree = 111132.954 - 559.822 * cos( 2 * angle ) + 1.175 * cos( 4 * angle) - 0.0023 * cos( 6 * angle)
@@ -52,6 +61,8 @@ extension CLLocationCoordinate2D : @retroactive Equatable{
         return region
     }
     
+    /// E.g. "47.4200° north, 10.9800° east", localized from the `Location`
+    /// strings table.
     var asString : String{
         let latitudeText = latitude > 0 ? "north".localize(table: "Location") : "south".localize(table: "Location")
         let longitudeText = longitude > 0 ? "east".localize(table: "Location") : "west".localize(table: "Location")

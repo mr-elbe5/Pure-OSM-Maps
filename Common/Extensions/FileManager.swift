@@ -6,6 +6,12 @@
 
 import Foundation
 
+/// File helpers used throughout the app: reading, writing, copying and
+/// deleting files and directories.
+///
+/// Errors are logged and reported as `nil`, `false` or a count instead of
+/// being thrown. The `save…` methods delete an existing file first, then
+/// write atomically.
 extension FileManager {
     
     func fileExists(dirPath: String, fileName: String) -> Bool{
@@ -38,6 +44,7 @@ extension FileManager {
         }
     }
     
+    /// Reads and decodes `<storeKey>.json` in a directory.
     func readJsonFile<T : Codable>(storeKey : String, from dir: URL) -> T?{
         let url = dir.appendingPathComponent(storeKey + ".json")
         if let string = readTextFile(url: url){
@@ -63,6 +70,7 @@ extension FileManager {
     }
     
     @discardableResult
+    /// Creates the parent directory of a file URL if it doesn't exist.
     func assertDirectoryFor(url: URL) -> Bool{
         let dirUrl = url.deletingLastPathComponent()
         var isDir:ObjCBool = true
@@ -103,6 +111,7 @@ extension FileManager {
     }
     
     @discardableResult
+    /// Encodes a value as JSON and saves it as `<storeKey>.json` in a directory.
     func saveJsonFile(data: Codable, storeKey : String, to dir: URL) -> Bool{
         let value = data.toJSON()
         let url = dir.appendingPathComponent(storeKey + ".json")
@@ -192,6 +201,8 @@ extension FileManager {
     }
     
     @discardableResult
+    /// Deletes all items directly in a directory (including subdirectories)
+    /// and returns how many were deleted.
     func deleteAllFiles(dirURL: URL) -> Int{
         let names = listAllFiles(dirPath: dirURL.path)
         var count = 0

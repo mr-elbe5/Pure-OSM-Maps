@@ -10,6 +10,8 @@ import UniformTypeIdentifiers
 
 extension UIImage{
     
+    /// Scales an image down so that it fits in a `size` × `size` square,
+    /// keeping the aspect ratio. Smaller images are returned unchanged.
     static func createResizedImage(of img: UIImage?, size: CGFloat) -> UIImage?{
         if let img = img{
             if (img.size.width<=size) && (img.size.height<=size) {
@@ -36,6 +38,7 @@ extension UIImage{
     }
 }
 
+/// Lets images be shared and dragged as PNG or JPEG.
 extension UIImage: @retroactive Transferable {
     
     public static var transferRepresentation: some TransferRepresentation {

@@ -6,6 +6,13 @@
 
 import SwiftUI
 
+/// Shows the GPS accuracy as four dots, like a signal indicator.
+///
+/// From left to right, a dot is blue if the horizontal accuracy is better than
+/// 100, 50, 20 and 10 meters.
+///
+/// - Note: ``LocationStatus`` is not observable, so the dots only update when
+///   the view is redrawn for another reason.
 struct AccuracyView: View {
     
     @State var locationStatus = LocationStatus.shared

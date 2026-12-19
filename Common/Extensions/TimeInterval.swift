@@ -8,6 +8,7 @@ import Foundation
 
 extension TimeInterval{
     
+    /// The interval as "HH:MM:SS".
     func hmsString() -> String {
         
         let time = Int(self)
@@ -18,6 +19,7 @@ extension TimeInterval{
         return String(format: "%0.2d:%0.2d:%0.2d",hours,minutes,seconds)
     }
     
+    /// The interval as "HH:MM".
     func hmString() -> String {
         
         let time = Int(self)
