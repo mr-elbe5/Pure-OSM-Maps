@@ -32,20 +32,23 @@ class MobileApp: NSObject, UIApplicationDelegate {
 @main
 struct Mobile_App: App {
     
-    @UIApplicationDelegateAdaptor var appDelegate: MobileApp
     
+    @UIApplicationDelegateAdaptor var appDelegate: MobileApp
     @Environment(\.scenePhase) private var scenePhase
     
     @State var watchConnector = WatchConnector.shared
+    @State var navigation = NavigationModel.shared
+
     var body: some Scene {
         WindowGroup {
-            NavigationStack() {
+            NavigationStack(path: $navigation.path) {
                 MainView()
+                    .navigationDestination(for: NavigationDestination.self) { $0.view }
             }
             .onAppear(){
                 LocationService.shared.start()
                 LocationService.shared.delegate = LocationStatus.shared
-                //WatchConnector.shared.start()
+                WatchConnector.shared.start()
             }
         }
         .onChange(of: scenePhase) { _, phase in

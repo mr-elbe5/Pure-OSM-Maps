@@ -15,11 +15,11 @@ struct TopMenuView: View {
                 ZStack(alignment: .topLeading){
                     HStack{
                         HStack{
-                            NavigationLink(destination: TrackListView()) {
+                            NavigationLink(value: NavigationDestination.trackList) {
                                 Image(systemName: "figure.walk")
                             }
                             .topButton()
-                            NavigationLink(destination: SearchView()) {
+                            NavigationLink(value: NavigationDestination.search) {
                                 Image(systemName: "magnifyingglass")
                             }
                             .topButton()
@@ -27,15 +27,15 @@ struct TopMenuView: View {
                         .fixedSize()
                         Spacer()
                         HStack{
-                            NavigationLink(destination: MapSettingsView()) {
+                            NavigationLink(value: NavigationDestination.mapSettings) {
                                 Image(systemName: "map")
                             }
                             .topButton()
-                            NavigationLink(destination: SettingsView()) {
+                            NavigationLink(value: NavigationDestination.settings) {
                                 Image(systemName: "gear")
                             }
                             .topButton()
-                            NavigationLink(destination: HelpView()) {
+                            NavigationLink(value: NavigationDestination.help) {
                                 Image(systemName: "info")
                             }
                             .topButton()

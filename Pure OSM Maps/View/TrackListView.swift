@@ -100,7 +100,12 @@ struct TrackListView: View {
         }
         
         func showOnMap(_ track: Track){
-            
+            VisibleTrack.shared.setTrack(track)
+            track.updateCoordinateRegion()
+            if let coordinate = track.centerCoordinate{
+                MapStatus.shared.moveToCoordinate(coordinate)
+            }
+            NavigationModel.shared.popToRoot()
         }
         
         func export(_ track: Track){

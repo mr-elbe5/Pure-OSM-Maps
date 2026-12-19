@@ -28,6 +28,7 @@
             "Data/AsyncOperation.swift",
             "Data/BasePaths.swift",
             "Data/GenericError.swift",
+            "Data/NavigationModel.swift",
             "Data/Selectable.swift",
             "Data/Settings.swift",
             "Data/Statics.swift",

@@ -51,7 +51,7 @@ struct MapSettingsView: View {
                 
                 Spacer(minLength: 20)
                 #if os(watchOS)
-                NavigationLink(destination: PreloadView()) {
+                NavigationLink(value: NavigationDestination.preload) {
                     Text("preloadTiles".localize())
                 }
                 #else

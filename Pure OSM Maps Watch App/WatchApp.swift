@@ -59,12 +59,13 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
 struct Watch_App: App {
     
     @WKApplicationDelegateAdaptor var appDelegate: WatchAppDelegate
-    
+    @State var navigation = NavigationModel.shared
     @State var phoneConnector = PhoneConnector.shared
     var body: some Scene {
         WindowGroup {
-            NavigationStack() {
+            NavigationStack(path: $navigation.path) {
                 WatchMainView()
+                    .navigationDestination(for: NavigationDestination.self) { $0.view }
             }
             .onAppear(){
                 MapStatus.shared.updateViewSize(WKInterfaceDevice.current().screenBounds.size)
