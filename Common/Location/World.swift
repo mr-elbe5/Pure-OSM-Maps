@@ -65,31 +65,6 @@ struct World{
         meters/equatorInMeters*360
     }
 
-    /// Intended to convert an east–west distance in meters to degrees of
-    /// longitude at a latitude.
-    ///
-    /// - Warning: Not correct as written: `cos` expects radians but gets
-    ///   degrees, and the result should be divided by the cosine, not
-    ///   multiplied. Currently not used.
-    static func longitudeDegreesForMetersAtLatitude(_ meters: CLLocationDistance, lat: CLLocationDegrees) -> CLLocationDegrees{
-        meters/equatorInMeters*360*cos(lat)
-    }
-
-    /// Intended to return the meters per map pixel at a latitude.
-    ///
-    /// - Warning: `cos` gets degrees instead of radians, and the result is the
-    ///   value for zoom 0, not for world coordinates. Currently only used by
-    ///   ``mapPointsPerMeterAtLatitude(_:)``, which is not used either.
-    static func metersPerMapPointAtLatitude(_ lat: CLLocationDegrees) -> CLLocationDistance{
-        equatorInMeters/tileExtent*cos(lat)
-    }
-
-    /// The inverse of ``metersPerMapPointAtLatitude(_:)``, with the same issues.
-    /// - Note: Currently not used.
-    static func mapPointsPerMeterAtLatitude(_ lat: CLLocationDegrees) -> Double{
-        1/metersPerMapPointAtLatitude(lat)
-    }
-
     /// Projects a longitude to `0...1` (0 = 180° W, 1 = 180° E).
     static func projectedLongitude(_ longitude: Double) -> Double {
         (longitude + 180)/360.0

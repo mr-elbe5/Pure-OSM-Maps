@@ -157,22 +157,6 @@ struct TileDataBlock: Codable{
         }
     }
     
-    /// Intended to return the highest zoom level whose grid has fewer than
-    /// `num / 2` tiles.
-    ///
-    /// - Warning: The loop range `grids.count - 1...0` is invalid when there is
-    ///   more than one grid and crashes at runtime. Currently not used.
-    func getMaxZoomForTileNumber(_ num: Int) -> Int{
-        if !grids.isEmpty{
-            for  i in grids.count - 1...0{
-                if 2*grids[i].size < num{
-                    return minZoom + i
-                }
-            }
-        }
-        return 0
-    }
-    
     /// Checks the cache for every tile, updates its `present` flag, and counts
     /// the cached tiles.
     ///

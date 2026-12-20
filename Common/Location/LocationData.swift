@@ -15,38 +15,6 @@ import CoreLocation
 ///
 /// - Note: Currently not used outside this file.
 class LocationData: Mappoint{
-
-    /// Updates the address and elevation of several locations.
-    ///
-    /// `nil` entries count as errors.
-    ///
-    /// - Warning: The completion counter is updated from the callbacks, which
-    ///   can run on different threads, so it is not thread-safe. `result` is
-    ///   never called for an empty list.
-    ///
-    /// - Parameter result: Called once, when all locations are done, with
-    ///   `false` if there was a `nil` entry.
-    static func updateLocations(for locations: [LocationData?], result: @escaping(Bool) -> Void){
-        var done = 0
-        var hasErrors: Bool = false
-        for i in 0..<locations.count{
-            if let location = locations[i]{
-                location.updateLocation(){
-                    done += 1
-                    if done == locations.count{
-                        result(!hasErrors)
-                    }
-                }
-            }
-            else{
-                done += 1
-                hasErrors = true
-                if done == locations.count{
-                    result(false)
-                }
-            }
-        }
-    }
     
     private enum CodingKeys: String, CodingKey {
         case street

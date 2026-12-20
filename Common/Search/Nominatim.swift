@@ -19,15 +19,6 @@ class Nominatim {
     /// Each result needs `display_name`, `lat`, `lon` and `boundingbox`;
     /// results without them are skipped.
     ///
-    /// - Warning: `completion` is not called exactly once in all cases:
-    ///   - never, if `query` is not a valid URL, if the response has no data,
-    ///     or if the result array is empty (i.e. nothing was found);
-    ///   - twice, on a network error (once for the error, once more because
-    ///     there is no HTTP 200 response).
-    ///
-    ///   Also, `lat` and `lon` are force-cast to `String`, which crashes if
-    ///   the service ever returns another type.
-    ///
     /// - Parameters:
     ///   - query: The complete request URL.
     ///   - completion: Called with the found locations (empty on errors), on a
@@ -43,30 +34,29 @@ class Nominatim {
                 }
                 if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 {
                     do {
-                        guard let data = data else { return }
-                        let jsonResult = try JSONSerialization.jsonObject(with: data, options: JSONSerialization.ReadingOptions.mutableContainers)
-                        if let resultArray = jsonResult as? Array<Any>, !resultArray.isEmpty {
-                            for singleResult in resultArray{
-                                if let dict = singleResult as? Dictionary<String, Any>, let displayName = dict["display_name"] as? String, let boundingBox = dict["boundingbox"] as? Array<String>{
-                                    if let lat = Double(dict["lat"] as! String), let lon = Double(dict["lon"] as! String){
-                                        let loc = NominatimLocation(lat: lat, lon: lon, name: displayName, importance: dict["importance"] as? Double ?? 0.0, boundingBox: boundingBox)
-                                        result.append(loc)
+                        if let data = data{
+                            let jsonResult = try JSONSerialization.jsonObject(with: data, options: JSONSerialization.ReadingOptions.mutableContainers)
+                            if let resultArray = jsonResult as? Array<Any>, !resultArray.isEmpty {
+                                for singleResult in resultArray{
+                                    if let dict = singleResult as? Dictionary<String, Any>, let displayName = dict["display_name"] as? String, let boundingBox = dict["boundingbox"] as? Array<String>{
+                                        if let latString = dict["lat"] as? String, let lat = Double(latString), let lonString = dict["lon"] as? String, let lon = Double(lonString){
+                                            let loc = NominatimLocation(lat: lat, lon: lon, name: displayName, importance: dict["importance"] as? Double ?? 0.0, boundingBox: boundingBox)
+                                            result.append(loc)
+                                        }
                                     }
                                 }
                             }
-                            completion(result)
                         }
-                    } catch let err {
-                        print("Nominatim error: \(err)")
-                        completion(result)
+                    } catch let err{
+                        print(err)
                     }
-                } else {
-                    completion(result)
                 }
+                completion(result)
             }).resume()
         }
-        
     }
+    
+    
 }
 
 /// A single search result from ``Nominatim``.

@@ -354,36 +354,6 @@ import CloudKit
         }
     }
     
-    /// Thins out the track by removing points closer than `minDistance` meters
-    /// to the last kept point. The first and last points are always kept.
-    ///
-    /// - Warning: Crashes for a track with exactly one point (invalid range
-    ///   `1..<0`). Currently not used.
-    ///
-    /// - Parameter minDistance: The minimum distance in meters between kept points.
-    func setMinimalTrackpointDistances(minDistance: CGFloat){
-        if !trackpoints.isEmpty{
-            var removables = MapPointList()
-            var last : Mappoint = trackpoints.first!
-            for idx in 1..<trackpoints.count - 1{
-                let tp = trackpoints[idx]
-                let distance = last.coordinate.distance(to: tp.coordinate)
-                if distance < minDistance{
-                    removables.append(tp)
-                }
-                else{
-                    last = tp
-                }
-            }
-            trackpoints.removeAll(where: { tp1 in
-                removables.contains(where: { tp2 in
-                    tp1 == tp2
-                })
-            })
-        }
-        updateFromTrackpoints()
-    }
-    
     /// Recomputes ``coordinateRegion`` and ``centerCoordinate`` from the trackpoints.
     func updateCoordinateRegion(){
         coordinateRegion = trackpoints.coordinateRegion
