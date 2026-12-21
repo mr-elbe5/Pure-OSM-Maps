@@ -9,110 +9,136 @@ import CoreLocation
 
 /// Client for the OpenStreetMap Nominatim geocoding service.
 ///
-/// The query URL is built by ``SearchQuery``. The service's usage policy
+/// Sends free-text searches to the public Nominatim server and returns the
+/// results sorted by distance from the current map center
+/// (`MapStatus.shared.getCenterCoordinate()`).
+///
+/// The service's usage policy
 /// (https://operations.osmfoundation.org/policies/nominatim/) allows at most
-/// one request per second and requires an identifying User-Agent.
+/// one request per second and requires an identifying User-Agent. This class
+/// does not throttle requests; callers must not search more often than that.
 class Nominatim {
 
-    /// Sends a search request and parses the JSON result.
+    /// Half the size, in degrees of latitude and longitude, of the box around
+    /// the map center used for nearby searches (0.5° gives a box of about
+    /// 110 km north–south; the east–west extent shrinks towards the poles).
+    let nearbyDiff = 0.5
+
+    /// Searches Nominatim for a free-text query.
     ///
-    /// Each result needs `display_name`, `lat`, `lon` and `boundingbox`;
-    /// results without them are skipped.
+    /// Requests up to 40 results (the Nominatim maximum) in `jsonv2` format.
+    /// Each result gets its ``Place/distance`` from the current map center, and
+    /// the results are sorted by that distance, nearest first (Nominatim's own
+    /// relevance order is not kept).
     ///
     /// - Parameters:
-    ///   - query: The complete request URL.
-    ///   - completion: Called with the found locations (empty on errors), on a
-    ///     background thread.
-    static func getLocation(query: String, completion: @escaping (_ result: Array<NominatimLocation>) -> Void)  {
-        //print(query)
-        if let queryURL = URL(string: query){
-            let session = URLSession.shared
-            session.dataTask(with: queryURL, completionHandler: { data, response, err -> Void in
-                var result = Array<NominatimLocation>()
-                if (err != nil) {
-                    completion(result)
-                }
-                if let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 {
-                    do {
-                        if let data = data{
-                            let jsonResult = try JSONSerialization.jsonObject(with: data, options: JSONSerialization.ReadingOptions.mutableContainers)
-                            if let resultArray = jsonResult as? Array<Any>, !resultArray.isEmpty {
-                                for singleResult in resultArray{
-                                    if let dict = singleResult as? Dictionary<String, Any>, let displayName = dict["display_name"] as? String, let boundingBox = dict["boundingbox"] as? Array<String>{
-                                        if let latString = dict["lat"] as? String, let lat = Double(latString), let lonString = dict["lon"] as? String, let lon = Double(lonString){
-                                            let loc = NominatimLocation(lat: lat, lon: lon, name: displayName, importance: dict["importance"] as? Double ?? 0.0, boundingBox: boundingBox)
-                                            result.append(loc)
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    } catch let err{
-                        print(err)
-                    }
-                }
-                completion(result)
-            }).resume()
+    ///   - query: The search text, e.g. "Berlin" or "Bahnhofstraße 1, Hamburg".
+    ///     It is percent-encoded here.
+    ///   - nearby: If `true`, only results inside a box of ± ``nearbyDiff``
+    ///     degrees around the map center are returned (Nominatim `viewbox`
+    ///     with `bounded=1`).
+    /// - Returns: The found places, nearest first; empty if nothing was found.
+    /// - Throws: A `URLError` if the request fails or the server does not
+    ///   answer with status 200, or a `DecodingError` if the response can't be
+    ///   parsed.
+    func search(_ query: String, nearby: Bool) async throws -> [Nominatim.Place] {
+        var components = URLComponents(string: "https://nominatim.openstreetmap.org/search")!
+        let center = MapStatus.shared.getCenterCoordinate()
+        components.queryItems = [
+            .init(name: "q", value: query),
+            .init(name: "format", value: "jsonv2"),
+            .init(name: "limit", value: "40"),   // 40 is the maximum
+            .init(name: "polygon_text", value: "1"),
+        ]
+        if nearby{
+            components.queryItems!.append(
+                .init(name: "viewbox", value: "\(center.longitude - nearbyDiff),\(center.latitude + nearbyDiff),\(center.longitude + nearbyDiff),\(center.latitude - nearbyDiff)")
+            )
+            components.queryItems!.append(
+                .init(name: "bounded", value: "1")   // only return results inside the box
+            )
         }
+        var request = URLRequest(url: components.url!)
+        request.setValue("Pure OSM Maps/1.0", forHTTPHeaderField: "User-Agent")
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        let decoder = JSONDecoder()
+        decoder.keyDecodingStrategy = .convertFromSnakeCase
+        let coordinate = MapStatus.shared.getCenterCoordinate()
+        let origin = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
+
+        var places:[Nominatim.Place] = try decoder.decode([Nominatim.Place].self, from: data)
+        for i in 0..<places.count{
+            places[i].setDistance(from: origin)
+        }
+        return places.sorted { $0.distance < $1.distance }
     }
     
-    
-}
-
-/// A single search result from ``Nominatim``.
-class NominatimLocation: Identifiable, Hashable {
-
-    /// Two results are equal only if they are the same object (same random ``id``).
-    static func == (lhs: NominatimLocation, rhs: NominatimLocation) -> Bool {
-        lhs.id == rhs.id
-    }
-
-    /// A random ID, created for each result.
-    var id: UUID
-    /// Latitude in degrees.
-    var latitude: Double
-    /// Longitude in degrees.
-    var longitude: Double
-    /// The full display name, e.g. "Berlin, Deutschland".
-    var name: String
-    /// Nominatim's relevance score (roughly 0…1, higher is more relevant).
-    var importance: Double = 0.0
-    /// The result's extent as returned by Nominatim, as strings in the order
-    /// `[minLat, maxLat, minLon, maxLon]`.
-    var boundingBox: Array<String>? = nil
-
-    init(lat: Double, lon: Double, name: String, importance: Double, boundingBox: Array<String>) {
-        id = UUID()
-        self.latitude = lat
-        self.longitude = lon
-        self.name = name
-        self.importance = importance
-        self.boundingBox = boundingBox
-    }
-    
-    /// The result's coordinate. (The property name has a typo: "coordidate".)
-    var coordidate: CLLocationCoordinate2D{
-        CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
-    }
-    
-    /// The bounding box in world coordinates (see ``World``), or `nil` if it
-    /// is missing or can't be parsed.
+    /// A single search result, decoded from Nominatim's `jsonv2` response.
     ///
-    /// - Important: Crashes if the bounding box has fewer than 4 entries.
-    var mapRect : CGRect?{
-        if let boundingBox = boundingBox, let minLat = Double(boundingBox[0]), let maxLat = Double(boundingBox[1]), let minLon = Double(boundingBox[2]), let maxLon = Double(boundingBox[3]){
-            //debug("Nominatim: mapRect")
-            let topLeft = CGPoint(CLLocationCoordinate2D(latitude: maxLat, longitude: minLon))
-            //debug("topLeft = \(topLeft.string)")
-            let bottomRight = CGPoint(CLLocationCoordinate2D(latitude: minLat, longitude: maxLon))
-            //debug("bottomRight = \(bottomRight.string)")
-            return CGRect(origin: topLeft, size: CGSize(width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y))
+    /// The JSON keys are mapped with `.convertFromSnakeCase`, e.g.
+    /// `place_id` → ``placeId``, `display_name` → ``displayName``.
+    struct Place: Decodable, Identifiable {
+
+        /// The decoded keys. ``distance`` is left out because it is not part of
+        /// the response. `boundingbox` is all lowercase in the JSON, so the
+        /// snake case conversion doesn't turn it into `boundingBox`.
+        enum CodingKeys: String, CodingKey {
+            case placeId
+            case displayName
+            case lat
+            case lon
+            case boundingBox = "boundingbox"
         }
-        return nil
-    }
-    
-    func hash(into hasher: inout Hasher) {
-        hasher.combine(id)
+
+        /// Nominatim's internal ID of the place. Unique within one response,
+        /// but not stable across Nominatim database updates.
+        let placeId: Int
+        /// The full display name, e.g. "Berlin, Deutschland".
+        let displayName: String
+        /// Latitude in degrees, as a string (Nominatim returns it that way).
+        let lat: String
+        /// Longitude in degrees, as a string (Nominatim returns it that way).
+        let lon: String
+        /// The place's extent as strings in the order
+        /// `[minLat, maxLat, minLon, maxLon]`, or `nil` if missing.
+        var boundingBox: Array<String>? = nil
+        /// Distance in meters from the map center at search time. Not part of
+        /// the response; set by ``Nominatim/search(_:nearby:)`` via
+        /// ``setDistance(from:)``.
+        var distance: CLLocationDistance = 0
+
+        /// Same as ``placeId``.
+        var id: Int { placeId }
+
+        /// The place's position, or `nil` if ``lat`` or ``lon`` can't be parsed.
+        var location: CLLocation? {
+            guard let lat = Double(lat), let lon = Double(lon) else { return nil }
+            return CLLocation(latitude: lat, longitude: lon)
+        }
+
+        /// Sets ``distance`` to the distance from `center`, or to 0 if the
+        /// place has no valid ``location``.
+        mutating func setDistance(from center: CLLocation){
+            distance = location?.distance(from: center) ?? 0
+        }
+
+        /// The bounding box in world coordinates (see ``World``), or `nil` if
+        /// ``boundingBox`` is missing, doesn't have 4 entries, or can't be parsed.
+        var mapRect : CGRect?{
+            if let boundingBox = boundingBox, boundingBox.count == 4, let minLat = Double(boundingBox[0]), let maxLat = Double(boundingBox[1]), let minLon = Double(boundingBox[2]), let maxLon = Double(boundingBox[3]){
+                //debug("Nominatim: mapRect")
+                let topLeft = CGPoint(CLLocationCoordinate2D(latitude: maxLat, longitude: minLon))
+                //debug("topLeft = \(topLeft.string)")
+                let bottomRight = CGPoint(CLLocationCoordinate2D(latitude: minLat, longitude: maxLon))
+                //debug("bottomRight = \(bottomRight.string)")
+                return CGRect(origin: topLeft, size: CGSize(width: bottomRight.x - topLeft.x, height: bottomRight.y - topLeft.y))
+            }
+            return nil
+        }
+        
     }
     
 }

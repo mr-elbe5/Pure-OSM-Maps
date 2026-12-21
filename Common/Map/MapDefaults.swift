@@ -45,8 +45,5 @@ class MapDefaults{
     static var startLocation = CLLocation(latitude: 47.42, longitude: 10.98)
     /// Zoom level used when no map state has been saved.
     static var startZoom: Int = 14
-
-    /// Initial value of `SearchStatus.searchRadius`.
-    static let defaultSearchRadius : Double = 100
     
 }

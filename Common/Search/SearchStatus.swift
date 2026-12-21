@@ -7,10 +7,11 @@
 import Foundation
 import CoreLocation
 
-/// The user's search settings: text, target, region type and radius.
+/// The user's last search settings: the search text and whether to search
+/// only near the map center.
 ///
-/// Read by ``SearchQuery`` to build the request. Saved and loaded with
-/// ``StatusManager`` through ``save()`` and ``load()``.
+/// The values match the parameters of ``Nominatim/search(_:nearby:)``.
+/// Saved and loaded with ``StatusManager`` through ``save()`` and ``load()``.
 class SearchStatus: Identifiable, Codable{
 
     /// The key under which the status is saved by ``StatusManager``.
@@ -32,40 +33,31 @@ class SearchStatus: Identifiable, Codable{
     
     enum CodingKeys: String, CodingKey {
         case searchString
-        case searchTarget
-        case searchRegion
-        case searchRadius
+        case nearby
     }
     
     /// The text to search for.
     var searchString : String = ""
-    /// What to search for.
-    var searchTarget : SearchQuery.SearchTarget = .any
-    /// Where to search.
-    var searchRegion : SearchQuery.SearchRegion = .unlimited
-    /// The radius for the `.radius` region type.
-    var searchRadius : Double = MapDefaults.defaultSearchRadius
+    /// If `true`, search only in the area around the map center
+    /// (see ``Nominatim/nearbyDiff``); otherwise search everywhere.
+    var nearby : Bool = false
 
     init(){
     }
 
-    /// Decodes a saved status. Missing or unknown values get the defaults.
+    /// Decodes a saved status. Missing values get the defaults (empty text,
+    /// `nearby` off). Keys from older versions (`searchTarget`,
+    /// `searchRegion`, `searchRadius`) are ignored.
     required init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
         searchString = try values.decodeIfPresent(String.self, forKey: .searchString) ?? ""
-        var s = try values.decodeIfPresent(Int.self, forKey: .searchTarget) ?? 0
-        searchTarget = SearchQuery.SearchTarget(rawValue: s) ?? .any
-        s = try values.decodeIfPresent(Int.self, forKey: .searchRegion) ?? 0
-        searchRegion = SearchQuery.SearchRegion(rawValue: s) ?? .unlimited
-        searchRadius = try values.decodeIfPresent(Double.self, forKey: .searchRadius) ?? MapDefaults.defaultSearchRadius
+        nearby = try values.decodeIfPresent(Bool.self, forKey: .nearby) ?? false
     }
     
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(searchString, forKey: .searchString)
-        try container.encode(searchTarget.rawValue, forKey: .searchTarget)
-        try container.encode(searchRegion.rawValue, forKey: .searchRegion)
-        try container.encode(searchRadius, forKey: .searchRadius)
+        try container.encode(nearby, forKey: .nearby)
     }
     
     /// Saves the status with ``StatusManager``.
