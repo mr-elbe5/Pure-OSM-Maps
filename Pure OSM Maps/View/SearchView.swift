@@ -16,12 +16,10 @@ struct SearchView: View {
         ScrollView{
             VStack(alignment: .center){
                 Text("search".localize()).font(Font.headline)
-                TextField("...", text: $searchStatus.searchString)
-                    .onSubmit {
+                TextField("place".localize(), text: $searchStatus.searchString) .onSubmit {
                         search()
                     }
                     .border(.gray)
-                    //.background(.red)
                     .padding(10)
                 Button("go".localize()){
                     search()
@@ -55,7 +53,10 @@ struct SearchView: View {
     }
     
     func showResult(_ place: Nominatim.Place){
-        
+        if let location = place.location{
+            MapStatus.shared.moveToCoordinate(location.coordinate)
+            NavigationModel.shared.popToRoot()
+        }
     }
 }
     
