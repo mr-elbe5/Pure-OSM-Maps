@@ -222,7 +222,7 @@ struct World{
             return maxZoom
         }
         let scaleDiff = min(scaledSize.width/worldRect.size.width, scaledSize.height/worldRect.size.height)
-        return World.maxZoom + min(0, zoomLevelAtUpScale(scale: scaleDiff))
+        return World.maxZoom + min(0, zoomLevelAtUpScale(scale: scaleDiff) + 1)
     }
     
 }

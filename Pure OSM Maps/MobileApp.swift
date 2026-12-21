@@ -21,6 +21,7 @@ class MobileApp: NSObject, UIApplicationDelegate {
         Settings.load()
         MapStatus.load()
         TrackList.load()
+        SearchStatus.load()
     }
     
     /// Deletes temporary files, e.g. exported GPX files.
@@ -78,6 +79,7 @@ struct Mobile_App: App {
                 Settings.shared.save()
                 MapStatus.shared.save()
                 TrackList.shared.save()
+                SearchStatus.shared.save()
                 pauseLocationServiceIfNotRecording()
             case .active:
                 print("active")

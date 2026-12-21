@@ -122,6 +122,10 @@ import CoreLocation
     func getDownScale() -> CGFloat{
         downScale
     }
+    
+    func getViewSize() -> CGSize{
+        viewSize
+    }
 
     /// Returns the coordinate at the center of the map view.
     func getCenterCoordinate() -> CLLocationCoordinate2D{
@@ -303,6 +307,13 @@ import CoreLocation
     
     /// Centers the map on a coordinate and updates the tiles and the location marker.
     func moveToCoordinate(_ coordinate: CLLocationCoordinate2D){
+        setCenterCoordinate(coordinate)
+        updateTiles()
+        updateCurrentLocationOffset()
+    }
+    
+    func moveToCoordinateAtZoom(_ coordinate: CLLocationCoordinate2D, zoom: Int){
+        downScale = World.downScaleFromWorld(to: zoom)
         setCenterCoordinate(coordinate)
         updateTiles()
         updateCurrentLocationOffset()

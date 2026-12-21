@@ -46,6 +46,7 @@ struct SearchView: View {
     func search(){
         let query = searchStatus.searchString
         if !query.isEmpty{
+            searchStatus.save()
             Task{
                 searchStatus.searchResults = (try? await Nominatim.search(query, nearby: false)) ?? []
             }
@@ -54,7 +55,12 @@ struct SearchView: View {
     
     func showResult(_ place: Nominatim.Place){
         if let location = place.location{
-            MapStatus.shared.moveToCoordinate(location.coordinate)
+            if let rect = place.mapRect{
+                MapStatus.shared.moveToCoordinateAtZoom(location.coordinate, zoom: World.getZoomToFit(worldRect: rect, scaledSize: MapStatus.shared.getViewSize()))
+            }
+            else{
+                MapStatus.shared.moveToCoordinate(location.coordinate)
+            }
             NavigationModel.shared.popToRoot()
         }
     }
