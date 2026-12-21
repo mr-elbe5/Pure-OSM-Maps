@@ -12,7 +12,7 @@ import CoreLocation
 ///
 /// The values match the parameters of ``Nominatim/search(_:nearby:)``.
 /// Saved and loaded with ``StatusManager`` through ``save()`` and ``load()``.
-class SearchStatus: Identifiable, Codable{
+@Observable class SearchStatus: Identifiable, Codable{
 
     /// The key under which the status is saved by ``StatusManager``.
     static var storeKey = "searchStatus"
@@ -41,6 +41,8 @@ class SearchStatus: Identifiable, Codable{
     /// If `true`, search only in the area around the map center
     /// (see ``Nominatim/nearbyDiff``); otherwise search everywhere.
     var nearby : Bool = false
+    
+    var searchResults:[Nominatim.Place] = []
 
     init(){
     }

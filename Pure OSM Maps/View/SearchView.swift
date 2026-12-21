@@ -10,15 +10,52 @@ import SwiftUI
 struct SearchView: View {
     
     @State var data = MapViewModel.shared
+    @State var searchStatus = SearchStatus.shared
     
     var body: some View {
         ScrollView{
             VStack(alignment: .center){
                 Text("search".localize()).font(Font.headline)
-                Color.green
+                TextField("...", text: $searchStatus.searchString)
+                    .onSubmit {
+                        search()
+                    }
+                    .border(.gray)
+                    //.background(.red)
+                    .padding(10)
+                Button("go".localize()){
+                    search()
+                }
+                if !searchStatus.searchResults.isEmpty{
+                    ForEach(searchStatus.searchResults){ result in
+                        VStack{
+                            Button(result.displayName){
+                                showResult(result)
+                            }
+                            .padding(10)
+                        }
+                        .background(Color(white: 0.95))
+                        .cornerRadius(10)
+                        .padding(5)
+                    }
+                }
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+            
+    }
+    
+    func search(){
+        let query = searchStatus.searchString
+        if !query.isEmpty{
+            Task{
+                searchStatus.searchResults = (try? await Nominatim.search(query, nearby: false)) ?? []
+            }
+        }
+    }
+    
+    func showResult(_ place: Nominatim.Place){
+        
     }
 }
     

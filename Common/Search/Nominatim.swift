@@ -22,7 +22,7 @@ class Nominatim {
     /// Half the size, in degrees of latitude and longitude, of the box around
     /// the map center used for nearby searches (0.5° gives a box of about
     /// 110 km north–south; the east–west extent shrinks towards the poles).
-    let nearbyDiff = 0.5
+    static let nearbyDiff = 0.5
 
     /// Searches Nominatim for a free-text query.
     ///
@@ -41,7 +41,7 @@ class Nominatim {
     /// - Throws: A `URLError` if the request fails or the server does not
     ///   answer with status 200, or a `DecodingError` if the response can't be
     ///   parsed.
-    func search(_ query: String, nearby: Bool) async throws -> [Nominatim.Place] {
+    static func search(_ query: String, nearby: Bool) async throws -> [Nominatim.Place] {
         var components = URLComponents(string: "https://nominatim.openstreetmap.org/search")!
         let center = MapStatus.shared.getCenterCoordinate()
         components.queryItems = [
