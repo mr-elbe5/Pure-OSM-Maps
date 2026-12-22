@@ -101,7 +101,7 @@ struct Mobile_App: App {
     /// Stops location updates when going to the background, unless a track is
     /// being recorded.
     private func pauseLocationServiceIfNotRecording(){
-        if TrackStatus.shared.recording{
+        if TrackRecorder.shared.recording{
             if !LocationService.shared.authorizedForTracking{
                 LocationService.shared.requestAlwaysAuthorization()
             }

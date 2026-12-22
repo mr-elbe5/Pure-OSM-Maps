@@ -77,7 +77,7 @@
             "Map/TileSource.swift",
             "Track/Track.swift",
             "Track/TrackList.swift",
-            "Track/TrackStatus.swift",
+            "Track/TrackRecorder.swift",
             "Track/Trackpoint.swift",
             "Track/TrackpointInterval.swift",
             "Track/VisibleTrack.swift",

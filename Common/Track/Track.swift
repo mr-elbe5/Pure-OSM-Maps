@@ -81,8 +81,6 @@ import CloudKit
         case creationDate
         case name
         case trackpoints
-        case startTime
-        case endTime
         case distance
         case upDistance
         case downDistance
@@ -100,10 +98,6 @@ import CloudKit
     var name : String
     /// The points of the track in recording order.
     var trackpoints: TrackpointList
-    /// When the current pause started, or `nil` if not paused. Not saved.
-    var pauseTime : Date? = nil
-    /// The total length of all finished pauses in seconds. Not saved.
-    var pauseLength : TimeInterval = 0
     /// Horizontal length in meters.
     var distance : CGFloat
     /// Total climb in meters.
@@ -116,11 +110,11 @@ import CloudKit
     var centerCoordinate : CLLocationCoordinate2D? = nil
     /// Whether the preview image file exists. Not saved.
     var previewExists: Bool = false
-
+    
     /// GPX parsing state: the element currently being read.
-    var currentTag: String? = nil
+    private var currentTag: String? = nil
     /// GPX parsing state: the trackpoint currently being read.
-    var currentPoint: Trackpoint? = nil
+    private var currentPoint: Trackpoint? = nil
 
     /// The bounding region in world coordinates.
     var worldRect: CGRect?{
@@ -141,22 +135,9 @@ import CloudKit
         return Self.durationFormatter.string(from: duration) ?? "00:00"
     }
 
-    /// The time from the first to the last trackpoint (or to the start of the
-    /// current pause), minus pauses.
+    /// The time from the first to the last trackpoint
     var duration : TimeInterval{
-        if let pauseTime = pauseTime{
-            return startTime.distance(to: pauseTime) - pauseLength
-        }
-        return startTime.distance(to: endTime) - pauseLength
-    }
-    
-    /// Like ``duration``, but up to now instead of the last trackpoint.
-    /// Useful while recording.
-    var durationUntilNow : TimeInterval{
-        if let pauseTime = pauseTime{
-            return startTime.distance(to: pauseTime) - pauseLength
-        }
-        return startTime.distance(to: Date.now) - pauseLength
+        startTime.distance(to: endTime)
     }
     
     /// The coordinate of the first trackpoint.
@@ -233,85 +214,9 @@ import CloudKit
         
     }
     
-    /// Replaces the trackpoints with those of another track and recomputes the
-    /// summary values. Name and ID are kept.
-    func update(from track: Track){
-        trackpoints.removeAll()
-        trackpoints.append(contentsOf: track.trackpoints)
-        updateFromTrackpoints()
-    }
-    
     /// Sets a localized name containing the start date and time.
     func setNameByDate(){
         name = "tourOf".localize(s: startTime.dateTimeString)
-    }
-
-    /// Starts a pause. The time until ``resumeTracking()`` is not counted in
-    /// ``duration``.
-    func pauseTracking(){
-        pauseTime = Date.now
-    }
-
-    /// Ends a pause and adds its length to ``pauseLength``.
-    func resumeTracking(){
-        if let pauseTime = pauseTime{
-            pauseLength += pauseTime.distance(to: Date.now)
-            self.pauseTime = nil
-        }
-    }
-    
-    /// Returns the index of the first trackpoint with the same coordinate, or `-1`.
-    func trackpointIndex(of tp: Mappoint) -> Int {
-        if let index = trackpoints.firstIndex(where: { $0 == tp }) {
-            return index
-        }
-        return -1
-    }
-    
-    /// Returns the index of the selected trackpoint if exactly one is selected,
-    /// otherwise `nil`.
-    func  getSingleSelectedTrackpointIndex() -> Int?{
-        var idx: Int?
-        for i in 0..<trackpoints.count{
-            let tp = trackpoints[i]
-            if tp.selected{
-                if idx == nil {
-                    idx = i
-                }
-                else{
-                    idx = nil
-                    break
-                }
-            }
-        }
-        return idx
-    }
-    
-    /// Deselects all trackpoints and selects the one at `idx`.
-    func  selectSingleTrackpoint(at idx: Int){
-        trackpoints.deselectAll()
-        trackpoints[idx].selected = true
-    }
-    
-    /// Appends a trackpoint and recomputes the summary values.
-    ///
-    /// The summary is recomputed over all points, so adding *n* points one
-    /// by one costs O(n²) in total.
-    func addTrackpoint(_ tp: Trackpoint){
-        trackpoints.append(tp)
-        updateFromTrackpoints()
-    }
-    
-    /// Inserts a trackpoint before `index` and recomputes the summary values.
-    ///
-    /// Does nothing if `index` is negative or not before the last point, so
-    /// a point cannot be inserted before the last point or at the end.
-    func insertTrackpoint(_ tp: Trackpoint, at index: Int){
-        if index < 0 || index >= trackpoints.count - 1{
-            return
-        }
-        trackpoints.insert(tp, at: index)
-        updateFromTrackpoints()
     }
     
     /// Replaces all trackpoints and recomputes the summary values.
@@ -320,6 +225,7 @@ import CloudKit
         if !trackpoints.isEmpty{
             self.trackpoints = trackpoints
             updateFromTrackpoints()
+            setNameByDate()
         }
     }
     

@@ -18,7 +18,8 @@ import SwiftUI
 struct MapTopLayer: View{
 
     @State var mapStatus = MapStatus.shared
-    @State var trackStatus = VisibleTrack.shared
+    @State var visibleTrack = VisibleTrack.shared
+    @State var trackRecorder = TrackRecorder.shared
 
     /// The drag translation at the last change, used to compute the
     /// difference to the next one.
@@ -26,12 +27,12 @@ struct MapTopLayer: View{
 
     var body: some View{
         Canvas { context, size in
-            if !trackStatus.trackpoints.isEmpty{
+            if !visibleTrack.trackpoints.isEmpty{
                 var points = [CGPoint]()
                 let scaledCenterPoint = World.scaledPoint(mapStatus.getCenterCoordinate(), downScale: mapStatus.getDownScale())
                 let originX: Double = scaledCenterPoint.x - size.width/2.0
                 let originY: Double = scaledCenterPoint.y - size.height/2.0
-                for point in trackStatus.trackpoints{
+                for point in visibleTrack.trackpoints{
                     let pnt = World.scaledPoint(point.coordinate, downScale: mapStatus.getDownScale())
                     let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
                     points.append(cgpnt)
@@ -39,6 +40,20 @@ struct MapTopLayer: View{
                 var path = Path()
                 path.addLines(points)
                 context.stroke(path, with: .color(.yellow), lineWidth: 3)
+            }
+            if !trackRecorder.trackpoints.isEmpty{
+                var points = [CGPoint]()
+                let scaledCenterPoint = World.scaledPoint(mapStatus.getCenterCoordinate(), downScale: mapStatus.getDownScale())
+                let originX: Double = scaledCenterPoint.x - size.width/2.0
+                let originY: Double = scaledCenterPoint.y - size.height/2.0
+                for point in trackRecorder.trackpoints{
+                    let pnt = World.scaledPoint(point.coordinate, downScale: mapStatus.getDownScale())
+                    let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
+                    points.append(cgpnt)
+                }
+                var path = Path()
+                path.addLines(points)
+                context.stroke(path, with: .color(.orange), lineWidth: 3)
             }
         }
         .gesture(DragGesture()

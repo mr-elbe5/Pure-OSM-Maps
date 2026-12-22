@@ -10,7 +10,7 @@ import SwiftUI
 /// count). Used on the Watch.
 struct TrackStatusView: View {
     
-    @State var trackStatus = TrackStatus.shared
+    @State var trackStatus = TrackRecorder.shared
     @State var settings = Settings.shared
     
     @State private var showDeleteAlert = false
@@ -22,7 +22,7 @@ struct TrackStatusView: View {
                 Spacer()
                 if !trackStatus.recording{
                     Button("start".localize(), action: {
-                        TrackStatus.shared.startRecording()
+                        TrackRecorder.shared.startRecording()
                     })
                     Spacer()
                 }
@@ -30,7 +30,7 @@ struct TrackStatusView: View {
                     if trackStatus.recording{
                         HStack{
                             Button("stop".localize(), action: {
-                                TrackStatus.shared.stopRecording()
+                                TrackRecorder.shared.stopRecording()
                             })
                         }
                         
@@ -38,15 +38,10 @@ struct TrackStatusView: View {
                     else {
                         VStack{
                             HStack{
-                                Button("resume".localize(), action: {
-                                    TrackStatus.shared.resumeRecording()
-                                })
-                            }
-                            HStack{
                                 Button("save".localize(), action: {
-                                    TrackStatus.shared.saveTrack(){ success in
+                                    TrackRecorder.shared.saveTrack(){ success in
                                         if success{
-                                            TrackStatus.shared.reset()
+                                            TrackRecorder.shared.reset()
                                         }
                                         else{
                                             showSaveAlert = true
@@ -65,7 +60,7 @@ struct TrackStatusView: View {
                                 .tint(.red)
                                 .alert("reallyDeleteTrack".localize(), isPresented: $showDeleteAlert) {
                                     Button("yes".localize()) {
-                                        TrackStatus.shared.cancelTracking()
+                                        TrackRecorder.shared.cancelRecording()
                                     }
                                     Button("no".localize()) {
                                     }

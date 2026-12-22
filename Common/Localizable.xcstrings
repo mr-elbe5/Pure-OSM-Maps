@@ -4,6 +4,9 @@
     "" : {
 
     },
+    " contributors" : {
+
+    },
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -48,6 +51,9 @@
     },
     "%lld m" : {
       "shouldTranslate" : false
+    },
+    "© " : {
+
     },
     "❤️" : {
       "shouldTranslate" : false
@@ -2823,6 +2829,9 @@
           }
         }
       }
+    },
+    "OpenStreetMap" : {
+
     },
     "openTiles" : {
       "extractionState" : "manual",

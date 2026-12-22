@@ -45,7 +45,7 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
     
     func applicationWillResignActive(){
         print("app will resign active")
-        if !Settings.shared.followInBackground && !TrackStatus.shared.recording{
+        if !Settings.shared.followInBackground && !TrackRecorder.shared.recording{
             print("stopping location service")
             LocationService.shared.stop()
         }
@@ -53,7 +53,7 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
     
     func applicationDidEnterBackground() {
         print("app did enter background")
-        if !Settings.shared.followInBackground && !TrackStatus.shared.recording{
+        if !Settings.shared.followInBackground && !TrackRecorder.shared.recording{
             print("stopping location service")
             LocationService.shared.stop()
         }

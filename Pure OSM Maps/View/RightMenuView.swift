@@ -43,17 +43,10 @@ struct RightMenuView: View {
             }
             .roundButton()
             Spacer(minLength: space)
-            if TrackStatus.shared.recording{
+            if TrackRecorder.shared.recording{
                 Image(systemName: "figure.walk.motion")
                 Button(action: {
-                    TrackStatus.shared.pauseRecording()
-                }) {
-                    Image(systemName: "pause")
-                }
-                .roundButton()
-                Spacer(minLength: space)
-                Button(action: {
-                    TrackStatus.shared.stopRecording()
+                    TrackRecorder.shared.stopRecording()
                 }) {
                     Image(systemName: "stop")
                 }
@@ -61,7 +54,7 @@ struct RightMenuView: View {
             }
             else{
                 Button(action: {
-                    TrackStatus.shared.startRecording()
+                    TrackRecorder.shared.startRecording()
                 }) {
                     Image(systemName: "figure.walk.departure")
                 }

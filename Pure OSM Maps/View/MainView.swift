@@ -13,10 +13,7 @@ import SwiftUI
 /// (``RightMenuView``) on the right, the accuracy indicator, a button that
 /// centers the map on the current location, and the ``TopMenuView``.
 ///
-/// - Note: The view size is passed to ``MapStatus`` inside the
-///   `GeometryReader` body. Changing observed state during a view update can
-///   cause SwiftUI runtime warnings and extra redraws; `onGeometryChange`
-///   would avoid that.
+/// The view size is passed to ``MapStatus`` via `onGeometryChange`.
 struct MainView: View {
     
     @State var mapStatus = MapStatus.shared
@@ -24,44 +21,69 @@ struct MainView: View {
     @State var settings = Settings.shared
     
     var body: some View {
-        GeometryReader{ proxy in
-            mapStatus.updateViewSize(proxy.size)
-            return ZStack(alignment: .topLeading){
-                ZStack(alignment: .center){
-                    MapView()
-                        .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 1.0))
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .clipped()
-                    MapTopLayer()
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                    if settings.showCurrentLocation{
-                        LocationView()
-                            .offset(mapStatus.currentLocationOffset)
-                    }
-                    if settings.showCenterButton{
-                        Button(action: {
-                            
-                        }) {
-                            Image(systemName: "circle.dotted.circle")
-                        }
-                        .roundButton()
-                    }
-                    RightMenuView()
-                        .offset(x: proxy.size.width/2 - 20, y: 0)
-                }
+        ZStack{
+            MapView()
+                .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 1.0))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                AccuracyView()
-                    .position(x: 40, y: 60)
+                .clipped()
+            MapTopLayer()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            if settings.showCurrentLocation{
+                LocationView()
+                    .offset(mapStatus.currentLocationOffset)
+            }
+            if settings.showCenterButton{
                 Button(action: {
-                    Settings.shared.followLocation = false
-                    MapStatus.shared.moveToCurrentLocation()
+
                 }) {
-                    Image(systemName: "record.circle")
+                    Image(systemName: "circle.dotted.circle")
                 }
                 .roundButton()
-                .position(x: proxy.size.width/2, y: 60)
-                TopMenuView()
             }
+        }
+        // 30pt wide menu, centered 20pt from the right edge
+        .overlay(alignment: .trailing){
+            RightMenuView()
+                .padding(.trailing, 5)
+        }
+        // 50x10 indicator, centered at (40, 60)
+        .overlay(alignment: .topLeading){
+            AccuracyView()
+                .padding(.leading, 15)
+                .padding(.top, 55)
+        }
+        // 30x30 button, centered horizontally at y = 60
+        .overlay(alignment: .top){
+            Button(action: {
+                Settings.shared.followLocation = false
+                MapStatus.shared.moveToCurrentLocation()
+            }) {
+                Image(systemName: "record.circle")
+            }
+            .roundButton()
+            .padding(.top, 45)
+        }
+        .overlay(alignment: .topLeading){
+            TopMenuView()
+        }
+        .overlay(alignment: .bottomTrailing){
+            HStack{
+                Text("© ")
+                Button("OpenStreetMap"){
+                    UIApplication.shared.open(URL(string: "https://www.openstreetmap.org/copyright")!)
+                }
+                .foregroundColor(.blue)
+                .buttonStyle(.plain)
+                Text(" contributors")
+            }
+            .fixedSize()
+            .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 0.5))
+            .cornerRadius(5)
+            .padding(.bottom, 10)
+        }
+        // Reports the size outside of the body evaluation, initially and on every change
+        .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
+            mapStatus.updateViewSize(size)
         }
     }
     
