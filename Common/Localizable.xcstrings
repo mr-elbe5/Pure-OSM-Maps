@@ -4737,6 +4737,9 @@
         }
       }
     },
+    "test" : {
+
+    },
     "testConnection" : {
       "extractionState" : "manual",
       "localizations" : {

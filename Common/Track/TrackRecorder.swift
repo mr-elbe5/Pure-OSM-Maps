@@ -69,6 +69,7 @@ import CoreLocation
     /// Starts recording a new, empty track. An unsaved previous track is replaced.
     func startRecording(){
         recording = true
+        Settings.shared.followLocation = true
     }
     
     /// Ends recording. The track is kept until it is saved or cancelled.
@@ -125,7 +126,7 @@ import CoreLocation
         //print("horizontalAccuracy = \(location.horizontalAccuracy)")
         if Settings.shared.distanceFilter == .gps{
             if location.horizontalAccuracy >= 0, horizontalDiff < location.horizontalAccuracy{
-                //print("skipping location (missing accuracy)")
+                print("skipping location (missing accuracy)")
                 return nil
             }
         }
@@ -136,7 +137,7 @@ import CoreLocation
             }
         }
         lastCoordinate = location.coordinate
-        //print("adding trackpoint at \(tp.coordinate.debugString)")
+        print("adding trackpoint after \(horizontalDiff)m")
         trackpoints.append(tp)
         coveredDistance += Int(horizontalDiff)
         //checking uphill and downhill

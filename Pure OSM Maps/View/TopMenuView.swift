@@ -17,12 +17,12 @@ struct TopMenuView: View {
                 ZStack(alignment: .topLeading){
                     HStack{
                         HStack{
-                            NavigationLink(value: NavigationDestination.trackList) {
-                                Image(systemName: "figure.walk")
-                            }
-                            .topButton()
                             NavigationLink(value: NavigationDestination.search) {
                                 Image(systemName: "magnifyingglass")
+                            }
+                            .topButton()
+                            NavigationLink(value: NavigationDestination.trackList) {
+                                Image(systemName: "figure.walk")
                             }
                             .topButton()
                         }

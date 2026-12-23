@@ -42,24 +42,6 @@ struct RightMenuView: View {
                 Image(systemName: "circle.dotted.circle")
             }
             .roundButton()
-            Spacer(minLength: space)
-            if TrackRecorder.shared.recording{
-                Image(systemName: "figure.walk.motion")
-                Button(action: {
-                    TrackRecorder.shared.stopRecording()
-                }) {
-                    Image(systemName: "stop")
-                }
-                .roundButton()
-            }
-            else{
-                Button(action: {
-                    TrackRecorder.shared.startRecording()
-                }) {
-                    Image(systemName: "figure.walk.departure")
-                }
-                .roundButton()
-            }
             Spacer(minLength: space/2)
         }
         // size the stack to its content instead of the offered space

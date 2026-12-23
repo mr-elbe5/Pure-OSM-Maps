@@ -34,7 +34,7 @@ struct MainView: View {
             }
             if settings.showCenterButton{
                 Button(action: {
-
+                    
                 }) {
                     Image(systemName: "circle.dotted.circle")
                 }
@@ -66,27 +66,20 @@ struct MainView: View {
         .overlay(alignment: .topLeading){
             TopMenuView()
         }
-        .overlay(alignment: .bottomTrailing){
-            HStack{
-                Text("© ")
-                Button("OpenStreetMap"){
-                    UIApplication.shared.open(URL(string: "https://www.openstreetmap.org/copyright")!)
-                }
-                .foregroundColor(.blue)
-                .buttonStyle(.plain)
-                Text(" contributors")
+        .overlay(alignment: .bottom){
+            VStack{
+                ContribLabel()
+                StatusView()
+                    .padding(5)
             }
-            .fixedSize()
-            .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 0.5))
-            .cornerRadius(5)
-            .padding(.bottom, 10)
         }
+        .frame(width: .infinity)
         // Reports the size outside of the body evaluation, initially and on every change
         .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
             mapStatus.updateViewSize(size)
         }
     }
-    
+
 }
 
 #Preview {

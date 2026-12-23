@@ -53,6 +53,9 @@ extension LocationStatus: LocationServiceDelegate{
         if Settings.shared.followLocation{
             MapStatus.shared.moveToCoordinate(coordinate)
         }
+        if TrackRecorder.shared.recording{
+            TrackRecorder.shared.locationChanged(to: location)
+        }
     }
     
     /// Stores the new heading.
