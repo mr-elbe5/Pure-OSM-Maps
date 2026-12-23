@@ -2,10 +2,10 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {
-
+      "shouldTranslate" : false
     },
     " contributors," : {
-
+      "shouldTranslate" : false
     },
     "%@: %@" : {
       "localizations" : {
@@ -53,10 +53,10 @@
       "shouldTranslate" : false
     },
     "%lld°" : {
-
+      "shouldTranslate" : false
     },
     "© " : {
-
+      "shouldTranslate" : false
     },
     "❤️" : {
       "shouldTranslate" : false
@@ -367,6 +367,23 @@
         }
       }
     },
+    "bottomStatus" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status unten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bottom Status"
+          }
+        }
+      }
+    },
     "byDate" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -503,19 +520,36 @@
         }
       }
     },
-    "centerCross" : {
+    "centerIcon" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mittenkreuz"
+            "value" : "Karte auf aktuelle Position zentrieren"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Center Cross"
+            "value" : "Center Map to current Position"
+          }
+        }
+      }
+    },
+    "centerMarker" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittenmarker"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Center Marker"
           }
         }
       }
@@ -673,6 +707,23 @@
         }
       }
     },
+    "clockIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstrichene Zeit auf Tour"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracking time"
+          }
+        }
+      }
+    },
     "close" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -703,6 +754,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Comment"
+          }
+        }
+      }
+    },
+    "compassIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelle Richtung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Direction"
           }
         }
       }
@@ -941,6 +1009,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Current Position"
+          }
+        }
+      }
+    },
+    "currentLocationIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelle Position"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Current Location"
           }
         }
       }
@@ -1813,6 +1898,227 @@
         }
       }
     },
+    "helpGeneral" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Allgemein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "helpGeneralText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese App zeigt OSM Karten aus wählbaren Quellen (OSM, Elbe5, u.a.). Dazu kann man Notizen erstellen, Bilder und Touren im GPX-Format hinzufügen und editieren sowie eigene Touren aufzeichnen.\nSie hat Listenansichten für alle hinzugefügten Elemente.\nSie kann all dies über die iCloud oder Backup-Dateien mit der Desktop-App synchronisieren.\n\nKartenquellen können aus voreingestellten Quellen gewählt oder manuell (z.B. für eine eigene Quelle) eingegeben werden.\n\nZusätzlich können Layer wie z.B. für Wegmarkierungen hinzugefügt werden. Layer können auf die Uhr übertragen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app shows OSM maps from a various sources (OSM, Elbe5, etc). You can create Notes add and edit photos and tracks in GPX format add record own tracks. It has list views of all attached items. It can synchronize all of this via iCloud or backup files with the desktop app.\n\nMap sources can be chosen from given URLs or your own one. Additionally layers like for way marks can be added."
+          }
+        }
+      }
+    },
+    "helpMap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map"
+          }
+        }
+      }
+    },
+    "helpMapSources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Sources"
+          }
+        }
+      }
+    },
+    "helpMapSourcesText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Man kann die Kartenquelle aus einer der vordefinierten oder einer selbst erstellten Quelle wählen. Die URL muss ein Muster wie /{z}/{x}/{y}.png enthalten.\nZusätzlich können Layer gewählt werden, die über die Kartenkacheln geblendet werden.\nKartenquellen und Layer können auf die Uhr übertragen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can change the tile source using one of the given sources or by manually setting one. The URL must contain a pattern like /{z}/{x}/{y}.png.\nAdditionally you can add layers. which will appear on top of the map tiles.\nTile sources can be transferred to the watch."
+          }
+        }
+      }
+    },
+    "helpMapText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kartensicht zeigt Karten auf der Basis der ausgewählten Quelle (siehe Einstellungen) an.\nSie kann verschoben und gezoomt werden, sowohl mit der Maus als auch mit den Plus- und Minus-Zeichen.\nAuf der Karte werden Orte von Notizen, Bildern und Touren angezeigt, wobei die Farben auf die Inhalte hinweisen: grün für Notiz, rot für Bild, blau für Tour. Liegen mehrere Markierungen eng zusammen, wird diese Gruppe durch ein Icon mit drei Nadeln angezeigt (violett für Bilder und Touren). Die Gruppen kann man durch Hineinzoomen auflösen.\nAnklicken einer Markierung öffnet eine Listenansicht der Elemente.\nÜber die Detailansicht können Elemente auf der Karte angezeigt oder editiert werden\nWeiterhin kann über das Kreuz in der Kartenmitte eine eine Notiz oder ein Bild hinzugefügt werden. Wird ein Bild auf diese Weise hinzugefügt, werden dessen GPS-Daten auf diese Position geändert.\nWenn auf der Karte ein Platzhalter erscheint (Zahnrad), dann wird dieser Teil der Karte noch geladen. Man kann das mit dem \"Neu laden\"-Knopf rechts überprüfen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The map view shows maps on the basis of the selected source (see settings).\nIt can be scrolled, zoomed, using the mouse or using the plus and minus icons on the right.\nOn the map items are shown with pin icons in several colors: green for default, red for places including media, blue for track.\nIf several items are too close, this group is shown with a triple pin icon (purple for media and tracks). You can dissolve it by zooming in.\nClicking on a pin opens the list view of its elements.\nUsing the detail view you can show item on the map (map icon) or edit them.\nFurther, you can add notes, photos and videos using the cross in the center of the map. If a photo is add this way, its GPS data is changed to this position.\nIf the map shows a placeholder (gear image), this part of the map is still loading. You may check this with the refresh button on the right."
+          }
+        }
+      }
+    },
+    "helpMapTiles" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenkacheln"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Tiles"
+          }
+        }
+      }
+    },
+    "helpMapTilesText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Man kann Kartenkacheln für den aktuell sichtbaren Kartenausschnitt für spätere Offlinenutzung vorladen.\nZum Vorladen den Zoombereich wählen, die Kachelanzahl berechnen und den Download starten.\nAnschliessend können die Kacheln auch auf die Uhr hochgeladen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can preload tiles for the currently visible map area for later offline use.\nFor preloading you select a range of zoom levels, calculate the tile amount and start the download.\nAfter that you may also upload these tiles to your watch."
+          }
+        }
+      }
+    },
+    "helpSettings" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings"
+          }
+        }
+      }
+    },
+    "helpSettingsText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Einstellungen können diverse Voreinstellungen geändert werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings you can change various presets of the app."
+          }
+        }
+      }
+    },
+    "helpText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfetext"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help Text"
+          }
+        }
+      }
+    },
+    "helpTracks" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks"
+          }
+        }
+      }
+    },
+    "helpTracksText" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Liste zeigt alle Touren der App. Sie können dort auf der Karte angezeigt, importiert, exportiert oder gelöscht werden.\n\nDas Menü oben von links:\n- Reihenfolge umkehren\n- Tour importieren\n- alle auswählen/abwählen\n\nDas Detailmenü von links:\n- Kartenposition anzeigen\n- Tour editieren\n- Auswahl umkehren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The list shows all tracks of this app.\nThere they can be shown on the map, exported or deleted.\n\nThe top menu from left:\n- import track\n- select/deselect all\n- delete selected\n\nThe detail menu from left:\n- show position on map\n- edit track and its position\n- toggle selection"
+          }
+        }
+      }
+    },
     "hide" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2459,6 +2765,23 @@
         }
       }
     },
+    "mapSources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Sources"
+          }
+        }
+      }
+    },
     "mapSourceSaved" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2489,6 +2812,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Map Tiles"
+          }
+        }
+      }
+    },
+    "mapTop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Karte oben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map top"
           }
         }
       }
@@ -2829,6 +3169,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Backup and restore"
+          }
+        }
+      }
+    },
+    "openNotRecording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tourstatus öffnen (keine Aufnahme)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open track status while not recording"
+          }
+        }
+      }
+    },
+    "openRecording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tourstatus öffnen (während Aufnahme)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open track status while recording"
           }
         }
       }
@@ -3234,6 +3608,23 @@
         }
       }
     },
+    "recordingView" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour-Aufnahmestatus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track recording status"
+          }
+        }
+      }
+    },
     "recordTrack" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3421,6 +3812,23 @@
         }
       }
     },
+    "rightMenu" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechtes Menü"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right Menu"
+          }
+        }
+      }
+    },
     "save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -3519,6 +3927,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search"
+          }
+        }
+      }
+    },
+    "searchIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suche öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Search"
           }
         }
       }
@@ -4424,6 +4849,23 @@
         }
       }
     },
+    "startTrackIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touraufnahme starten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start Tracking"
+          }
+        }
+      }
+    },
     "startWatchUpload" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4454,6 +4896,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop"
+          }
+        }
+      }
+    },
+    "stopTrackIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touraufnahme beiden (und optional speichern)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop Tracking (and optionally save track)"
           }
         }
       }
@@ -4794,6 +5253,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Test Watch Connection"
+          }
+        }
+      }
+    },
+    "thisHelp" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Hilfe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This Help"
           }
         }
       }
@@ -5321,6 +5797,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Track Settings"
+          }
+        }
+      }
+    },
+    "tracksList" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tourenliste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track List"
           }
         }
       }
