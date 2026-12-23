@@ -1,5 +1,5 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -7,7 +7,7 @@
 import SwiftUI
 
 /// The vertical button menu on the right edge of the iOS map: zoom in/out,
-/// reload tiles, toggle the center button, and start/pause/stop recording.
+/// reload tiles, and toggle the center button.
 struct RightMenuView: View {
     
     let space = 20.0

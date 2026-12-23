@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -11,25 +11,30 @@ import CoreLocation
 /// become trackpoints.
 ///
 /// ## Lifecycle
-/// 1. ``startRecording()`` creates a new ``track``.
-/// 2. Each location update goes to ``locationChanged(to:)``, which adds a
-///    trackpoint if it passes the filters (see ``addTrackpoint(from:)``).
-/// 3. ``stopRecording()`` ends recording; the track is kept.
-/// 4. ``saveTrack(result:)`` stores it: in ``TrackList`` on iOS, or sends it to
-///    the phone on watchOS. ``cancelTracking()`` discards it.
+/// 1. ``startRecording()`` sets ``recording`` and makes the map follow the
+///    current location.
+/// 2. While recording, ``LocationStatus`` passes each location update to
+///    ``locationChanged(to:)``, which adds a trackpoint if it passes the
+///    filters (see ``addTrackpoint(from:)``).
+/// 3. ``stopRecording()`` ends recording; the trackpoints are kept.
+/// 4. ``saveTrack(result:)`` stores them as a ``Track``: in ``TrackList`` on
+///    iOS, or sends it to the phone on watchOS. ``cancelRecording()`` and
+///    ``reset()`` discard them.
 ///
 /// While ``recording`` is `true`, the app keeps location updates running in the
 /// background (see `MobileApp`).
 ///
-/// The published values (``durationString``, ``coveredDistance``, …) are
-/// updated with each added trackpoint, for display in the UI.
+/// The observed values (``durationString``, ``coveredDistance``, …) change
+/// with each added trackpoint, for display in the UI. ``MapTopLayer`` draws
+/// the recorded ``trackpoints`` as an orange line.
 @Observable class TrackRecorder: NSObject{
-    
+
     /// The app-wide recording state.
     static var shared = TrackRecorder()
-    
+
+    /// The recorded points, in order.
     var trackpoints:[Trackpoint] = []
-    /// Whether recording is active (also `true` while paused).
+    /// Whether recording is active.
     var recording: Bool = false
     /// The track distance in whole meters.
     var coveredDistance: Int = 0
@@ -54,10 +59,11 @@ import CoreLocation
     var endTime :Date{
         trackpoints.last?.timestamp ?? Date()
     }
-    /// The time from the first to the last trackpoint
+    /// The time from the first to the last trackpoint.
     private var duration : TimeInterval{
         startTime.distance(to: endTime)
     }
+    /// The recorded duration formatted with ``Track/durationFormatter``.
     var durationString: String{
         Track.durationFormatter.string(from: duration) ?? "00:00"
     }
@@ -66,23 +72,23 @@ import CoreLocation
         super.init()
     }
     
-    /// Starts recording a new, empty track. An unsaved previous track is replaced.
+    /// Starts recording and turns on following the current location.
     func startRecording(){
         recording = true
         Settings.shared.followLocation = true
     }
     
-    /// Ends recording. The track is kept until it is saved or cancelled.
+    /// Ends recording. The trackpoints are kept until they are saved or discarded.
     func stopRecording(){
         recording = false
     }
-    
-    /// Discards the current track and resets the state.
+
+    /// Discards the recorded trackpoints and resets the state.
     func cancelRecording(){
         reset()
     }
-    
-    /// Resets the flags and displayed values. The ``track`` is kept.
+
+    /// Removes the trackpoints, ends recording and resets the displayed values.
     func reset(){
         trackpoints.removeAll()
         recording = false
@@ -99,6 +105,19 @@ import CoreLocation
         }
     }
     
+    /// Adds a location as trackpoint if it passes the filters.
+    ///
+    /// The first location is always added. A later one is skipped if
+    /// - it is less than `Settings.shared.trackpointInterval` after the
+    ///   previous trackpoint, or
+    /// - it is closer to the previous trackpoint than the horizontal accuracy
+    ///   (distance filter `.gps`) or than `Settings.shared.distanceFilter`.
+    ///
+    /// For an added point, the distance is added to ``coveredDistance``. An
+    /// altitude change counts towards climb or descent only if it is at least
+    /// the vertical accuracy.
+    ///
+    /// - Returns: The new trackpoint, or `nil` if the location was skipped.
     func addTrackpoint(from location: CLLocation) -> Trackpoint?{
         let tp = Trackpoint(location: location)
         if trackpoints.isEmpty{
@@ -167,8 +186,9 @@ extension TrackRecorder{
     
 #if os(watchOS)
 
-    /// Stops recording and sends the track as JSON to the phone through
-    /// `PhoneConnector`, where it is added to the phone's track list.
+    /// Stops recording, creates a ``Track`` from the trackpoints and sends it
+    /// as JSON to the phone through `PhoneConnector`, where it is added to the
+    /// phone's track list. The trackpoints are kept; the caller resets them.
     ///
     /// - Parameter result: Called with `true` if the phone confirmed the
     ///   save, otherwise `false`.
@@ -202,8 +222,12 @@ extension TrackRecorder{
     
 #else
 
-    /// Stops recording, adds the track to ``TrackList`` and creates its preview.
-    /// - Parameter result: Called with `true` when the track was added.
+    /// Stops recording, creates a ``Track`` from the trackpoints (named by its
+    /// start date), adds it to ``TrackList`` and creates its preview.
+    /// The trackpoints are kept.
+    ///
+    /// - Parameter result: Called with `true` when the track was added, or
+    ///   `false` if there are no trackpoints.
     func saveTrack(result: @escaping (Bool) -> Void){
         stopRecording()
         if !trackpoints.isEmpty{

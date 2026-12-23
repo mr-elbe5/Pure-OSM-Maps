@@ -1,5 +1,5 @@
 /*
- OSM Maps (Mac)
+ Pure OSM Maps (Mac)
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */

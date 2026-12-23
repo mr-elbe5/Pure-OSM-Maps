@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -11,15 +11,14 @@ import CloudKit
 /// A recorded or imported track: an ordered list of trackpoints with summary
 /// values (distance, climb and descent, bounding region).
 ///
-/// Tracks are recorded through ``TrackStatus``, received from the Watch, or
+/// Tracks are recorded through ``TrackRecorder``, received from the Watch, or
 /// imported from GPX files with ``loadFromFile(gpxUrl:result:)``. Saved tracks
 /// are kept in ``TrackList`` and stored as JSON.
 ///
 /// ## Summary values
 /// ``distance``, ``upDistance``, ``downDistance`` and ``coordinateRegion`` are
 /// stored, not computed on the fly. Call ``updateFromTrackpoints()`` after
-/// changing ``trackpoints`` directly. The `add…`/`insert…`/`set…` methods
-/// do this for you.
+/// changing ``trackpoints`` directly. ``setTrackpoints(_:)`` does this for you.
 ///
 /// ## Preview image
 /// On iOS each track has a JPEG preview in ``BasePaths/previewDirURL``,
@@ -74,8 +73,8 @@ import CloudKit
         lhs.id == rhs.id
     }
         
-    /// The saved keys. `startTime` and `endTime` are listed but not encoded;
-    /// they are derived from the trackpoints.
+    /// The saved keys. Start and end time are not saved; they are derived
+    /// from the trackpoints.
     private enum CodingKeys: String, CodingKey {
         case id
         case creationDate
@@ -135,7 +134,7 @@ import CloudKit
         return Self.durationFormatter.string(from: duration) ?? "00:00"
     }
 
-    /// The time from the first to the last trackpoint
+    /// The time from the first to the last trackpoint.
     var duration : TimeInterval{
         startTime.distance(to: endTime)
     }
@@ -219,7 +218,8 @@ import CloudKit
         name = "tourOf".localize(s: startTime.dateTimeString)
     }
     
-    /// Replaces all trackpoints and recomputes the summary values.
+    /// Replaces all trackpoints, recomputes the summary values, and names the
+    /// track by its start date (see ``setNameByDate()``).
     /// An empty list is ignored.
     func setTrackpoints(_ trackpoints: TrackpointList){
         if !trackpoints.isEmpty{
@@ -290,7 +290,7 @@ import CloudKit
     func gpxString() -> String{
         var str = """
             <?xml version='1.0' encoding='UTF-8'?>
-            <gpx version="1.1" creator="OSM Maps" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
+            <gpx version="1.1" creator="Pure OSM Maps" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
                 <metadata>
                     <name>\(name)</name>
                 </metadata>

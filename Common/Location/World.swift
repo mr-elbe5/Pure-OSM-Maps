@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -212,8 +212,12 @@ struct World{
         Int(floor(projectedLatitude(latitude)*pow(2.0, Double(zoom))))
     }
 
-    /// Returns the highest zoom level at which a world rectangle fits into a
-    /// view of `scaledSize` pixels, at most ``maxZoom``.
+    /// Returns the zoom level for showing a world rectangle in a view of
+    /// `scaledSize` pixels, at most ``maxZoom``.
+    ///
+    /// This is one level above the highest level at which the whole rectangle
+    /// fits, so the rectangle fills the view and can be up to twice the
+    /// view size, i.e. cut off at the edges.
     ///
     /// The result is not limited to ``minZoom``. Returns ``maxZoom`` for a
     /// rectangle with zero height.

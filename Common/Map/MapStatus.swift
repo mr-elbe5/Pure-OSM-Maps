@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -122,7 +122,8 @@ import CoreLocation
     func getDownScale() -> CGFloat{
         downScale
     }
-    
+
+    /// Returns the size of the map view in points.
     func getViewSize() -> CGSize{
         viewSize
     }
@@ -311,7 +312,12 @@ import CoreLocation
         updateTiles()
         updateCurrentLocationOffset()
     }
-    
+
+    /// Sets the zoom level, centers the map on a coordinate, and updates the
+    /// tiles and the location marker.
+    ///
+    /// Unlike ``zoomIn()`` and ``zoomOut()``, the zoom is not limited to
+    /// ``World/minZoom``…``World/maxZoom`` and the status is not saved.
     func moveToCoordinateAtZoom(_ coordinate: CLLocationCoordinate2D, zoom: Int){
         downScale = World.downScaleFromWorld(to: zoom)
         setCenterCoordinate(coordinate)

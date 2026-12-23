@@ -1,5 +1,5 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -8,10 +8,12 @@ import SwiftUI
 
 /// The iOS main screen: the map with its overlays and controls.
 ///
-/// Layers from bottom to top: tiles (``MapView``), track and drag handling
-/// (``MapTopLayer``), the location marker, the zoom/recording menu
-/// (``RightMenuView``) on the right, the accuracy indicator, a button that
-/// centers the map on the current location, and the ``TopMenuView``.
+/// Layers from bottom to top: tiles (``MapView``), tracks and drag handling
+/// (``MapTopLayer``), the location marker and the optional center button.
+/// On top of these are overlays: the zoom menu (``RightMenuView``) on the
+/// right, the accuracy indicator, a button that centers the map on the
+/// current location, the ``TopMenuView``, and at the bottom the attribution
+/// (``ContribLabel``) and the ``StatusView`` with the recording controls.
 ///
 /// The view size is passed to ``MapStatus`` via `onGeometryChange`.
 struct MainView: View {
@@ -73,7 +75,7 @@ struct MainView: View {
                     .padding(5)
             }
         }
-        .frame(width: .infinity)
+        .frame(maxWidth: .infinity)
         // Reports the size outside of the body evaluation, initially and on every change
         .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
             mapStatus.updateViewSize(size)

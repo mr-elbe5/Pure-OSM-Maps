@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -47,7 +47,8 @@ class LocationStatus: Identifiable{
 
 extension LocationStatus: LocationServiceDelegate{
 
-    /// Stores the new location and, if following is on, centers the map on it.
+    /// Stores the new location, centers the map on it if following is on, and
+    /// passes it to ``TrackRecorder`` while recording.
     func locationChanged(to location: CLLocation) {
         self.location = location
         if Settings.shared.followLocation{

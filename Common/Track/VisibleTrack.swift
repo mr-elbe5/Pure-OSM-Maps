@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -10,7 +10,7 @@ import CoreLocation
 /// The trackpoints currently drawn on the map by ``MapTopLayer``.
 ///
 /// This is either a saved track chosen in the track list, or the track being
-/// recorded, which grows point by point through ``TrackStatus``.
+/// recorded, which grows point by point through ``TrackRecorder``.
 @Observable class VisibleTrack: NSObject{
 
     /// The app-wide visible track.

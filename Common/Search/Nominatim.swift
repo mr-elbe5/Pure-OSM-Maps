@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -59,7 +59,7 @@ class Nominatim {
             )
         }
         var request = URLRequest(url: components.url!)
-        request.setValue("Pure OSM Maps/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("Pure Pure OSM Maps/1.0", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
             throw URLError(.badServerResponse)

@@ -1,5 +1,5 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -42,7 +42,7 @@ class MobileApp: NSObject, UIApplicationDelegate {
 /// ## Lifecycle
 /// - **UI appears:** starts location updates and the Watch connection.
 /// - **Background:** saves all state (tile sources, settings, map status,
-///   tracks). Location updates stop, unless a track is being recorded; then
+///   tracks, search status). Location updates stop, unless a track is being recorded; then
 ///   *Always* location access is requested if not granted yet.
 /// - **Active:** restarts location updates if they were stopped.
 @main

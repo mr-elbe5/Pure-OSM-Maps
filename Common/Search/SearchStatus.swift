@@ -1,5 +1,5 @@
 /*
- OSM Maps
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -7,11 +7,12 @@
 import Foundation
 import CoreLocation
 
-/// The user's last search settings: the search text and whether to search
-/// only near the map center.
+/// The user's last search: the search text, whether to search only near the
+/// map center, and the results.
 ///
-/// The values match the parameters of ``Nominatim/search(_:nearby:)``.
-/// Saved and loaded with ``StatusManager`` through ``save()`` and ``load()``.
+/// The settings match the parameters of ``Nominatim/search(_:nearby:)``.
+/// They are saved and loaded with ``StatusManager`` through ``save()`` and
+/// ``load()``; the results are not.
 @Observable class SearchStatus: Identifiable, Codable{
 
     /// The key under which the status is saved by ``StatusManager``.
@@ -41,7 +42,8 @@ import CoreLocation
     /// If `true`, search only in the area around the map center
     /// (see ``Nominatim/nearbyDiff``); otherwise search everywhere.
     var nearby : Bool = false
-    
+
+    /// The places found by the last search. Not saved.
     var searchResults:[Nominatim.Place] = []
 
     init(){

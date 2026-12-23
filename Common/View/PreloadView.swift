@@ -1,5 +1,5 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */

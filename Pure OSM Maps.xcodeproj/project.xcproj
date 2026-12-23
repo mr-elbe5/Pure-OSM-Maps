@@ -87,7 +87,6 @@
             "View/MapView.swift",
             "View/PreloadView.swift",
             "View/SettingsView.swift",
-            "View/TrackStatusView.swift",
             "View/ViewModifiers.swift",
           ],
         },

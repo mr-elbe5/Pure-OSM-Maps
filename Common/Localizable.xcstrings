@@ -4,7 +4,7 @@
     "" : {
 
     },
-    " contributors" : {
+    " contributors," : {
 
     },
     "%@: %@" : {
@@ -51,6 +51,9 @@
     },
     "%lld m" : {
       "shouldTranslate" : false
+    },
+    "%lld°" : {
+
     },
     "© " : {
 
@@ -1210,6 +1213,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dismiss"
+          }
+        }
+      }
+    },
+    "dismissTrack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour verwerfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dismiss Track"
           }
         }
       }
@@ -2831,7 +2851,14 @@
       }
     },
     "OpenStreetMap" : {
-
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OpenStreetMap"
+          }
+        }
+      }
     },
     "openTiles" : {
       "extractionState" : "manual",
@@ -4737,9 +4764,6 @@
         }
       }
     },
-    "test" : {
-
-    },
     "testConnection" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5148,6 +5172,23 @@
         }
       }
     },
+    "trackNotSaved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour konnte nicht gespeichert werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track could not be saved"
+          }
+        }
+      }
+    },
     "trackpointDistanceHint" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5216,6 +5257,23 @@
         }
       }
     },
+    "trackRecording" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touraufnahme"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track Recording"
+          }
+        }
+      }
+    },
     "tracks" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5229,6 +5287,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tracks"
+          }
+        }
+      }
+    },
+    "trackSaved" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour wurde gespeichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track saved"
           }
         }
       }

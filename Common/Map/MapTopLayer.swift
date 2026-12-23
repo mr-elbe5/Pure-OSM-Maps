@@ -1,18 +1,21 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
 
 import SwiftUI
 
-/// The top layer of the map: draws the visible track and handles drag gestures.
+/// The top layer of the map: draws the visible and the recorded track and
+/// handles drag gestures.
 ///
 /// The view is placed over the tile layers in `MainView` (iOS) and
 /// `WatchMainView` (watchOS).
 ///
 /// - The trackpoints of ``VisibleTrack`` are converted to scaled world
 ///   coordinates and drawn as a yellow line relative to the map center.
+/// - The trackpoints of ``TrackRecorder`` are drawn the same way as an
+///   orange line on top.
 /// - Dragging moves the map with ``MapStatus/moveBy(offset:)`` and turns off
 ///   following the current location.
 struct MapTopLayer: View{

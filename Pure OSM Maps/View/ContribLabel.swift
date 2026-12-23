@@ -1,11 +1,17 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
 
 import SwiftUI
 
+/// The attribution line at the bottom of the iOS map: "© OpenStreetMap
+/// contributors, elbe5". Both names are links that open the OpenStreetMap
+/// copyright page and the elbe5 website in the browser.
+///
+/// The OpenStreetMap license requires this attribution wherever map tiles
+/// are shown.
 struct ContribLabel: View{
     
     var body: some View {
@@ -24,8 +30,16 @@ struct ContribLabel: View{
             .foregroundColor(.blue)
             .buttonStyle(.plain)
         }
-        .fixedSize()
+        .frame(maxWidth: .infinity)
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.trailing, 10)
         .background(Color(red: 0.949, green: 0.949, blue: 0.97, opacity: 0.5))
         .cornerRadius(5)
+    }
+}
+
+#Preview {
+    NavigationStack(){
+        MainView()
     }
 }

@@ -1,5 +1,5 @@
 /*
- OSM Maps (Watch)
+ Pure OSM Maps (Watch)
  Display and use of OSM maps
  Copyright: Michael Rönnau mr@elbe5.de
  */
@@ -9,6 +9,12 @@ import SwiftUI
 /// The Watch main screen: the map with location marker, accuracy, heart rate
 /// and altitude, plus buttons along the edges for settings, map settings,
 /// re-centering, track recording and zoom.
+///
+/// The map is in a `ZStack`; the indicators and buttons are overlays: heart
+/// rate at the top, altitude at the bottom, zoom buttons on the left, and
+/// the navigation buttons on the right. The re-center button appears only
+/// while the map does not follow the location; it turns following back on
+/// and moves the map to the current location.
 ///
 /// The view size is passed to ``MapStatus`` via `onGeometryChange`.
 struct WatchMainView: View {
@@ -32,7 +38,7 @@ struct WatchMainView: View {
                     .offset(mapStatus.currentLocationOffset)
             }
         }
-        // 50x10 indicator, centered at (40, 15)
+        // 50x10 indicator, 40pt from the left and 15pt from the top
         .overlay(alignment: .topLeading){
             AccuracyView()
                 .padding(.leading, 40)
