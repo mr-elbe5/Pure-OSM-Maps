@@ -13,11 +13,14 @@ struct HelpView: View {
     var body: some View {
         ScrollView{
             VStack(alignment: .leading, spacing: 5){
-                HeaderLine(text: "helpGeneral")
-                TextLine(text: "helpGeneralText")
+                HeaderLine(text: "general")
+                TextLine(text: "generalText")
                 HeaderLine(text: "topMenu")
-                IconTextLine(icon: "figure.walk", text: "helpTracksText")
+                IconTextLine(icon: "figure.walk", text: "tracksText")
                 IconTextLine(icon: "magnifyingglass", text: "searchIcon")
+                IconTextLine(icon: "map", text: "mapIcon")
+                IconTextLine(icon: "gear", text: "settingsIcon")
+                IconTextLine(icon: "info", text: "infoIcon")
                 HeaderLine(text: "mapTop")
                 IconTextLine(icon: "circle.dotted.circle", text: "centerIcon")
                 HeaderLine(text: "rightMenu")
@@ -36,7 +39,7 @@ struct HelpView: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .navigationTitle("help".localize())
+        .navigationTitle("help".localize(table: "Help"))
         .navigationBarTitleDisplayMode(.automatic)
     }
     
@@ -45,7 +48,7 @@ struct HelpView: View {
         var text: String
         var body: some View {
             HStack(alignment: .top){
-                Text(text.localize()).font(Font.headline)
+                Text(text.localize(table: "Help")).font(Font.headline)
                 Spacer()
             }
             .padding(.leading, 10)
@@ -57,7 +60,7 @@ struct HelpView: View {
         var text: String
         var body: some View {
             HStack(alignment: .top){
-                Text(text.localize())
+                Text(text.localize(table: "Help"))
                 Spacer()
             }
             .padding(10)
@@ -71,7 +74,7 @@ struct HelpView: View {
         var body: some View {
             HStack(alignment: .top){
                 Image(systemName: icon)
-                Text(text.localize())
+                Text(text.localize(table: "Help"))
                 Spacer()
             }
             .padding(10)

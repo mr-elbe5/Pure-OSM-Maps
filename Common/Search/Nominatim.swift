@@ -59,7 +59,7 @@ class Nominatim {
             )
         }
         var request = URLRequest(url: components.url!)
-        request.setValue("Pure Pure OSM Maps/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("Pure OSM Maps/1.0", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await URLSession.shared.data(for: request)
         guard (response as? HTTPURLResponse)?.statusCode == 200 else {
             throw URLError(.badServerResponse)
@@ -68,12 +68,71 @@ class Nominatim {
         decoder.keyDecodingStrategy = .convertFromSnakeCase
         let coordinate = MapStatus.shared.getCenterCoordinate()
         let origin = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-
         var places:[Nominatim.Place] = try decoder.decode([Nominatim.Place].self, from: data)
         for i in 0..<places.count{
             places[i].setDistance(from: origin)
         }
         return places.sorted { $0.distance < $1.distance }
+    }
+    
+    /// Looks up the address at a coordinate (Nominatim reverse geocoding)
+    /// and its altitude (``ElevationProvider``).
+    ///
+    /// Both requests run in parallel.
+    ///
+    /// - Parameter coordinate: The position to look up.
+    /// - Returns: The decoded location with its address and
+    ///   ``LocationData/altitude``, or `nil` if the request fails, the server
+    ///   does not answer with status 200, Nominatim reports an error (e.g.
+    ///   "Unable to geocode" for a point in the sea), or the response can't be
+    ///   parsed. The error is printed to the console.
+    static func lookupCoordinate(_ coordinate: CLLocationCoordinate2D) async -> Nominatim.LocationData?{
+        // Start the elevation request now, so it runs while Nominatim answers.
+        async let elevation = ElevationProvider.shared.getElevation(for: coordinate)
+        do{
+            var components = URLComponents(string: "https://nominatim.openstreetmap.org/reverse")!
+            components.queryItems = [
+                .init(name: "lat", value: String(coordinate.latitude)),
+                .init(name: "lon", value: String(coordinate.longitude)),
+                .init(name: "format", value: "jsonv2")
+            ]
+            var request = URLRequest(url: components.url!)
+            request.setValue("Pure OSM Maps/1.0", forHTTPHeaderField: "User-Agent")
+            let (data, response) = try await URLSession.shared.data(for: request)
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+                throw URLError(.badServerResponse)
+            }
+            let decoder = JSONDecoder()
+            decoder.keyDecodingStrategy = .convertFromSnakeCase
+            // Nominatim reports failures like "Unable to geocode" with status 200
+            // and a body of the form {"error": "..."}.
+            if let serviceError = try? decoder.decode(ErrorResponse.self, from: data) {
+                throw ServiceError(message: serviceError.error)
+            }
+            var locationData:Nominatim.LocationData = try decoder.decode(Nominatim.LocationData.self, from: data)
+            locationData.coordinate = coordinate
+            if let meters = await elevation{
+                locationData.altitude = Int(meters.rounded())
+            }
+            return locationData
+        }
+        catch let(err){
+            print(err)
+            return nil
+        }
+    }
+
+    /// The body Nominatim sends instead of a result when it can't answer.
+    private struct ErrorResponse: Decodable {
+        let error: String
+    }
+
+    /// An error reported by the Nominatim service itself.
+    struct ServiceError: LocalizedError {
+        /// The message from Nominatim, e.g. "Unable to geocode".
+        let message: String
+
+        var errorDescription: String? { message }
     }
     
     /// A single search result, decoded from Nominatim's `jsonv2` response.
@@ -139,6 +198,45 @@ class Nominatim {
             return nil
         }
         
+    }
+    
+    struct LocationData: Decodable{
+        
+        /// The decoded keys. ``altitude`` is left out because it is not part
+        /// of the response; it is set by ``Nominatim/lookupCoordinate(_:)``.
+        enum CodingKeys: String, CodingKey {
+            case address
+        }
+
+        var coordinate: CLLocationCoordinate2D = .zero
+        /// Altitude in meters, rounded, or `nil` if it couldn't be found.
+        var altitude: Int? = nil
+        let address: Address
+        
+        /// The address parts. Nominatim only sends the parts that exist for
+        /// a place, so all of them are optional.
+        struct Address: Decodable{
+            let postcode: String?
+            let city: String?
+            let town: String?
+            let village: String?
+            let hamlet: String?
+            let road: String?
+            /// JSON key `house_number`, mapped by `.convertFromSnakeCase`.
+            let houseNumber: String?
+
+            /// "postcode place", where place is the first of city, town,
+            /// village or hamlet. Missing parts are left out; empty if none.
+            func getAddressCity() -> String{
+                let place = city ?? town ?? village ?? hamlet
+                return [postcode, place].compactMap { $0 }.joined(separator: " ")
+            }
+            
+            /// "road house number". Missing parts are left out; empty if none.
+            func getAddressStreet() -> String{
+                return [road, houseNumber].compactMap { $0 }.joined(separator: " ")
+            }
+        }
     }
     
 }

@@ -61,6 +61,24 @@
     "❤️" : {
       "shouldTranslate" : false
     },
+    "addressNotFound" : {
+      "comment" : "Alert message when no address could be found for the map center.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Adresse gefunden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No address found"
+          }
+        }
+      }
+    },
     "allTiles" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -79,6 +97,7 @@
       }
     },
     "altitude" : {
+      "comment" : "Label for the altitude in meters above sea level, followed by the value.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -129,36 +148,20 @@
         }
       }
     },
-    "centerIcon" : {
+    "mapCenter" : {
+      "comment" : "Title of the alert showing the address and altitude at the map center.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karte auf aktuelle Position zentrieren"
+            "value" : "Kartenmitte"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Center Map to current Position"
-          }
-        }
-      }
-    },
-    "centerMarker" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mittenmarker"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Center Marker"
+            "value" : "Map Center"
           }
         }
       }
@@ -176,23 +179,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Clear Map Tiles"
-          }
-        }
-      }
-    },
-    "compassIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktuelle Richtung"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Current Direction"
           }
         }
       }
@@ -537,74 +523,6 @@
         }
       }
     },
-    "help" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hilfe"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Help"
-          }
-        }
-      }
-    },
-    "helpGeneral" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Allgemein"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "General"
-          }
-        }
-      }
-    },
-    "helpGeneralText" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese App zeigt OSM Karten aus wählbaren Quellen (OSM, Elbe5, u.a.). Dazu kann man Notizen erstellen, Bilder und Touren im GPX-Format hinzufügen und editieren sowie eigene Touren aufzeichnen.\nSie hat Listenansichten für alle hinzugefügten Elemente.\nSie kann all dies über die iCloud oder Backup-Dateien mit der Desktop-App synchronisieren.\n\nKartenquellen können aus voreingestellten Quellen gewählt oder manuell (z.B. für eine eigene Quelle) eingegeben werden.\n\nZusätzlich können Layer wie z.B. für Wegmarkierungen hinzugefügt werden. Layer können auf die Uhr übertragen werden."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This app shows OSM maps from a various sources (OSM, Elbe5, etc). You can create Notes add and edit photos and tracks in GPX format add record own tracks. It has list views of all attached items. It can synchronize all of this via iCloud or backup files with the desktop app.\n\nMap sources can be chosen from given URLs or your own one. Additionally layers like for way marks can be added."
-          }
-        }
-      }
-    },
-    "helpTracksText" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Liste zeigt alle Touren der App. Sie können dort auf der Karte angezeigt, importiert, exportiert oder gelöscht werden.\n\nDas Menü oben von links:\n- Reihenfolge umkehren\n- Tour importieren\n- alle auswählen/abwählen\n\nDas Detailmenü von links:\n- Kartenposition anzeigen\n- Tour editieren\n- Auswahl umkehren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The list shows all tracks of this app.\nThere they can be shown on the map, exported or deleted.\n\nThe top menu from left:\n- import track\n- select/deselect all\n- delete selected\n\nThe detail menu from left:\n- show position on map\n- edit track and its position\n- toggle selection"
-          }
-        }
-      }
-    },
     "map" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -635,23 +553,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maps"
-          }
-        }
-      }
-    },
-    "mapTop" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karte oben"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Map top"
           }
         }
       }
@@ -754,40 +655,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ok"
-          }
-        }
-      }
-    },
-    "openNotRecording" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tourstatus öffnen (keine Aufnahme)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open track status while not recording"
-          }
-        }
-      }
-    },
-    "openRecording" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tourstatus öffnen (während Aufnahme)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open track status while recording"
           }
         }
       }
@@ -904,40 +771,6 @@
         }
       }
     },
-    "refreshMap" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karte neu anzeigen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Refresh Map"
-          }
-        }
-      }
-    },
-    "rightMenu" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rechtes Menü"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Right Menu"
-          }
-        }
-      }
-    },
     "save" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -985,23 +818,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Search"
-          }
-        }
-      }
-    },
-    "searchIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suche öffnen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Search"
           }
         }
       }
@@ -1142,19 +958,19 @@
         }
       }
     },
-    "startTrackIcon" : {
+    "statusView" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Touraufnahme starten"
+            "value" : "Status"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Tracking"
+            "value" : "Status"
           }
         }
       }
@@ -1172,23 +988,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Stop"
-          }
-        }
-      }
-    },
-    "stopTrackIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touraufnahme beiden (und optional speichern)"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stop Tracking (and optionally save track)"
           }
         }
       }
@@ -1257,23 +1056,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Map Source"
-          }
-        }
-      }
-    },
-    "topMenu" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hauptmenü"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Top Menu"
           }
         }
       }
@@ -1461,40 +1243,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yes"
-          }
-        }
-      }
-    },
-    "zoomIn" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hineinzoomen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zoom in"
-          }
-        }
-      }
-    },
-    "zoomOut" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Herauszoomen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zoom out"
           }
         }
       }

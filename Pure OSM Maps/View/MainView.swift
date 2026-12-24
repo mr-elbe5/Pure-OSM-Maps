@@ -21,7 +21,10 @@ struct MainView: View {
     @State var mapStatus = MapStatus.shared
     @State var visibleTrack = VisibleTrack.shared
     @State var settings = Settings.shared
-    
+    @State var showCenterInfo = false
+    @State var centerInfo: String = ""
+    @State var isLoadingCenterInfo = false
+
     var body: some View {
         ZStack{
             MapView()
@@ -36,11 +39,24 @@ struct MainView: View {
             }
             if settings.showCenterButton{
                 Button(action: {
-                    
+                    isLoadingCenterInfo = true
+                    Task{
+                        centerInfo = await getCenterInfo() ?? "addressNotFound".localize()
+                        isLoadingCenterInfo = false
+                        showCenterInfo = true
+                    }
                 }) {
                     Image(systemName: "circle.dotted.circle")
                 }
                 .roundButton()
+                // Only one lookup at a time (Nominatim allows 1 request per second)
+                .disabled(isLoadingCenterInfo)
+                .alert("mapCenter", isPresented: $showCenterInfo){
+                    Button("ok", role: .confirm){
+                    }
+                } message: {
+                    Text(centerInfo)
+                }
             }
         }
         // 30pt wide menu, centered 20pt from the right edge
@@ -80,6 +96,27 @@ struct MainView: View {
         .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
             mapStatus.updateViewSize(size)
         }
+    }
+    
+    /// Looks up the address and altitude of the map center.
+    ///
+    /// - Returns: Up to three lines (place, street, altitude); lines without
+    ///   data are left out. `nil` if the lookup failed or found nothing.
+    func getCenterInfo() async -> String?{
+        guard let centerInfo = await Nominatim.lookupCoordinate(
+            MapStatus.shared.getCenterCoordinate()) else {
+            return nil
+        }
+        var lines = [
+            centerInfo.address.getAddressCity(),
+            centerInfo.address.getAddressStreet()
+        ]
+        lines.append(centerInfo.coordinate.asShortString)
+        if let altitude = centerInfo.altitude{
+            lines.append("\("altitude".localize()): \(altitude) m")
+        }
+        lines = lines.filter { !$0.isEmpty }
+        return lines.isEmpty ? nil : lines.joined(separator: "\n")
     }
 
 }

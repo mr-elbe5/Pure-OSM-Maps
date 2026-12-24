@@ -111,7 +111,7 @@ class LocationData: Mappoint{
     /// done or the coordinate is not valid.
     ///
     /// If the address lookup fails, street and city are kept. If the elevation
-    /// lookup fails, the altitude is set to `0`.
+    /// lookup fails, the altitude is kept.
     ///
     /// - Parameter onCompletion: Called when done, possibly on a background
     ///   thread. Called immediately if there is nothing to do.
@@ -123,7 +123,9 @@ class LocationData: Mappoint{
                     self.city = placemark.city ?? ""
                 }
                 ElevationProvider.shared.getElevation(for: self.coordinate){ result in
-                    self.altitude = result
+                    if let result = result{
+                        self.altitude = result
+                    }
                     self.isUpdated = true
                     onCompletion?()
                 }
@@ -135,64 +137,3 @@ class LocationData: Mappoint{
     }
 
 }
-
-/// A list of locations with selection helpers.
-///
-/// The helpers are the same as those of ``MapPointList``, which also covers
-/// `LocationData` because it is a `Mappoint`.
-typealias LocationList<T: LocationData> = Array<T>
-
-extension LocationList{
-
-    var allSelected: Bool{
-        get{
-            allSatisfy({
-                $0.selected
-            })
-        }
-    }
-    
-    var allUnselected: Bool{
-        get{
-            allSatisfy({
-                !$0.selected
-            })
-        }
-    }
-    
-    var anySelected: Bool{
-        get{
-            !allUnselected
-        }
-    }
-    
-    mutating func selectAll(){
-        for item in self{
-            item.selected = true
-        }
-    }
-    
-    mutating func deselectAll(){
-        for item in self{
-            item.selected = false
-        }
-    }
-    
-    mutating func toggleSelection(){
-        var selected = false
-        for item in self{
-            if item.selected{
-                selected = true
-                break
-            }
-        }
-        for item in self{
-            item.selected = !selected
-        }
-    }
-    
-}
-
-
-
-
