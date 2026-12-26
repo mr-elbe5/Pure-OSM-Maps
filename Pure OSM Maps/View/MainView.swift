@@ -35,7 +35,8 @@ struct MainView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             if settings.showCurrentLocation{
                 LocationView()
-                    .offset(mapStatus.currentLocationOffset)
+                    .offset(x: mapStatus.currentLocationOffset.width * mapStatus.magnification,
+                            y: mapStatus.currentLocationOffset.height * mapStatus.magnification)
             }
             if settings.showCenterButton{
                 Button(action: {

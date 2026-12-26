@@ -7,7 +7,7 @@
 import SwiftUI
 
 /// The top layer of the map: draws the visible and the recorded track and
-/// handles drag gestures.
+/// handles drag and pinch gestures.
 ///
 /// The view is placed over the tile layers in `MainView` (iOS) and
 /// `WatchMainView` (watchOS).
@@ -16,8 +16,12 @@ import SwiftUI
 ///   coordinates and drawn as a yellow line relative to the map center.
 /// - The trackpoints of ``TrackRecorder`` are drawn the same way as an
 ///   orange line on top.
+/// - Both lines are scaled around the view center by
+///   ``MapStatus/magnification`` to match the tiles.
 /// - Dragging moves the map with ``MapStatus/moveBy(offset:)`` and turns off
 ///   following the current location.
+/// - Pinching (iOS only) magnifies the map with
+///   ``MapStatus/updateMagnification(_:)``.
 struct MapTopLayer: View{
 
     @State var mapStatus = MapStatus.shared
@@ -29,33 +33,30 @@ struct MapTopLayer: View{
     @State private var lastOffset = CGSize.zero
 
     var body: some View{
+        #if os(watchOS)
+        trackLayer
+        #else
+        trackLayer
+            .simultaneousGesture(MagnifyGesture()
+                .onChanged { value in
+                    mapStatus.updateMagnification(value.magnification)
+                }
+                .onEnded { _ in
+                    mapStatus.endMagnification()
+                }
+            )
+        #endif
+    }
+
+    /// The track canvas with the drag gesture.
+    private var trackLayer: some View{
         Canvas { context, size in
             if !visibleTrack.trackpoints.isEmpty{
-                var points = [CGPoint]()
-                let scaledCenterPoint = World.scaledPoint(mapStatus.getCenterCoordinate(), downScale: mapStatus.getDownScale())
-                let originX: Double = scaledCenterPoint.x - size.width/2.0
-                let originY: Double = scaledCenterPoint.y - size.height/2.0
-                for point in visibleTrack.trackpoints{
-                    let pnt = World.scaledPoint(point.coordinate, downScale: mapStatus.getDownScale())
-                    let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
-                    points.append(cgpnt)
-                }
-                var path = Path()
-                path.addLines(points)
+                let path = trackPath(visibleTrack.trackpoints, size: size)
                 context.stroke(path, with: .color(.yellow), lineWidth: 3)
             }
             if !trackRecorder.trackpoints.isEmpty{
-                var points = [CGPoint]()
-                let scaledCenterPoint = World.scaledPoint(mapStatus.getCenterCoordinate(), downScale: mapStatus.getDownScale())
-                let originX: Double = scaledCenterPoint.x - size.width/2.0
-                let originY: Double = scaledCenterPoint.y - size.height/2.0
-                for point in trackRecorder.trackpoints{
-                    let pnt = World.scaledPoint(point.coordinate, downScale: mapStatus.getDownScale())
-                    let cgpnt = CGPoint(x: pnt.x - originX, y: pnt.y - originY)
-                    points.append(cgpnt)
-                }
-                var path = Path()
-                path.addLines(points)
+                let path = trackPath(trackRecorder.trackpoints, size: size)
                 context.stroke(path, with: .color(.orange), lineWidth: 3)
             }
         }
@@ -72,6 +73,23 @@ struct MapTopLayer: View{
             }
         )
     }
-    
+
+    /// Returns the line through the trackpoints in view coordinates, scaled
+    /// around the view center by the current magnification.
+    private func trackPath(_ trackpoints: [Trackpoint], size: CGSize) -> Path{
+        let downScale = mapStatus.getDownScale()
+        let magnification = mapStatus.magnification
+        let scaledCenterPoint = World.scaledPoint(mapStatus.getCenterCoordinate(), downScale: downScale)
+        var points = [CGPoint]()
+        for point in trackpoints{
+            let pnt = World.scaledPoint(point.coordinate, downScale: downScale)
+            points.append(CGPoint(x: (pnt.x - scaledCenterPoint.x) * magnification + size.width/2.0,
+                                  y: (pnt.y - scaledCenterPoint.y) * magnification + size.height/2.0))
+        }
+        var path = Path()
+        path.addLines(points)
+        return path
+    }
+
 }
 

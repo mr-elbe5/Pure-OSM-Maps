@@ -10,10 +10,14 @@ import SwiftUI
 ///
 /// Each tile is placed by its offset from the view center (see ``MapTile``).
 /// Tiles without image data are left out.
+///
+/// During a pinch gesture all tiles are scaled around the view center by
+/// ``MapStatus/magnification``.
 struct MapView: View {
-    
+
     @State var data = MapViewModel.shared
-    
+    @State var mapStatus = MapStatus.shared
+
     var body: some View {
         ZStack(alignment: .center){
             ForEach(data.layers){ layer in
@@ -29,6 +33,7 @@ struct MapView: View {
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
+        .scaleEffect(mapStatus.magnification, anchor: .center)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }

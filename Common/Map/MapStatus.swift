@@ -78,6 +78,32 @@ import CoreLocation
     /// points. Used to place the location marker.
     var currentLocationOffset: CGSize = .zero
 
+    /// The visual magnification of the map on top of the zoom level, between
+    /// ``minMagnification`` and ``maxMagnification``. Set by pinch gestures and
+    /// kept after the gesture ends. Not saved.
+    private(set) var magnification: CGFloat = 1.0
+    /// The map magnification at gesture magnification `1.0`: the
+    /// magnification at the start of the pinch, halved or doubled on every
+    /// zoom switch during the gesture, because the gesture value keeps
+    /// counting from the start of the pinch.
+    private var gestureStartMagnification: CGFloat = 1.0
+    /// Whether a pinch gesture is in progress.
+    private var isMagnifying = false
+    /// The view size the current tile grid was built for.
+    private var tileGridSize: CGSize = .zero
+
+    /// At this magnification the zoom switches one level up.
+    static let maxMagnification: CGFloat = 2.0
+    /// At this magnification the zoom switches one level down.
+    static let minMagnification: CGFloat = 0.5
+
+    /// The view size in scaled coordinates that must be covered by tiles.
+    /// Larger than ``viewSize`` while the map is shrunk by a pinch.
+    private var effectiveViewSize: CGSize{
+        let factor = min(magnification, 1.0)
+        return CGSize(width: viewSize.width / factor, height: viewSize.height / factor)
+    }
+
     /// The map center in scaled coordinates.
     private var scaledWorldCenterPoint: CGPoint{
         World.scaledPoint(centerCoordinate, downScale: downScale)
@@ -86,8 +112,10 @@ import CoreLocation
     /// The geographic area currently visible in the map view.
     var coordinateRegion: CoordinateRegion{
         let scaledCenter = World.scaledPoint(centerCoordinate, downScale: downScale)
-        let topLeft = CGPoint(x: scaledCenter.x - viewSize.width/2, y: scaledCenter.y - viewSize.height/2)
-        let bottomRight = CGPoint(x: scaledCenter.x + viewSize.width/2, y: scaledCenter.y + viewSize.height/2)
+        let visibleWidth = viewSize.width / magnification
+        let visibleHeight = viewSize.height / magnification
+        let topLeft = CGPoint(x: scaledCenter.x - visibleWidth/2, y: scaledCenter.y - visibleHeight/2)
+        let bottomRight = CGPoint(x: scaledCenter.x + visibleWidth/2, y: scaledCenter.y + visibleHeight/2)
         return CoordinateRegion(topLeft: World.coordinate(scaledPoint: topLeft, downScale: downScale), bottomRight: World.coordinate(scaledPoint: bottomRight, downScale: downScale))
     }
 
@@ -237,7 +265,8 @@ import CoreLocation
     }
 
     /// Returns the tiles for one layer: a grid around the center tile that
-    /// covers the view plus a margin of two tiles on each side.
+    /// covers the view (enlarged while the map is shrunk by a pinch, see
+    /// ``effectiveViewSize``) plus a margin of two tiles on each side.
     ///
     /// - Parameters:
     ///   - tileSource: The source of the new tiles.
@@ -245,9 +274,11 @@ import CoreLocation
     ///     or `-1` to create all tiles new.
     private func getTiles(tileSource: TileSource, recycleFromLayer: Int = -1) -> MapTileList{
         var list = MapTileList()
+        let gridSize = effectiveViewSize
+        tileGridSize = gridSize
         //print("view size: \(viewSize.width),\(viewSize.height)")
-        let xextra = Int(floor(viewSize.width / World.tileExtent / 2)) + 2
-        let yextra = Int(floor(viewSize.height / World.tileExtent / 2)) + 2
+        let xextra = Int(floor(gridSize.width / World.tileExtent / 2)) + 2
+        let yextra = Int(floor(gridSize.height / World.tileExtent / 2)) + 2
         //print("extras: \(xextra),\(yextra)")
         for y in -yextra..<yextra + 1 {
             for x in -xextra..<xextra + 1 {
@@ -325,16 +356,89 @@ import CoreLocation
         updateCurrentLocationOffset()
     }
     
+    /// Updates ``magnification`` from the value of a pinch gesture.
+    ///
+    /// The map is scaled visually around the view center. When the
+    /// magnification reaches ``maxMagnification`` (or ``minMagnification``), the
+    /// zoom switches one level up (or down) and the magnification is halved
+    /// (or doubled), so the visible map stays the same. At ``World/maxZoom`` and
+    /// ``World/minZoom`` the magnification is limited instead.
+    ///
+    /// - Parameter gestureMagnification: The magnification of the gesture,
+    ///   relative to its start.
+    func updateMagnification(_ gestureMagnification: CGFloat){
+        if !isMagnifying{
+            // Continue from the magnification left by the previous gesture
+            isMagnifying = true
+            gestureStartMagnification = magnification
+        }
+        var value = gestureMagnification * gestureStartMagnification
+        var zoomChanged = false
+        if value >= MapStatus.maxMagnification{
+            if zoom < World.maxZoom{
+                downScale = World.downScaleFromWorld(to: zoom + 1)
+                gestureStartMagnification /= 2
+                value /= 2
+                zoomChanged = true
+            }
+            else{
+                value = MapStatus.maxMagnification
+            }
+        }
+        else if value <= MapStatus.minMagnification{
+            if zoom > World.minZoom{
+                downScale = World.downScaleFromWorld(to: zoom - 1)
+                gestureStartMagnification *= 2
+                value *= 2
+                zoomChanged = true
+            }
+            else{
+                value = MapStatus.minMagnification
+            }
+        }
+        magnification = value
+        if zoomChanged{
+            updateTiles()
+            updateCurrentLocationOffset()
+        }
+        else{
+            extendTileGridIfNeeded()
+        }
+    }
+
+    /// Ends a pinch gesture. The ``magnification`` is kept; the next gesture
+    /// continues from it. Saves the status.
+    func endMagnification(){
+        isMagnifying = false
+        save()
+    }
+
+    /// Rebuilds the tile grid, reusing existing tiles, if the map is shrunk
+    /// so far that the current grid no longer covers the view.
+    private func extendTileGridIfNeeded(){
+        let needed = effectiveViewSize
+        if needed.width <= tileGridSize.width && needed.height <= tileGridSize.height{
+            return
+        }
+        if centerTile.zoom == zoom && MapViewModel.shared.hasLayersFromSettings(){
+            loadTiles(updateType: .recycle)
+        }
+        else{
+            loadTiles(updateType: .complete)
+        }
+    }
+
     /// Moves the map by a screen distance, e.g. from a drag gesture.
     ///
     /// The content moves with the finger, so the center moves in the
     /// opposite direction.
     ///
-    /// - Parameter offset: The distance in points.
+    /// - Parameter offset: The distance in screen points. It is divided by
+    ///   ``magnification`` so the map follows the finger while pinched.
     func moveBy(offset: CGSize){
         var scaledCenterPoint = World.scaledPoint(centerCoordinate, downScale: downScale)
-        scaledCenterPoint.x -= offset.width
-        scaledCenterPoint.y -= offset.height
+        scaledCenterPoint.x -= offset.width / magnification
+        scaledCenterPoint.y -= offset.height / magnification
         let coordinate = World.coordinate(scaledPoint: scaledCenterPoint, downScale: downScale)
         moveToCoordinate(coordinate)
     }
