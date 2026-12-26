@@ -7,6 +7,9 @@
     " contributors," : {
       "shouldTranslate" : false
     },
+    "/{z}/{x}/{y}.png" : {
+
+    },
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -60,6 +63,40 @@
     },
     "❤️" : {
       "shouldTranslate" : false
+    },
+    "addMapSource" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenquelle hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add map source"
+          }
+        }
+      }
+    },
+    "addOverlaySource" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlay-Quelle hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add overlay source"
+          }
+        }
+      }
     },
     "addressNotFound" : {
       "comment" : "Alert message when no address could be found for the map center.",
@@ -144,24 +181,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancel Preload"
-          }
-        }
-      }
-    },
-    "mapCenter" : {
-      "comment" : "Title of the alert showing the address and altitude at the map center.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kartenmitte"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Map Center"
           }
         }
       }
@@ -404,6 +423,23 @@
         }
       }
     },
+    "editMapSources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenquellen editieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Map Sources"
+          }
+        }
+      }
+    },
     "elbe5" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -540,6 +576,24 @@
         }
       }
     },
+    "mapCenter" : {
+      "comment" : "Title of the alert showing the address and altitude at the map center.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenmitte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Center"
+          }
+        }
+      }
+    },
     "mapSettings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -553,6 +607,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Maps"
+          }
+        }
+      }
+    },
+    "mapSources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map Sources"
           }
         }
       }
@@ -574,6 +645,12 @@
         }
       }
     },
+    "myOverlay" : {
+
+    },
+    "myTemplate" : {
+
+    },
     "name" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -587,6 +664,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Name"
+          }
+        }
+      }
+    },
+    "newOverlay" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Overlay"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Overlay"
+          }
+        }
+      }
+    },
+    "newTemplate" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neues Template"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Template"
           }
         }
       }
@@ -699,6 +810,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Overlays"
+          }
+        }
+      }
+    },
+    "overlaySources" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlayquellen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overlay Sources"
           }
         }
       }
@@ -1192,6 +1320,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Track saved"
+          }
+        }
+      }
+    },
+    "url" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Url"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Url"
           }
         }
       }

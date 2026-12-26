@@ -58,13 +58,18 @@ struct MapSettingsView: View {
                     Settings.shared.save()
                     MapStatus.shared.updateTiles()
                 }
-                
+#if !os(watchOS)
                 Spacer(minLength: 20)
-                #if os(watchOS)
+                NavigationLink(value: NavigationDestination.editMapSources) {
+                    Text("editMapSources".localize())
+                }
+#endif
+                Spacer(minLength: 20)
+#if os(watchOS)
                 NavigationLink(value: NavigationDestination.preload) {
                     Text("preloadTiles".localize())
                 }
-                #else
+#else
                 Text("preloadTiles".localize()).font(Font.headline)
                 Spacer(minLength: 20)
                 PreloadView()

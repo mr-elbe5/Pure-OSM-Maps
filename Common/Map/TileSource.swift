@@ -14,7 +14,7 @@ import Foundation
 ///
 /// The list of available sources is ``TileSources/shared``. The selected
 /// source is `Settings.shared.tileSource`.
-class TileSource: Codable, Hashable{
+class TileSource: Codable, Identifiable, Hashable{
 
     /// Two sources are equal if they have the same ``templateUrl`` and ``name``.
     static func == (lhs: TileSource, rhs: TileSource) -> Bool {
@@ -30,6 +30,21 @@ class TileSource: Codable, Hashable{
 
     /// The fallback source. It cannot be removed from ``TileSources``.
     static var defaultTileSource: TileSource = TileSource.osmSource
+    
+    static func checkURL(_ url: URL) async -> Bool {
+        do{
+            let request = URLRequest(url: url, cachePolicy: .reloadIgnoringCacheData, timeoutInterval: 10.0)
+            let (data, response) = try await URLSession.shared.data(for: request)
+            if let http = response as? HTTPURLResponse {
+                if http.statusCode == 200, !data.isEmpty {
+                    return true
+                }
+            }
+        }
+        catch{
+        }
+        return false
+    }
 
     enum CodingKeys: String, CodingKey {
         case name

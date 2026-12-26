@@ -24,6 +24,7 @@ enum NavigationDestination: Hashable {
 #else
     /// Saved tracks.
     case trackList
+    case editMapSources
     /// Place search.
     case search
     /// Help.
@@ -40,6 +41,7 @@ enum NavigationDestination: Hashable {
         case .trackStatus: TrackStatusView()
 #else
         case .trackList: TrackListView()
+        case .editMapSources: EditMapSourcesView()
         case .search: SearchView()
         case .help: HelpView()
 #endif
