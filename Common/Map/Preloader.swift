@@ -25,7 +25,7 @@ enum PreloaderStatus{
 /// 3. Watch ``existingTiles`` and ``preloadErrors`` to show progress.
 /// 4. Call ``cancelDownload()`` to stop.
 ///
-/// Tiles are always loaded for the current base map, `Settings.shared.tileSource`.
+/// Tiles are always loaded for the current base map, `MapSources.shared.tileSource`.
 /// Overlays are not preloaded.
 @Observable class MapPreloader{
 
@@ -64,7 +64,7 @@ enum PreloaderStatus{
     func setTileRegion(_ tileRegion: TileRegion){
         self.tileRegion = tileRegion
         allPreloadTiles = tileRegion.size
-        existingTiles = tileRegion.tiles.checkExistingTiles(tileSource: Settings.shared.tileSource)
+        existingTiles = tileRegion.tiles.checkExistingTiles(tileSource: MapSources.shared.tileSource)
         switch status{
         case .downloading:
             cancelDownload()
@@ -96,7 +96,7 @@ enum PreloaderStatus{
                 for x in 0..<line.count{
                     let tile = tiles.grids[z][y][x]
                     if !tile.present{
-                        let operation = TileDownloadOperation(tile: MapTile(zoom: tile.zoom, x: tile.x, y: tile.y, tileSource: Settings.shared.tileSource))
+                        let operation = TileDownloadOperation(tile: MapTile(zoom: tile.zoom, x: tile.x, y: tile.y, tileSource: MapSources.shared.tileSource))
                         operation.delegate = self
                         tileDownloadQueue!.addOperation(operation)
                     }
@@ -109,7 +109,7 @@ enum PreloaderStatus{
     /// Cancels all queued downloads and counts the cached tiles again.
     func cancelDownload(){
         tileDownloadQueue?.cancelAllOperations()
-        existingTiles = tileRegion.tiles.checkExistingTiles(tileSource: Settings.shared.tileSource)
+        existingTiles = tileRegion.tiles.checkExistingTiles(tileSource: MapSources.shared.tileSource)
         status = .idle
     }
     

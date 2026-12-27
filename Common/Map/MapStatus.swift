@@ -186,7 +186,7 @@ import CoreLocation
     /// much work is done.
     func updateTiles(){
         var updateType: UpdateType = .complete
-        if centerTile.tileSource == Settings.shared.tileSource && centerTile.zoom == zoom{
+        if centerTile.tileSource == MapSources.shared.tileSource && centerTile.zoom == zoom{
             updateType = .recycle
             // +1 for base layer
             if !MapViewModel.shared.hasLayersFromSettings(){
@@ -207,7 +207,7 @@ import CoreLocation
             offsetDiff = CGSize(width: tileOffsetX - centerTile.offsetX, height: tileOffsetY - centerTile.offsetY)
         }
         else{
-            centerTile = MapTile(zoom: zoom, x: centerX, y: centerY, tileSource: Settings.shared.tileSource)
+            centerTile = MapTile(zoom: zoom, x: centerX, y: centerY, tileSource: MapSources.shared.tileSource)
         }
         if updateType != .offset{
             //print("update type: \(updateType.rawValue)")
@@ -233,23 +233,24 @@ import CoreLocation
     ///   reuses matching tiles from the current layers. `.offset` does nothing.
     func loadTiles(updateType: UpdateType){
         var layers: [MapViewModel.Layer] = []
+        let overlaySources = MapSources.shared.activeOverlaySources
         switch updateType{
         case .complete:
-            let tiles = getTiles(tileSource: Settings.shared.tileSource)
-            let layer = MapViewModel.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
+            let tiles = getTiles(tileSource: MapSources.shared.tileSource)
+            let layer = MapViewModel.Layer(tileSource: MapSources.shared.tileSource, tiles: tiles)
             layers.append(layer)
-            for i in 0..<Settings.shared.overlayTileSources.count{
-                let tiles = getTiles(tileSource: Settings.shared.overlayTileSources[i])
-                let layer = MapViewModel.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
+            for i in 0..<overlaySources.count{
+                let tiles = getTiles(tileSource: overlaySources[i])
+                let layer = MapViewModel.Layer(tileSource: overlaySources[i], tiles: tiles)
                 layers.append(layer)
             }
         case .recycle:
-            let tiles = getTiles(tileSource: Settings.shared.tileSource, recycleFromLayer: 0)
-            let layer = MapViewModel.Layer(tileSource: Settings.shared.tileSource, tiles: tiles)
+            let tiles = getTiles(tileSource: MapSources.shared.tileSource, recycleFromLayer: 0)
+            let layer = MapViewModel.Layer(tileSource: MapSources.shared.tileSource, tiles: tiles)
             layers.append(layer)
-            for i in 0..<Settings.shared.overlayTileSources.count{
-                let tiles = getTiles(tileSource: Settings.shared.overlayTileSources[i], recycleFromLayer: i+1)
-                let layer = MapViewModel.Layer(tileSource: Settings.shared.overlayTileSources[i], tiles: tiles)
+            for i in 0..<overlaySources.count{
+                let tiles = getTiles(tileSource: overlaySources[i], recycleFromLayer: i+1)
+                let layer = MapViewModel.Layer(tileSource: overlaySources[i], tiles: tiles)
                 layers.append(layer)
             }
         default:
@@ -307,13 +308,16 @@ import CoreLocation
         currentLocationOffset = CGSize(width: scaledLocationWorldPoint.x - scaledWorldPoint.x, height: scaledLocationWorldPoint.y - scaledWorldPoint.y)
     }
     
-    /// Sets the zoom level and updates the tiles. The value is not checked
-    /// against ``World/minZoom`` and ``World/maxZoom``, and it is not saved.
+    /// Sets the zoom level and updates the tiles and the location marker.
+    /// The value is not checked against ``World/minZoom`` and
+    /// ``World/maxZoom``, and it is not saved.
     func setZoom(_ zoom: Int){
         //print("setZoom \(zoom)")
         downScale = World.downScaleFromWorld(to: zoom)
         //print("scale is \(scale)")
         updateTiles()
+        // The offset is in scaled coordinates, so it changes with the zoom
+        updateCurrentLocationOffset()
     }
     
     /// Zooms in one level, up to ``World/maxZoom``, and saves the status.

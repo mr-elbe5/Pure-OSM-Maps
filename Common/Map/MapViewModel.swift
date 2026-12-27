@@ -12,9 +12,9 @@ import CoreLocation
 /// ``MapStatus`` decides which tiles are needed and sets ``layers``. This model
 /// then loads the tile images. Views observe it and redraw when images arrive.
 ///
-/// Layer `0` is always the base map from `Settings.shared.tileSource`.
+/// Layer `0` is always the base map from `MapSources.shared.tileSource`.
 /// The following layers are the active overlays, in the order of
-/// `Settings.shared.overlayTileSources`.
+/// `MapSources.shared.activeOverlaySources`.
 @Observable class MapViewModel{
 
     /// The shared instance used throughout the app.
@@ -66,19 +66,19 @@ import CoreLocation
         return true
     }
     
-    /// Returns whether the overlay layers match the overlays in the settings.
+    /// Returns whether the overlay layers match
+    /// `MapSources.shared.activeOverlaySources`.
     ///
     /// ``MapStatus`` uses this to decide if the existing tiles can be reused.
     /// The base layer is not compared here; ``MapStatus`` checks it separately.
     func hasLayersFromSettings() -> Bool{
-        if layers.count != Settings.shared.overlayTileSources.count + 1{
+        let overlaySources = MapSources.shared.activeOverlaySources
+        if layers.count != overlaySources.count + 1{
             return false
         }
-        if layers.count > 1{
-            for i in 0..<Settings.shared.overlayTileSources.count{
-                if layers[i + 1].tileSource != Settings.shared.overlayTileSources[i]{
-                    return false
-                }
+        for i in 0..<overlaySources.count{
+            if layers[i + 1].tileSource != overlaySources[i]{
+                return false
             }
         }
         return true

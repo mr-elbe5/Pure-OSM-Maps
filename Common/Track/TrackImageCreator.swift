@@ -74,7 +74,7 @@ class TrackImageCreator{
         for x in minTileX...maxTileX{
             for y in Int(minTileY)...maxTileY{
                 drawRect = CGRect(x: Double(x)*tileExtent - scaledWorldViewRect.minX, y: Double(y)*tileExtent - scaledWorldViewRect.minY, width: tileExtent, height: tileExtent)
-                var drawTile = TileData(zoom: zoom, x: x, y: y, tileSource: Settings.shared.tileSource, drawRect: drawRect)
+                var drawTile = TileData(zoom: zoom, x: x, y: y, tileSource: MapSources.shared.tileSource, drawRect: drawRect)
                 await drawTile.loadImage()
                 drawTileList.append(drawTile)
             }

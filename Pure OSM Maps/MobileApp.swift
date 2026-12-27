@@ -8,16 +8,14 @@ import SwiftUI
 
 /// The iOS app delegate.
 ///
-/// At creation it sets up the directories and loads all saved state. The
-/// order matters: tile sources must be loaded before `Settings` (see there).
+/// At creation it sets up the directories and loads all saved state.
 class MobileApp: NSObject, UIApplicationDelegate {
 
     override init(){
         print("App init")
         BasePaths.initializeDirs()
         MapDefaults.startZoom = 14
-        TileSources.load()
-        OverlayTileSources.load()
+        MapSources.load()
         Settings.load()
         MapStatus.load()
         TrackList.load()
@@ -48,7 +46,6 @@ class MobileApp: NSObject, UIApplicationDelegate {
 @main
 struct Mobile_App: App {
 
-
     @UIApplicationDelegateAdaptor var appDelegate: MobileApp
     @Environment(\.scenePhase) private var scenePhase
     
@@ -74,8 +71,7 @@ struct Mobile_App: App {
                 break
             case .background:
                 print("background")
-                TileSources.shared.save()
-                OverlayTileSources.shared.save()
+                MapSources.shared.save()
                 Settings.shared.save()
                 MapStatus.shared.save()
                 TrackList.shared.save()

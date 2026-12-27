@@ -17,7 +17,7 @@ import Foundation
 struct MapTile: Identifiable{
 
     /// Placeholder tile at zoom 0 of the default source.
-    static let zero = MapTile(zoom: 0, x: 0, y: 0, tileSource: .defaultTileSource)
+    static let zero = MapTile(zoom: 0, x: 0, y: 0, tileSource: MapSources.defaultTileSource)
 
     /// Same as ``TileProvider/tileSourcesChanged()``.
     /// - Note: Currently not used.
@@ -34,8 +34,7 @@ struct MapTile: Identifiable{
     
     /// Same as ``TileProvider/assertTileDirectories()``.
     static func assertTileDirectories(){
-        TileSources.shared.assertTileDirs()
-        OverlayTileSources.shared.assertTileDirs()
+        MapSources.shared.assertTileDirs()
     }
     
     /// Same as ``TileProvider/deleteTiles(dirURL:)``.

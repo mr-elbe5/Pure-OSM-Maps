@@ -138,8 +138,7 @@ class TileProvider{
     /// Makes sure that a cache directory exists for every base map and overlay
     /// tile source.
     func assertTileDirectories(){
-        TileSources.shared.assertTileDirs()
-        OverlayTileSources.shared.assertTileDirs()
+        MapSources.shared.assertTileDirs()
     }
 
     /// Deletes all cached tile files in a directory, e.g. the cache of a single

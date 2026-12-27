@@ -11,12 +11,8 @@ import Foundation
 ///
 /// Saved as JSON with ``StatusManager`` under ``storeKey``.
 ///
-/// ## Tile sources
-/// The selected base map and overlays are saved by **name** and resolved
-/// against `TileSources.shared` and `OverlayTileSources.shared` when
-/// decoding. Those lists must therefore be loaded before ``load()`` is called
-/// (as `MobileApp` does). Unknown names are dropped; an unknown base map
-/// falls back to `TileSource.defaultTileSource`.
+/// All tile source related settings (base maps, overlays, the selected base
+/// map and active overlays) are kept and saved in ``MapSources``.
 @Observable class Settings: Identifiable, Codable{
 
     /// The key under which the settings are saved by ``StatusManager``.
@@ -26,7 +22,7 @@ import Foundation
     static var shared = Settings()
 
     /// Replaces ``shared`` with the saved settings, or new default settings.
-    /// Called at app start, after the tile source lists are loaded.
+    /// Called at app start.
     static func load(){
         if let prefs : Settings = StatusManager.shared.getCodable(key: Settings.storeKey){
             shared = prefs
@@ -43,9 +39,6 @@ import Foundation
     ///   resets to `true` on each start. `minHorizontalTrackpointDistance` has
     ///   no matching property.
     enum CodingKeys: String, CodingKey {
-        case tileSource
-        case overlayTileSources
-        case showOverlay
         case followLocation
         case showDirection
         case showCurrentLocation
@@ -62,19 +55,6 @@ import Foundation
 #endif
     }
     
-    /// The selected base map.
-    var tileSource: TileSource = TileSource.defaultTileSource
-    /// The overlays drawn over the base map, in drawing order.
-    var overlayTileSources: [OverlayTileSource] = []
-    /// Whether overlays are shown.
-    /// - Note: Defaults to `false` for new settings, but to `true` when
-    ///   decoding settings saved without this key.
-    var showOverlay: Bool = false
-    /// Whether any overlay is selected.
-    var hasOverlay: Bool{
-        !overlayTileSources.isEmpty
-    }
-
     /// Whether the map follows the current location. Dragging the map turns
     /// this off.
     var followLocation : Bool = false
@@ -118,16 +98,6 @@ import Foundation
     ///   (`.tight`, then the default). The second one wins.
     required init(from decoder: Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)
-        if let tileSourceString = try? values.decodeIfPresent(String.self, forKey: .tileSource){
-            tileSource = TileSources.shared.first(where: { $0.name == tileSourceString }) ?? TileSource.defaultTileSource
-        }
-        let overlayNames: [String] = try values.decodeIfPresent([String].self, forKey: .overlayTileSources) ?? []
-        for overlayName in overlayNames {
-            if let overlaySource = OverlayTileSources.shared.first(where: {$0.name == overlayName}){
-                overlayTileSources.append(overlaySource)
-            }
-        }
-        showOverlay = try values.decodeIfPresent(Bool.self, forKey: .showOverlay) ?? true
         followLocation = try values.decodeIfPresent(Bool.self, forKey: .followLocation) ?? false
         if let dist = try values.decodeIfPresent(String.self, forKey: .distanceFilter){
             distanceFilter = LocationDistance(rawValue: dist) ?? .tight
@@ -149,16 +119,9 @@ import Foundation
 #endif
     }
     
-    /// Encodes the settings. Tile sources are saved by name.
+    /// Encodes the settings.
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
-        try container.encode(tileSource.name, forKey: .tileSource)
-        var overlayNames: [String] = []
-        for overlaySource in overlayTileSources {
-            overlayNames.append(overlaySource.name)
-        }
-        try container.encode(overlayNames, forKey: .overlayTileSources)
-        try container.encode(showOverlay, forKey: .showOverlay)
         try container.encode(followLocation, forKey: .followLocation)
         try container.encode(showDirection, forKey: .showDirection)
         try container.encode(showCurrentLocation, forKey: .showCurrentLocation)

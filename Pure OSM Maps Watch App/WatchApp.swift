@@ -10,7 +10,7 @@ import WatchKit
 /// The Watch app's lifecycle handling.
 ///
 /// At creation it sets up the directories and loads the tile sources and
-/// settings (in that order, see `Settings`). On the Watch the map always
+/// settings. On the Watch the map always
 /// follows the current location at start, and horizontal scrolling is limited
 /// to one world width.
 ///
@@ -23,8 +23,7 @@ class WatchAppDelegate: NSObject, WKApplicationDelegate {
         BasePaths.initializeDirs()
         World.scrollWidthFactor = 1.0
         MapDefaults.startZoom = 14
-        TileSources.load()
-        OverlayTileSources.load()
+        MapSources.load()
         Settings.load()
         Settings.shared.followLocation = true
         MapStatus.shared.setZoom(MapDefaults.startZoom)

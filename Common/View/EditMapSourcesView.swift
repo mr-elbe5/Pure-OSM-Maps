@@ -8,8 +8,7 @@ import SwiftUI
 
 struct EditMapSourcesView: View {
     
-    @State var tileSources: TileSources = TileSources.shared
-    @State var overlaySources: OverlayTileSources = OverlayTileSources.shared
+    @State var mapSources: MapSources = MapSources.shared
     @State var newTileSource: String = ""
     @State var newTileSourceName: String = ""
     @State var newOverlaySource: String = ""
@@ -20,12 +19,12 @@ struct EditMapSourcesView: View {
             VStack(alignment: .leading) {
                 Text("mapSources".localizeWithColon()).font(Font.headline)
                 Spacer(minLength: 10)
-                ForEach(tileSources){ tileSource in
+                ForEach(mapSources.tileSources){ tileSource in
                     HStack{
                         Text(tileSource.displayName)
                         Spacer(minLength: 10)
                         Button(action: {
-                            TileSources.shared.remove(tileSource)
+                            MapSources.shared.removeTileSource(tileSource)
                         }) {Image(systemName: "trash").foregroundColor(.red)
                         }
                     }
@@ -53,9 +52,9 @@ struct EditMapSourcesView: View {
                 Button("addMapSource".localize()){
                     if !newTileSourceName.isEmpty, let testUrl = URL(string: newTileSource + "/0/0/0.png"){
                         Task{
-                            if await TileSource.checkURL(testUrl){
+                            if await MapSources.checkURL(testUrl){
                                 let tileSource = TileSource(name: newTileSourceName.lowercased(), displayName: newTileSourceName, templateUrl: newTileSource + "/{z}/{x}/{y}.png")
-                                TileSources.shared.append(tileSource)
+                                MapSources.shared.addTileSource(tileSource)
                                 newTileSource = ""
                                 newTileSourceName = ""
                             }
@@ -65,12 +64,12 @@ struct EditMapSourcesView: View {
                 Spacer(minLength: 10)
                 Text("overlaySources".localizeWithColon()).font(Font.headline)
                 Spacer(minLength: 10)
-                ForEach(overlaySources){ overlaySource in
+                ForEach(mapSources.overlaySources){ overlaySource in
                     HStack{
                         Text(overlaySource.displayName)
                         Spacer(minLength: 10)
                         Button(action: {
-                            OverlayTileSources.shared.remove(overlaySource)
+                            MapSources.shared.removeOverlaySource(overlaySource)
                         }) {Image(systemName: "trash").foregroundColor(.red)
                         }
                     }
@@ -98,9 +97,9 @@ struct EditMapSourcesView: View {
                 Button("addOverlaySource".localize()){
                     if !newOverlaySourceName.isEmpty, let testUrl = URL(string: newOverlaySource + "/0/0/0.png"){
                         Task{
-                            if await TileSource.checkURL(testUrl){
-                                let tileSource = OverlayTileSource(name: newOverlaySourceName.lowercased(), displayName: newOverlaySourceName, templateUrl: newOverlaySource + "/{z}/{x}/{y}.png")
-                                OverlayTileSources.shared.append(tileSource)
+                            if await MapSources.checkURL(testUrl){
+                                let tileSource = TileSource(name: newOverlaySourceName.lowercased(), displayName: newOverlaySourceName, templateUrl: newOverlaySource + "/{z}/{x}/{y}.png")
+                                MapSources.shared.addOverlaySource(tileSource)
                                 newOverlaySource = ""
                                 newOverlaySourceName = ""
                             }

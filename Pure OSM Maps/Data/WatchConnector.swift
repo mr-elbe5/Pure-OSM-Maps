@@ -103,12 +103,10 @@ class WatchConnector: NSObject {
             completion(false)
             return
         }
-        let tileJson = TileSources.shared.toJSON()
-        let overlayJson = OverlayTileSources.shared.toJSON()
+        let mapJson = MapSources.shared.toJSON()
         session.sendMessage([
             "request": "tileSourcesUpload",
-            "tileJson": tileJson as Any,
-            "overlayJson": overlayJson as Any
+            "mapJson": mapJson as Any
         ], replyHandler: {response in
             DispatchQueue.main.async {
                 if let success = response["success"] as? Bool {

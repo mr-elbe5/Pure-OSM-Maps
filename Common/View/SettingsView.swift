@@ -13,8 +13,6 @@ import SwiftUI
 struct SettingsView: View {
     
     @State var settings = Settings.shared
-    @State var sourceName:String = Settings.shared.tileSource.displayName
-    @State var overlaySources: OverlayTileSources = OverlayTileSources.shared
     #if os(watchOS)
     @State var phoneConnector = PhoneConnector.shared
     var watchOnly = true

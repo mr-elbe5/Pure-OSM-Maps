@@ -156,7 +156,7 @@ extension PhoneConnector: WCSessionDelegate {
                 let x = message["x"] as? Int ?? 0
                 let y = message["y"] as? Int ?? 0
                 if let data = message["data"] as? Data{
-                    var tile = MapTile(zoom: zoom, x: x, y: y, tileSource: Settings.shared.tileSource)
+                    var tile = MapTile(zoom: zoom, x: x, y: y, tileSource: MapSources.shared.tileSource)
                     tile.imageData = data
                     if FileManager.default.fileExists(atPath: tile.fileUrl.path()){
                         FileManager.default.deleteFile(url: tile.fileUrl)
@@ -186,12 +186,15 @@ extension PhoneConnector: WCSessionDelegate {
                 }
                 */
             case "tileSourcesUpload":
-                if let tileJson = message["tileJson"] as? String, let tileSources:TileSources = TileSources.fromJSON(encoded: tileJson), let overlayJson = message["overlayJson"] as? String, let overlaySources:OverlayTileSources = OverlayTileSources.fromJSON(encoded: overlayJson){
-                    TileSources.shared = tileSources
-                    OverlayTileSources.shared = overlaySources
-                    if !tileSources.contains(Settings.shared.tileSource){
-                        Settings.shared.tileSource = .defaultTileSource
+                if let mapJson = message["mapJson"] as? String, let mapSources:MapSources = MapSources.fromJSON(encoded: mapJson){
+                    // Keep the Watch's own base map selection if it is still available
+                    let selectedName = MapSources.shared.tileSource.name
+                    if let source = mapSources.tileSources.getByName(selectedName){
+                        mapSources.tileSource = source
                     }
+                    // Update in place, so views holding the shared instance stay current
+                    MapSources.shared.update(from: mapSources)
+                    MapSources.shared.save()
                     MapStatus.shared.updateTiles()
                     replyHandler(["success": true])
                 }
@@ -200,10 +203,10 @@ extension PhoneConnector: WCSessionDelegate {
                 }
             case "prepareTileUpload":
                 if let tileSourceName = message["tileSource"] as? String,
-                   let tileSource = TileSources.shared.getByName(tileSourceName),
+                   let tileSource = MapSources.shared.tileSources.getByName(tileSourceName),
                    let data = message["data"] as? Data,
                    let tiles = try? JSONDecoder().decode(TileDataBlock.self, from: data){
-                    Settings.shared.tileSource = tileSource
+                    MapSources.shared.tileSource = tileSource
                     let existingTiles = tiles.checkExistingTiles(tileSource: tileSource)
                     print("preparing upload: found \(existingTiles) existing tiles")
                     if let response = try? JSONEncoder().encode(tiles){
