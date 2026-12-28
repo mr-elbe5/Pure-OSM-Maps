@@ -38,7 +38,7 @@ import CoreLocation
     var recording: Bool = false
     /// The track distance in whole meters.
     var coveredDistance: Int = 0
-    /// The track's total climb in whole meters.
+    /// The track's total climb in whole meters, filtered like ``uphill``.
     var coveredAltitude: Int = 0
     /// The number of trackpoints.
     var trackpointCount: Int = 0
@@ -73,7 +73,13 @@ import CoreLocation
     }
     
     /// Starts recording and turns on following the current location.
+    ///
+    /// When a new track begins (no trackpoints yet), the track shown on the
+    /// map is removed, so the new track is not drawn as a continuation of it.
     func startRecording(){
+        if trackpoints.isEmpty{
+            VisibleTrack.shared.reset()
+        }
         recording = true
         Settings.shared.followLocation = true
     }
@@ -95,6 +101,10 @@ import CoreLocation
         coveredDistance = 0
         coveredAltitude = 0
         trackpointCount = 0
+        lastCoordinate = CLLocationCoordinate2D()
+        lastAltitude = 0
+        uphill = 0
+        downhill = 0
     }
     
     /// Handles a new location while recording: adds it as a trackpoint if it
@@ -114,8 +124,9 @@ import CoreLocation
     ///   (distance filter `.gps`) or than `Settings.shared.distanceFilter`.
     ///
     /// For an added point, the distance is added to ``coveredDistance``. An
-    /// altitude change counts towards climb or descent only if it is at least
-    /// the vertical accuracy.
+    /// altitude change (up or down) counts towards climb or descent only if
+    /// its amount is at least the vertical accuracy; smaller changes add up
+    /// until they pass that limit.
     ///
     /// - Returns: The new trackpoint, or `nil` if the location was skipped.
     func addTrackpoint(from location: CLLocation) -> Trackpoint?{
@@ -164,7 +175,8 @@ import CoreLocation
             let verticalDiff = tpAlt - lastAltitude
             //print("verticalDiff = \(verticalDiff)")
             //print("verticalAccuracy = \(location.verticalAccuracy)")
-            if location.verticalAccuracy >= 0, verticalDiff >= location.verticalAccuracy{
+            // compare the amount, so descents are counted and update lastAltitude too
+            if location.verticalAccuracy >= 0, abs(verticalDiff) >= location.verticalAccuracy{
                 if verticalDiff >= 0{
                     uphill += verticalDiff
                 }
@@ -172,6 +184,7 @@ import CoreLocation
                     downhill += abs(verticalDiff)
                 }
                 lastAltitude = tpAlt
+                coveredAltitude = Int(uphill)
             }
             else{
                 //print("skipping altitude (missing accuracy)")
@@ -223,8 +236,8 @@ extension TrackRecorder{
 #else
 
     /// Stops recording, creates a ``Track`` from the trackpoints (named by its
-    /// start date), adds it to ``TrackList`` and creates its preview.
-    /// The trackpoints are kept.
+    /// start date), adds it to ``TrackList``, saves the list and creates the
+    /// preview. The trackpoints are kept; the caller resets them, like on watchOS.
     ///
     /// - Parameter result: Called with `true` when the track was added, or
     ///   `false` if there are no trackpoints.
@@ -234,6 +247,7 @@ extension TrackRecorder{
             let track = Track()
             track.setTrackpoints(trackpoints)
             TrackList.shared.tracks.append(track)
+            TrackList.shared.save()
             track.assertPreview()
             result(true)
         }

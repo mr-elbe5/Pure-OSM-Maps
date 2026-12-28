@@ -78,6 +78,22 @@ extension String {
         ISO8601DateFormatter().date(from: self.removeTimeStringMilliseconds())
     }
     
+    /// The string with the XML special characters `& < > " '` replaced by
+    /// entities, for use as XML text or attribute value.
+    var xmlEscaped: String{
+        self.replacingOccurrences(of: "&", with: "&amp;")
+            .replacingOccurrences(of: "<", with: "&lt;")
+            .replacingOccurrences(of: ">", with: "&gt;")
+            .replacingOccurrences(of: "\"", with: "&quot;")
+            .replacingOccurrences(of: "'", with: "&apos;")
+    }
+
+    /// The string with every character that is not an ASCII letter, digit,
+    /// `-` or `_` replaced by `_`, for use in file names.
+    var fileNameSafe: String{
+        String(self.map { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_") ? $0 : "_" })
+    }
+
     func toURL() -> String{
         self.addingPercentEncoding(withAllowedCharacters: CharacterSet.urlQueryAllowed) ?? self
     }

@@ -26,7 +26,8 @@ import CloudKit
 ///
 /// ## GPX import
 /// `Track` is its own `XMLParserDelegate`. It reads `trkpt` elements with their
-/// `ele` and `time` children, and appends the text of `name` elements to ``name``.
+/// `ele` and `time` children, and takes the first non-empty `name` outside of
+/// trackpoints as ``name``.
 @Observable class Track: NSObject, Codable, Identifiable{
 
     /// Edge length in pixels of the square preview image.
@@ -38,9 +39,9 @@ import CloudKit
     /// on success: if the file can't be read, isn't valid XML, or has no
     /// trackpoints, nothing is called.
     ///
-    /// - Note: The new track starts with the name "Tour", and the GPX `name`
-    ///   text is appended to it (e.g. "TourMy Hike"). If the file has several
-    ///   `name` elements, all are appended.
+    /// The track is named by the first non-empty GPX `name` element outside of
+    /// trackpoints (usually from `metadata` or `trk`). Without one, it is named
+    /// by its start date (see ``setNameByDate()``).
     ///
     /// - Parameters:
     ///   - gpxUrl: The GPX file.
@@ -53,6 +54,12 @@ import CloudKit
             guard parser.parse(), !track.trackpoints.isEmpty else { return }
             // compute distances and region from the parsed trackpoints
             track.updateFromTrackpoints()
+            if let gpxName = track.gpxName{
+                track.name = gpxName
+            }
+            else{
+                track.setNameByDate()
+            }
             result(track)
         }
     }
@@ -114,6 +121,10 @@ import CloudKit
     private var currentTag: String? = nil
     /// GPX parsing state: the trackpoint currently being read.
     private var currentPoint: Trackpoint? = nil
+    /// GPX parsing state: the text of the `name` element currently being read.
+    private var currentName = ""
+    /// GPX parsing result: the first non-empty track name, if any.
+    private var gpxName: String? = nil
 
     /// The bounding region in world coordinates.
     var worldRect: CGRect?{
@@ -298,31 +309,28 @@ import CloudKit
     
     /// Writes the track as a GPX file to the temporary directory, e.g. for sharing.
     ///
-    /// The file name is `track_<name>_<start time>.gpx`, with spaces in the
-    /// name replaced by underscores.
+    /// The file name is `track_<name>_<start time>.gpx`. Characters of the name
+    /// other than ASCII letters, digits, `-` and `_` are replaced by `_`
+    /// (see ``String/fileNameSafe``).
     ///
     /// - Returns: The file URL, or `nil` if the file could not be written.
     func createGPXFile() -> URL?{
-        let fileName = name.replacingOccurrences(of: " ", with: "_")
-        if let url = URL(string: "track_\(fileName)_\(startTime.fileNameString).gpx", relativeTo: URL.temporaryDirectory){
-            let s = gpxString()
-            if let data = s.data(using: .utf8){
-                return FileManager.default.saveFile(data : data, url: url) ? url : nil
-            }
+        let fileName = "track_\(name.fileNameSafe)_\(startTime.fileNameString.fileNameSafe).gpx"
+        let url = URL.temporaryDirectory.appendingPathComponent(fileName)
+        if let data = gpxString().data(using: .utf8){
+            return FileManager.default.saveFile(data : data, url: url) ? url : nil
         }
         return nil
     }
-    
+
     /// Returns the track as a GPX 1.1 document with one track segment.
-    ///
-    /// - Note: The name is inserted without XML escaping, so names containing
-    ///   `<` or `&` produce an invalid file.
+    /// The name is XML-escaped.
     func gpxString() -> String{
         var str = """
             <?xml version='1.0' encoding='UTF-8'?>
             <gpx version="1.1" creator="Pure OSM Maps" xmlns="http://www.topografix.com/GPX/1/1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.topografix.com/GPX/1/1 http://www.topografix.com/GPX/1/1/gpx.xsd">
                 <metadata>
-                    <name>\(name)</name>
+                    <name>\(name.xmlEscaped)</name>
                 </metadata>
                 <trk>
                     <trkseg>
@@ -438,13 +446,17 @@ extension Track : XMLParserDelegate{
     }
     
     /// Reads the text of `name`, `time` (ISO 8601) and `ele` (meters) elements.
+    /// The text of an element may arrive in several parts.
     func parser(_ parser: XMLParser, foundCharacters string: String) {
         if string.isEmpty{
             return
         }
         switch currentTag{
         case "name":
-            name += string
+            // names of single trackpoints are ignored
+            if currentPoint == nil{
+                currentName += string
+            }
         case "time":
             if let point = currentPoint, let timestamp = string.ISO8601Date(){
                 point.timestamp = timestamp
@@ -458,7 +470,8 @@ extension Track : XMLParserDelegate{
         }
     }
 
-    /// Adds the finished trackpoint to the track at the end of each `trkpt` element.
+    /// Adds the finished trackpoint to the track at the end of each `trkpt`
+    /// element, and keeps the first non-empty track name.
     func parser(_ parser: XMLParser, didEndElement elementName: String, namespaceURI: String?, qualifiedName qName: String?) {
         switch elementName{
         case "trkpt":
@@ -466,6 +479,12 @@ extension Track : XMLParserDelegate{
                 trackpoints.append(point)
                 currentPoint = nil
             }
+        case "name":
+            let name = currentName.trim()
+            if gpxName == nil, !name.isEmpty{
+                gpxName = name
+            }
+            currentName = ""
         default:
             break
         }

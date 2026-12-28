@@ -73,6 +73,8 @@ struct StatusView: View{
                                     trackRecorder.saveTrack(){ success in
                                         Task{
                                             if success{
+                                                // the next recording starts a new track
+                                                trackRecorder.reset()
                                                 showSavedPopup = true
                                             }
                                             else{
@@ -83,6 +85,7 @@ struct StatusView: View{
                                 }
                                 Button("dismissTrack", role: .destructive) {
                                     trackRecorder.reset()
+                                    VisibleTrack.shared.reset()
                                 }
                                 Button("back", role: .cancel) {
                                 }

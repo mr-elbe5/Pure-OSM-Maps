@@ -6,6 +6,14 @@
 
 import SwiftUI
 
+/// Edits a saved track.
+///
+/// The name can be changed on all platforms. On iOS the view also shows the
+/// distance, duration and preview image. Tapping the preview marks the
+/// nearest trackpoint; the track can then be cut before or after it (after a
+/// confirmation, because removed points can't be restored). If the track is
+/// shown on the map, the map is updated too. The track list is saved after
+/// each cut and when the view disappears.
 struct EditTrackView: View {
 
     @State var track: Track

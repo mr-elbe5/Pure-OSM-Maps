@@ -26,7 +26,9 @@ enum PreloaderStatus{
 /// 4. Call ``cancelDownload()`` to stop.
 ///
 /// Tiles are always loaded for the current base map, `MapSources.shared.tileSource`.
-/// Overlays are not preloaded.
+/// Overlays are not preloaded. Sources whose servers forbid bulk downloading,
+/// like the OpenStreetMap tile servers, can't be preloaded
+/// (see ``TileSource/allowsPreload``).
 @Observable class MapPreloader{
 
     /// The intended maximum number of tiles for one preload.
@@ -55,6 +57,9 @@ enum PreloaderStatus{
     var existingTiles = 0
     /// The number of failed downloads in the current run.
     var preloadErrors = 0
+    /// The number of queued downloads that have not finished yet. When it
+    /// reaches 0, ``status`` goes back to `.idle`.
+    private var pendingDownloads = 0
 
     // tiles
 
@@ -76,14 +81,21 @@ enum PreloaderStatus{
     
     /// Queues downloads for all tiles of ``tileRegion`` that are not cached.
     ///
-    /// The `present` flags set by ``setTileRegion(_:)`` decide which tiles are missing.
+    /// The `present` flags set by ``setTileRegion(_:)`` decide which tiles are
+    /// missing. When all queued downloads have finished, ``status`` goes back
+    /// to `.idle`, so a new download can be started.
     ///
-    /// - Returns: `false` if a download is already running, otherwise `true`.
+    /// Nothing is downloaded if the base map does not allow preloading
+    /// (see ``TileSource/allowsPreload``).
+    ///
+    /// - Returns: `false` if a download is already running or preloading is
+    ///   not allowed, otherwise `true`.
     func startDownload() -> Bool{
-        if status != .idle{
+        if status != .idle || !MapSources.shared.tileSource.allowsPreload{
             return false
         }
         preloadErrors = 0
+        pendingDownloads = 0
         tileDownloadQueue = OperationQueue()
         tileDownloadQueue!.name = "downloadQueue"
         tileDownloadQueue!.maxConcurrentOperationCount = 2
@@ -98,10 +110,15 @@ enum PreloaderStatus{
                     if !tile.present{
                         let operation = TileDownloadOperation(tile: MapTile(zoom: tile.zoom, x: tile.x, y: tile.y, tileSource: MapSources.shared.tileSource))
                         operation.delegate = self
+                        pendingDownloads += 1
                         tileDownloadQueue!.addOperation(operation)
                     }
                 }
             }
+        }
+        // nothing to download: all tiles are cached already
+        if pendingDownloads == 0{
+            status = .idle
         }
         return true
     }
@@ -109,23 +126,37 @@ enum PreloaderStatus{
     /// Cancels all queued downloads and counts the cached tiles again.
     func cancelDownload(){
         tileDownloadQueue?.cancelAllOperations()
+        // operations that are already running may still report; ignore them
+        tileDownloadQueue = nil
+        pendingDownloads = 0
         existingTiles = tileRegion.tiles.checkExistingTiles(tileSource: MapSources.shared.tileSource)
         status = .idle
     }
-    
+
+    /// Counts a finished download and sets ``status`` to `.idle` after the last one.
+    private func downloadFinished(){
+        guard status == .downloading, pendingDownloads > 0 else { return }
+        pendingDownloads -= 1
+        if pendingDownloads == 0{
+            status = .idle
+        }
+    }
+
 }
 
 /// Updates the progress counters as tile downloads finish.
 extension MapPreloader: DownloadDelegate{
-    
+
     func downloadSucceeded() {
         existingTiles += 1
+        downloadFinished()
     }
-    
+
     func downloadWithError() {
         preloadErrors += 1
+        downloadFinished()
     }
-    
+
 }
 
 

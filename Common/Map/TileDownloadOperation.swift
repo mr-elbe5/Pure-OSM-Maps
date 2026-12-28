@@ -36,11 +36,22 @@ class TileDownloadOperation : AsyncOperation, @unchecked Sendable {
 
     /// Starts the download in a task, saves the tile to the cache, notifies the
     /// delegate on the main queue, and then marks the operation as finished.
+    /// If the operation was cancelled meanwhile, a downloaded tile is still
+    /// saved, but the delegate is not notified.
     override func startExecution(){
         //debug("TileDownloadOperation starting download of \(tile.shortDescription)")
         Task{
             let request = URLRequest(url: tile.tileUrl, cachePolicy: .reloadIgnoringCacheData, timeoutInterval: 20.0)
-            if let data = await TileProvider.shared.fetch(request: request) {
+            let data = await TileProvider.shared.fetch(request: request)
+            // a cancelled download no longer reports, so it can't change the counts of a new one
+            if isCancelled{
+                if let data{
+                    TileProvider.shared.saveFile(data: data, fileUrl: tile.fileUrl)
+                }
+                self.state = .isFinished
+                return
+            }
+            if let data {
                 // store the tile so it is available offline
                 TileProvider.shared.saveFile(data: data, fileUrl: tile.fileUrl)
                 DispatchQueue.main.async { [self] in

@@ -183,6 +183,30 @@ import SwiftUI
         }
     }
     
+    /// Creates a ``TileSource/name`` for a new source from its display name.
+    ///
+    /// The name is also the cache directory name, so only ASCII letters and
+    /// digits are kept, in lowercase (`"source"` if none are left). If the
+    /// name is already used by a base map or an overlay (compared without
+    /// case, as the file system does), a number is appended, e.g. `"osm2"`.
+    func uniqueSourceName(for displayName: String) -> String{
+        let scalars = displayName.lowercased().unicodeScalars.filter {
+            $0.isASCII && CharacterSet.alphanumerics.contains($0)
+        }
+        var base = String(String.UnicodeScalarView(scalars))
+        if base.isEmpty{
+            base = "source"
+        }
+        let usedNames = Set((tileSources.names + overlaySources.names).map { $0.lowercased() })
+        var name = base
+        var number = 2
+        while usedNames.contains(name){
+            name = "\(base)\(number)"
+            number += 1
+        }
+        return name
+    }
+
     /// Adds a base map and saves the list.
     func addTileSource(_ tileSource: TileSource){
         tileSources.append(tileSource)

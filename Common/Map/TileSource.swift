@@ -39,6 +39,18 @@ import Foundation
     /// over the base map.
     var active: Bool
 
+    /// Hosts whose tile usage policy forbids bulk downloading. The
+    /// OpenStreetMap policy (https://operations.osmfoundation.org/policies/tiles/)
+    /// does not allow preloading tiles for offline use.
+    static let noPreloadHosts = ["openstreetmap.org"]
+
+    /// Whether tiles of this source may be preloaded (see ``MapPreloader``).
+    /// `false` if the server is one of ``noPreloadHosts`` or a subdomain of one.
+    var allowsPreload: Bool{
+        guard let host = URL(string: templateUrl)?.host()?.lowercased() else { return true }
+        return !Self.noPreloadHosts.contains { host == $0 || host.hasSuffix("." + $0) }
+    }
+
     /// The cache directory of this source: `Documents/tiles/<name>`.
     var tileDirURL: URL{
         BasePaths.tileDirURL.appendingPathComponent(name)

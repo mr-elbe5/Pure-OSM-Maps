@@ -27,8 +27,8 @@ import CoreLocation
 /// - `MapViewModel` and `TrackImageCreator` call ``loadData(fileUrl:tileUrl:)``
 ///   to get tiles for display or for rendering track images.
 /// - `TileDownloadOperation` (preloading) calls ``fetch(request:tries:)`` directly.
-/// - `MapSettingsView` calls ``tileSourcesChanged()`` and ``resetTileDirectories()``
-///   when the user edits tile sources or clears the cache.
+/// - `MapSettingsView` calls ``tileSourcesChanged()`` when the user selects a
+///   base map, and ``resetTileDirectories()`` when the user clears the cache.
 ///
 /// The network and file methods are `nonisolated` and can be called from any
 /// concurrency context.

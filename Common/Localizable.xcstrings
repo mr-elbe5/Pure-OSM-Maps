@@ -7,9 +7,6 @@
     " contributors," : {
       "shouldTranslate" : false
     },
-    "/{z}/{x}/{y}.png" : {
-
-    },
     "%@: %@" : {
       "localizations" : {
         "en" : {
@@ -259,7 +256,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wegpunkte zählen"
+            "value" : "Trackpunkte zählen"
           }
         },
         "en" : {
@@ -395,7 +392,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tippe auf die Tour, um einen Punkt zu markieren."
+            "value" : "Tippen Sie auf die Tour, um einen Punkt zu markieren."
           }
         },
         "en" : {
@@ -446,7 +443,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dies ist ist die Mindestentfernung für die App, um eine neue Position anzuzeigen. Höhere Werte sparen Strom."
+            "value" : "Dies ist die Mindestentfernung für die App, um eine neue Position anzuzeigen. Höhere Werte sparen Strom."
           }
         },
         "en" : {
@@ -719,13 +716,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karten"
+            "value" : "Karteneinstellungen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maps"
+            "value" : "Map Settings"
           }
         }
       }
@@ -765,10 +762,38 @@
       }
     },
     "myOverlay" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mein Overlay"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My overlay"
+          }
+        }
+      }
     },
     "myTemplate" : {
-
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meine Karte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "My map"
+          }
+        }
+      }
     },
     "name" : {
       "extractionState" : "manual",
@@ -1228,7 +1253,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop"
+            "value" : "Stopp"
           }
         },
         "en" : {
@@ -1381,7 +1406,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wegpunkte"
+            "value" : "Trackpunkte"
           }
         },
         "en" : {
@@ -1466,13 +1491,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Url"
+            "value" : "URL"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Url"
+            "value" : "URL"
           }
         }
       }
@@ -1524,6 +1549,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Yes"
+          }
+        }
+      }
+    },
+    "sourceNotAdded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle nicht hinzugefügt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source not added"
+          }
+        }
+      }
+    },
+    "sourceNameMissing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte geben Sie einen Namen ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter a name."
+          }
+        }
+      }
+    },
+    "sourceUrlInvalid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat für diese URL keine Kachel geliefert. Bitte prüfen Sie die URL."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server did not deliver a tile for this URL. Please check the URL."
+          }
+        }
+      }
+    },
+    "preloadNotAllowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kachelserver von OpenStreetMap erlauben kein Vorladen. Bitte wählen Sie eine andere Kartenquelle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The OpenStreetMap tile servers do not allow preloading. Please choose another map source."
           }
         }
       }

@@ -7,6 +7,7 @@
 import Foundation
 import UniformTypeIdentifiers
 
+/// Content types used by the app, e.g. for the GPX file importer.
 @available(macOS 11.0, iOS 14.0, *)
 public extension UTType {
     

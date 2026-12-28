@@ -1,3 +1,9 @@
+/*
+ Pure OSM Maps
+ Display and use of OSM maps
+ Copyright: Michael Rönnau mr@elbe5.de
+ */
+
 import SwiftUI
 
 /// The list of saved tracks (iOS), with preview images and GPX import.

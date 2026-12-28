@@ -41,13 +41,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mittenmarker"
+            "value" : "Taste für die Adresse der Kartenmitte ein- oder ausblenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Center Marker"
+            "value" : "Show or hide the button for the address of the map center"
           }
         }
       }
@@ -92,13 +92,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Diese App zeigt OSM Karten aus wählbaren Quellen (OSM, Elbe5, u.a.). Dazu Touren im GPX-Format hinzufügen und sowie eigene Touren aufzeichnen und exportieren.\nAlle Touren werden in einer Liste mit Vorschau angezeigt.\n\nKartenquellen können aus voreingestellten Quellen gewählt oder manuell (z.B. für eine eigene Quelle) eingegeben werden.\n\nZusätzlich können Layer wie z.B. für Wegmarkierungen hinzugefügt werden.\n\nKartenkacheln können für den aktuellen Kartenausschnitt vorgeladen werden, um die Karte später offline nutzen zu können."
+            "value" : "Diese App zeigt OSM-Karten aus wählbaren Quellen (OSM, Elbe5 u. a.). Touren können im GPX-Format importiert sowie selbst aufgezeichnet und exportiert werden. Alle Touren werden in einer Liste mit Vorschau angezeigt.\n\nKartenquellen können aus voreingestellten Quellen gewählt oder manuell (z.B. für eine eigene Quelle) eingegeben werden.\n\nZusätzlich können Layer wie z.B. für Wegmarkierungen hinzugefügt werden.\n\nKartenkacheln können für den aktuellen Kartenausschnitt vorgeladen werden, um die Karte später offline nutzen zu können."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This app shows OSM maps from a various sources (OSM, Elbe5, etc). You can import tracks in GPX format and record and export own tracks. Stored tracks appear in a list view.\n\nMap sources can be chosen from given URLs or your own one. Additionally layers like for way marks can be added.\n\nMap tiles can be preloaded for the currently visible map area to be used offline later on."
+            "value" : "This app shows OSM maps from various sources (OSM, Elbe5, etc.). You can import tracks in GPX format, record your own tracks and export them. All tracks appear in a list with a preview.\n\nMap sources can be chosen from the preset sources or entered manually (e.g. for your own source). Additionally, overlays such as trail markings can be added.\n\nMap tiles can be preloaded for the currently visible map area to use the map offline later."
           }
         }
       }
@@ -126,13 +126,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Karteneinstellungen\nKartenquelle und Zusatzebenen auswählen sowie Kartenkacheln vorladen."
+            "value" : "Karteneinstellungen\nKartenquelle und Zusatzebenen auswählen sowie Kartenkacheln vorladen.\nUnter „Kartenquellen editieren“ können eigene Kartenquellen und Overlays hinzugefügt oder entfernt werden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Map Settings\nChoose map source, layers or preload tiles."
+            "value" : "Map Settings\nChoose map source, layers or preload tiles.\nUnder Edit Map Sources, your own map sources and overlays can be added or removed."
           }
         }
       }
@@ -347,13 +347,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Liste zeigt alle Touren der App. Sie können dort auf der Karte angezeigt, importiert, exportiert oder gelöscht werden.\n\nDas Menü oben:\n- Tour importieren\n\nDas Detailmenü von links:\n- Tour auf der Karte anzeigen\n- Tour exportieren\n- Tour löschen"
+            "value" : "Die Liste zeigt alle Touren der App. Sie können dort auf der Karte angezeigt, importiert, exportiert oder gelöscht werden.\n\nDas Menü oben:\n- Tour importieren\n\nDas Detailmenü von links:\n- Tour auf der Karte anzeigen\n- Tour bearbeiten (umbenennen, Anfang oder Ende abschneiden)\n- Tour exportieren\n- Tour löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The list shows all tracks of this app.\nThere they can be shown on the map, imported, exported or deleted.\n\nThe top menu:\n- import track\n\nThe detail menu from left:\n- show track on map\n- export track as .gpx\n- delete track"
+            "value" : "The list shows all tracks of this app.\nThere they can be shown on the map, imported, exported or deleted.\n\nThe top menu:\n- import track\n\nThe detail menu from left:\n- show track on map\n- edit track (rename, cut start or end)\n- export track as .gpx\n- delete track"
           }
         }
       }
@@ -388,6 +388,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom out"
+          }
+        }
+      }
+    },
+    "infoIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe\nZeigt diese Hilfe an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help\nShows this help."
+          }
+        }
+      }
+    },
+    "centerInfoIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse der Kartenmitte\nZeigt Adresse und Höhe der Kartenmitte an. Die Taste wird im rechten Menü ein- oder ausgeblendet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address of the Map Center\nShows the address and altitude of the map center. The button is shown or hidden in the right menu."
           }
         }
       }
