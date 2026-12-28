@@ -83,6 +83,7 @@
             "Track/VisibleTrack.swift",
             "View/AccuracyView.swift",
             "View/EditMapSourcesView.swift",
+            "View/EditTrackView.swift",
             "View/LocationView.swift",
             "View/MapSettingsView.swift",
             "View/MapView.swift",

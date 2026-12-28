@@ -69,7 +69,27 @@ struct TrackListView: View {
         var body: some View {
             VStack(alignment: .center){
                 Text(track.name)
-                Text(track.startTime.dateString)
+                Text(track.startTime.dateTimeString)
+                HStack{
+                    Text("distance".localize())
+                    Spacer(minLength: 10)
+                    Text("\(Int(track.distance)) m")
+                }
+                HStack{
+                    Text("upHill".localize())
+                    Spacer(minLength: 10)
+                    Text("\(Int(track.upDistance)) m")
+                }
+                HStack{
+                    Text("downHill".localize())
+                    Spacer(minLength: 10)
+                    Text("\(Int(track.downDistance)) m")
+                }
+                HStack{
+                    Text("duration".localize())
+                    Spacer(minLength: 10)
+                    Text(track.durationString)
+                }
                 HStack{
                     Text(track.startTime.dateString)
                     Spacer()
@@ -78,6 +98,10 @@ struct TrackListView: View {
                             showOnMap(track)
                         }) {
                             Image(systemName: "map")
+                        }
+                        .roundButton()
+                        NavigationLink(value: NavigationDestination.editTrack(track)) {
+                            Image(systemName: "pencil")
                         }
                         .roundButton()
                         Button(action: {

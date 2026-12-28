@@ -372,6 +372,23 @@
         }
       }
     },
+    "downHill" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bergab"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downhill"
+          }
+        }
+      }
+    },
     "duration" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -436,6 +453,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Edit Map Sources"
+          }
+        }
+      }
+    },
+    "editTrack" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Track"
           }
         }
       }
@@ -1320,6 +1354,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Track saved"
+          }
+        }
+      }
+    },
+    "upHill" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bergauf"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uphill"
           }
         }
       }
