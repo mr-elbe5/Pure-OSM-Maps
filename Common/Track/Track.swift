@@ -150,13 +150,21 @@ import CloudKit
     }
 
     /// The file name of the preview image.
+    ///
+    /// Contains a version, so previews rendered with an older image geometry
+    /// (see ``PreviewGeometry``) are not used and get created again.
     var fileName: String{
-        "track_\(id).jpg"
+        "track_v2_\(id).jpg"
     }
 
     /// The location of the preview image, in the caches directory.
     var previewURL: URL{
         BasePaths.previewDirURL.appendingPathComponent(fileName)
+    }
+
+    /// The location of a preview image from before the file name had a version.
+    var legacyPreviewURL: URL{
+        BasePaths.previewDirURL.appendingPathComponent("track_\(id).jpg")
     }
 
     /// Creates an empty track named "Tour".
@@ -260,6 +268,28 @@ import CloudKit
         }
     }
     
+    /// Removes all trackpoints before (or after) the point at `index` and
+    /// recomputes the summary values. The point at `index` is kept.
+    ///
+    /// Nothing happens if `index` is out of range or if fewer than two points
+    /// would remain.
+    ///
+    /// - Returns: `true` if trackpoints were removed.
+    @discardableResult
+    func cutTrackpoints(at index: Int, before: Bool) -> Bool{
+        guard trackpoints.indices.contains(index) else { return false }
+        let remaining = before ? trackpoints.count - index : index + 1
+        guard remaining >= 2, remaining < trackpoints.count else { return false }
+        if before{
+            trackpoints.removeSubrange(0..<index)
+        }
+        else{
+            trackpoints.removeSubrange((index + 1)...)
+        }
+        updateFromTrackpoints()
+        return true
+    }
+
     /// Recomputes ``coordinateRegion`` and ``centerCoordinate`` from the trackpoints.
     func updateCoordinateRegion(){
         coordinateRegion = trackpoints.coordinateRegion
@@ -330,6 +360,10 @@ extension Track{
                 previewExists = true
             }
         } else{
+            // remove an outdated preview from before the versioned file name
+            if FileManager.default.fileExists(url: legacyPreviewURL){
+                FileManager.default.deleteFile(url: legacyPreviewURL)
+            }
             Task{
                 if await TrackImageCreator.createImage(track: self){
                     await MainActor.run{
@@ -347,7 +381,23 @@ extension Track{
         }
         return nil
     }
-    
+
+    /// Deletes the preview image and renders it again, e.g. after the
+    /// trackpoints have changed. ``previewExists`` is `false` while rendering.
+    func recreatePreview() async{
+        await MainActor.run{
+            previewExists = false
+        }
+        if FileManager.default.fileExists(url: previewURL){
+            FileManager.default.deleteFile(url: previewURL)
+        }
+        if await TrackImageCreator.createImage(track: self){
+            await MainActor.run{
+                previewExists = true
+            }
+        }
+    }
+
     /// Deletes the files that belong to the track (the preview image).
     /// Call this before removing the track from ``TrackList``.
     func prepareToDelete(){
