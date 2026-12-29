@@ -71,6 +71,10 @@ struct TrackListView: View {
     struct ItemCard: View{
         
         var track: Track
+        /// Shows the confirmation that the route was sent to the Watch.
+        @State private var showSentPopup = false
+        /// Shows the message that the route could not be sent to the Watch.
+        @State private var showNotSentPopup = false
         
         var body: some View {
             VStack(alignment: .center){
@@ -106,6 +110,12 @@ struct TrackListView: View {
                             Image(systemName: "map")
                         }
                         .roundButton()
+                        Button(action: {
+                            sendToWatch(track)
+                        }) {
+                            Image(systemName: "applewatch")
+                        }
+                        .roundButton()
                         NavigationLink(value: NavigationDestination.editTrack(track)) {
                             Image(systemName: "pencil")
                         }
@@ -132,16 +142,37 @@ struct TrackListView: View {
                         .scaledToFit()
                 }
             }
+            .alert("routeSentToWatch", isPresented: $showSentPopup){
+                Button("ok", role: .confirm) {
+                }
+            }
+            .alert("routeNotSentToWatch", isPresented: $showNotSentPopup){
+                Button("ok", role: .confirm) {
+                }
+            }
         }
         
-        /// Shows the track on the map, centers the map on it, and returns to the map.
+        /// Shows the track on the map as prepared route, centers the map on
+        /// it, and returns to the map.
         func showOnMap(_ track: Track){
-            VisibleTrack.shared.setTrack(track)
+            PreparedRoute.shared.setTrack(track)
             track.updateCoordinateRegion()
             if let coordinate = track.centerCoordinate{
                 MapStatus.shared.moveToCoordinate(coordinate)
             }
             NavigationModel.shared.popToRoot()
+        }
+        
+        /// Uploads the track to the Watch, where it becomes the prepared route.
+        func sendToWatch(_ track: Track){
+            WatchConnector.shared.sendTrack(track){ success in
+                if success{
+                    showSentPopup = true
+                }
+                else{
+                    showNotSentPopup = true
+                }
+            }
         }
         
         func export(_ track: Track){

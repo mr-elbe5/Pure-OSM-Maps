@@ -133,7 +133,8 @@ extension PhoneConnector: WCSessionDelegate {
     /// - `connection`: replies `connected: true`.
     /// - `tileUpload`: saves the tile image into the cache of the current
     ///   base map, replacing an existing file.
-    /// - `trackUpload`: not handled yet.
+    /// - `trackUpload`: sets the track as ``PreparedRoute``, drawn below the
+    ///   recorded track.
     /// - `tileSourcesUpload`: replaces both source lists, switches to the
     ///   default base map if the current one is gone, and redraws the map.
     /// - `prepareTileUpload`: selects the given base map, marks which tiles
@@ -174,17 +175,16 @@ extension PhoneConnector: WCSessionDelegate {
                     replyHandler(["success": false])
                 }
             case "trackUpload":
-                //todo
-                return
-                /*
                 if let json = message["json"] as? String, let track:Track = Track.fromJSON(encoded: json){
-                    //todo TrackStatus.shared.setTrack(track)
+                    // the route is observed by the map, so change it on the main queue
+                    DispatchQueue.main.async {
+                        PreparedRoute.shared.setTrack(track)
+                    }
                     replyHandler(["success": true])
                 }
                 else{
                     replyHandler(["success": false])
                 }
-                */
             case "tileSourcesUpload":
                 if let mapJson = message["mapJson"] as? String, let mapSources:MapSources = MapSources.fromJSON(encoded: mapJson){
                     // Keep the Watch's own base map selection if it is still available

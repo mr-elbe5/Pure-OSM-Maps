@@ -20,24 +20,28 @@ import SwiftUI
 struct WatchMainView: View {
     
     @State var trackStatus = TrackRecorder.shared
-    @State var visibleTrack = VisibleTrack.shared
+    @State var preparedRoute = PreparedRoute.shared
     @State var healthStatus = WatchHealthStatus.shared
     @State var settings = Settings.shared
     @State var mapStatus = MapStatus.shared
     
     var body: some View {
-        ZStack{
-            MapView()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .background(.secondary)
-                .clipped()
-                .focusable()
-            MapTopLayer()
-            if settings.showCurrentLocation{
-                LocationView()
-                    .offset(mapStatus.currentLocationOffset)
+        // The map layers are an overlay of a clear, screen-filling view, so the
+        // fixed-size tiles (larger than the screen) don't affect the layout size
+        Color.clear
+            .overlay{
+                ZStack{
+                    MapView()
+                        .background(.secondary)
+                        .focusable()
+                    MapTopLayer()
+                    if settings.showCurrentLocation{
+                        LocationView()
+                            .offset(mapStatus.currentLocationOffset)
+                    }
+                }
             }
-        }
+            .clipped()
         // 50x10 indicator, 40pt from the left and 15pt from the top
         .overlay(alignment: .topLeading){
             AccuracyView()
@@ -100,7 +104,6 @@ struct WatchMainView: View {
                 .roundButton()
                 Spacer()
             }
-            .offset(x: -25, y: 0)
             .padding(5)
         }
         .overlay(alignment: .leading){
@@ -118,10 +121,11 @@ struct WatchMainView: View {
                 }
                 .roundButton()
             }
-            .offset(x: 25, y: 0)
             .padding(5)
         }
-        .fixedSize()
+        // Fills the whole screen, independent of whether tiles are loaded
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .ignoresSafeArea()
         // Reports the size outside of the body evaluation, initially and on every change
         .onGeometryChange(for: CGSize.self, of: { $0.size }) { size in
             mapStatus.updateViewSize(size)

@@ -6,16 +6,16 @@
 
 import SwiftUI
 
-/// The top layer of the map: draws the visible and the recorded track and
-/// handles drag and pinch gestures.
+/// The top layer of the map: draws the prepared route and the recorded track
+/// and handles drag and pinch gestures.
 ///
 /// The view is placed over the tile layers in `MainView` (iOS) and
 /// `WatchMainView` (watchOS).
 ///
-/// - The trackpoints of ``VisibleTrack`` are converted to scaled world
-///   coordinates and drawn as a yellow line relative to the map center.
-/// - The trackpoints of ``TrackRecorder`` are drawn the same way as an
-///   orange line on top.
+/// - The trackpoints of ``PreparedRoute`` are converted to scaled world
+///   coordinates and drawn as an orange line relative to the map center.
+/// - The trackpoints of ``TrackRecorder`` are drawn the same way as a
+///   yellow line on top.
 /// - Both lines are scaled around the view center by
 ///   ``MapStatus/magnification`` to match the tiles.
 /// - Dragging moves the map with ``MapStatus/moveBy(offset:)`` and turns off
@@ -25,7 +25,7 @@ import SwiftUI
 struct MapTopLayer: View{
 
     @State var mapStatus = MapStatus.shared
-    @State var visibleTrack = VisibleTrack.shared
+    @State var preparedRoute = PreparedRoute.shared
     @State var trackRecorder = TrackRecorder.shared
 
     /// The drag translation at the last change, used to compute the
@@ -51,13 +51,13 @@ struct MapTopLayer: View{
     /// The track canvas with the drag gesture.
     private var trackLayer: some View{
         Canvas { context, size in
-            if !visibleTrack.trackpoints.isEmpty{
-                let path = trackPath(visibleTrack.trackpoints, size: size)
-                context.stroke(path, with: .color(.yellow), lineWidth: 3)
+            if preparedRoute.isVisible, !preparedRoute.trackpoints.isEmpty{
+                let path = trackPath(preparedRoute.trackpoints, size: size)
+                context.stroke(path, with: .color(.orange), lineWidth: 3)
             }
             if !trackRecorder.trackpoints.isEmpty{
                 let path = trackPath(trackRecorder.trackpoints, size: size)
-                context.stroke(path, with: .color(.orange), lineWidth: 3)
+                context.stroke(path, with: .color(.yellow), lineWidth: 3)
             }
         }
         .gesture(DragGesture()

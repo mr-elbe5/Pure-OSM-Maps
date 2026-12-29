@@ -154,15 +154,15 @@ struct EditTrackView: View {
     /// and renders a new preview.
     private func cut(before: Bool) {
         guard let idx = markedIndex else { return }
-        // the map shows a copy of the points, so check whether it shows this track
-        let visibleTrack = VisibleTrack.shared
-        let isVisible = !track.trackpoints.isEmpty
-            && visibleTrack.trackpoints.count == track.trackpoints.count
-            && visibleTrack.trackpoints.first === track.trackpoints.first
+        // the route holds a copy of the points, so check whether it was set from this track
+        let preparedRoute = PreparedRoute.shared
+        let isPreparedRoute = !track.trackpoints.isEmpty
+            && preparedRoute.trackpoints.count == track.trackpoints.count
+            && preparedRoute.trackpoints.first === track.trackpoints.first
         guard track.cutTrackpoints(at: idx, before: before) else { return }
         markedIndex = nil
-        if isVisible {
-            visibleTrack.setTrack(track)
+        if isPreparedRoute {
+            preparedRoute.setTrack(track)
         }
         TrackList.shared.save()
         isUpdatingPreview = true

@@ -267,6 +267,57 @@
         }
       }
     },
+    "cutAfter" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danach abschneiden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut after"
+          }
+        }
+      }
+    },
+    "cutBefore" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Davor abschneiden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cut before"
+          }
+        }
+      }
+    },
+    "cutTrackpointsConfirm" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernte Trackpunkte können nicht wiederhergestellt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removed trackpoints cannot be restored."
+          }
+        }
+      }
+    },
     "data" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -331,74 +382,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dismiss Track"
-          }
-        }
-      }
-    },
-    "cutAfter" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Danach abschneiden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cut after"
-          }
-        }
-      }
-    },
-    "cutBefore" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Davor abschneiden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cut before"
-          }
-        }
-      }
-    },
-    "cutTrackpointsConfirm" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entfernte Trackpunkte können nicht wiederhergestellt werden."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Removed trackpoints cannot be restored."
-          }
-        }
-      }
-    },
-    "tapToMarkTrackpoint" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tippen Sie auf die Tour, um einen Punkt zu markieren."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tap the track to mark a point."
           }
         }
       }
@@ -992,6 +975,23 @@
         }
       }
     },
+    "preloadNotAllowed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kachelserver von OpenStreetMap erlauben kein Vorladen. Bitte wählen Sie eine andere Kartenquelle."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The OpenStreetMap tile servers do not allow preloading. Please choose another map source."
+          }
+        }
+      }
+    },
     "preloadTiles" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1039,6 +1039,42 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Record Track"
+          }
+        }
+      }
+    },
+    "routeNotSentToWatch" : {
+      "comment" : "Alert title when uploading a track to the Apple Watch failed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route konnte nicht an die Apple Watch gesendet werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route could not be sent to Watch"
+          }
+        }
+      }
+    },
+    "routeSentToWatch" : {
+      "comment" : "Alert title after a track was uploaded to the Apple Watch as prepared route",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route wurde an die Apple Watch gesendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route sent to Watch"
           }
         }
       }
@@ -1162,6 +1198,57 @@
         }
       }
     },
+    "sourceNameMissing" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bitte geben Sie einen Namen ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Please enter a name."
+          }
+        }
+      }
+    },
+    "sourceNotAdded" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quelle nicht hinzugefügt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source not added"
+          }
+        }
+      }
+    },
+    "sourceUrlInvalid" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Server hat für diese URL keine Kachel geliefert. Bitte prüfen Sie die URL."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The server did not deliver a tile for this URL. Please check the URL."
+          }
+        }
+      }
+    },
     "south" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1277,6 +1364,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Success"
+          }
+        }
+      }
+    },
+    "tapToMarkTrackpoint" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippen Sie auf die Tour, um einen Punkt zu markieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap the track to mark a point."
           }
         }
       }
@@ -1552,75 +1656,7 @@
           }
         }
       }
-    },
-    "sourceNotAdded" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quelle nicht hinzugefügt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Source not added"
-          }
-        }
-      }
-    },
-    "sourceNameMissing" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bitte geben Sie einen Namen ein."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Please enter a name."
-          }
-        }
-      }
-    },
-    "sourceUrlInvalid" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Server hat für diese URL keine Kachel geliefert. Bitte prüfen Sie die URL."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The server did not deliver a tile for this URL. Please check the URL."
-          }
-        }
-      }
-    },
-    "preloadNotAllowed" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Kachelserver von OpenStreetMap erlauben kein Vorladen. Bitte wählen Sie eine andere Kartenquelle."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The OpenStreetMap tile servers do not allow preloading. Please choose another map source."
-          }
-        }
-      }
     }
   },
-  "version" : "1.1"
+  "version" : "1.3"
 }

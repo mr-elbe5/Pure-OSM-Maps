@@ -85,7 +85,6 @@ struct StatusView: View{
                                 }
                                 Button("dismissTrack", role: .destructive) {
                                     trackRecorder.reset()
-                                    VisibleTrack.shared.reset()
                                 }
                                 Button("back", role: .cancel) {
                                 }

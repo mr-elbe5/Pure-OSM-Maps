@@ -26,7 +26,7 @@ import CoreLocation
 ///
 /// The observed values (``durationString``, ``coveredDistance``, …) change
 /// with each added trackpoint, for display in the UI. ``MapTopLayer`` draws
-/// the recorded ``trackpoints`` as an orange line.
+/// the recorded ``trackpoints`` as a yellow line above the ``PreparedRoute``.
 @Observable class TrackRecorder: NSObject{
 
     /// The app-wide recording state.
@@ -74,12 +74,9 @@ import CoreLocation
     
     /// Starts recording and turns on following the current location.
     ///
-    /// When a new track begins (no trackpoints yet), the track shown on the
-    /// map is removed, so the new track is not drawn as a continuation of it.
+    /// A ``PreparedRoute`` stays visible, so the recorded track can be
+    /// followed along it.
     func startRecording(){
-        if trackpoints.isEmpty{
-            VisibleTrack.shared.reset()
-        }
         recording = true
         Settings.shared.followLocation = true
     }
@@ -108,11 +105,9 @@ import CoreLocation
     }
     
     /// Handles a new location while recording: adds it as a trackpoint if it
-    /// passes the filters, and shows it on the map through ``VisibleTrack``.
+    /// passes the filters. ``MapTopLayer`` draws the ``trackpoints`` directly.
     func locationChanged(to location: CLLocation){
-        if let trackpoint = addTrackpoint(from: location){
-            VisibleTrack.shared.addTrackpoint(trackpoint)
-        }
+        _ = addTrackpoint(from: location)
     }
     
     /// Adds a location as trackpoint if it passes the filters.

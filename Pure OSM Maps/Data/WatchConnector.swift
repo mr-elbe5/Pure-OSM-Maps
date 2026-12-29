@@ -18,7 +18,7 @@ import WatchConnectivity
 /// |---|---|---|---|
 /// | `connection` | either | – | `connected: Bool` |
 /// | `saveTrack` | Watch → phone | `json`: `Track` as JSON | `success: Bool` |
-/// | `trackUpload` | phone → Watch | `json`: `Track` as JSON | `success: Bool` |
+/// | `trackUpload` | phone → Watch | `json`: `Track` as JSON, set as `PreparedRoute` | `success: Bool` |
 /// | `tileSourcesUpload` | phone → Watch | `tileJson`, `overlayJson`: source lists as JSON | `success: Bool` |
 /// | `prepareTileUpload` | phone → Watch | `tileSource`: name, `data`: `TileDataBlock` as JSON | `success: Bool`, `data`: the block with `present` flags set |
 /// | `tileUpload` | phone → Watch | `zoom`, `x`, `y`: Int, `data`: PNG | `success: Bool` |
@@ -56,13 +56,12 @@ class WatchConnector: NSObject {
         session.isWatchAppInstalled && session.isPaired && session.activationState == .activated
     }
 
-    /// Sends a track to the Watch (`trackUpload`).
-    ///
-    /// - Note: If sending fails, the error is only logged and `completion`
-    ///   is not called.
+    /// Sends a track to the Watch (`trackUpload`), where it becomes the
+    /// ``PreparedRoute``.
     ///
     /// - Parameter completion: Called on the main queue with the Watch's
-    ///   reply, or with `false` right away if no Watch is connected.
+    ///   reply, with `false` if sending failed, or with `false` right away
+    ///   if no Watch is connected.
     func sendTrack(_ track: Track, completion: @escaping (Bool) -> Void) {
         print("sending track")
         if !isWatchConnected {
@@ -85,6 +84,9 @@ class WatchConnector: NSObject {
             }
         }) { error in
             print("error sending route: \(error)")
+            DispatchQueue.main.async {
+                completion(false)
+            }
         }
     }
     
