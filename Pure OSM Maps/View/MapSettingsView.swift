@@ -8,8 +8,7 @@ import SwiftUI
 
 /// Settings for the map: base map, overlays, preloading and clearing the tile cache.
 ///
-/// On iOS the preload controls are embedded; on watchOS they open as a
-/// separate screen.
+/// On iOS the preload controls are embedded
 ///
 /// Each overlay of ``MapSources`` has its own toggle.
 struct MapSettingsView: View {
@@ -47,22 +46,10 @@ struct MapSettingsView: View {
                         set: { mapSources.activateOverlay(overlay, active: $0) }))
                         .defaultToggleStyle()
                 }
-#if !os(watchOS)
                 Spacer(minLength: 20)
-                NavigationLink(value: NavigationDestination.editMapSources) {
-                    Text("editMapSources".localize())
-                }
-#endif
-                Spacer(minLength: 20)
-#if os(watchOS)
-                NavigationLink(value: NavigationDestination.preload) {
-                    Text("preloadTiles".localize())
-                }
-#else
                 Text("preloadTiles".localize()).font(Font.headline)
                 Spacer(minLength: 20)
                 PreloadView()
-                #endif
                 Spacer(minLength: 20)
                 Button("clearMapTiles".localize(), action: {
                     TileProvider.shared.resetTileDirectories()

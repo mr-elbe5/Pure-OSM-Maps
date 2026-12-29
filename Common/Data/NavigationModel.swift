@@ -21,6 +21,7 @@ enum NavigationDestination: Hashable {
 #if os(watchOS)
     /// Track recording controls (Watch).
     case trackStatus
+    case routeStatus
 #else
     /// Saved tracks.
     case trackList
@@ -40,6 +41,7 @@ enum NavigationDestination: Hashable {
         case .preload: PreloadView()
 #if os(watchOS)
         case .trackStatus: TrackStatusView()
+        case .routeStatus: RouteStatusView()
 #else
         case .trackList: TrackListView()
         case .editTrack(let track): EditTrackView(track: track)

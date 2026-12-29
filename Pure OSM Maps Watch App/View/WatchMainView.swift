@@ -89,16 +89,11 @@ struct WatchMainView: View {
                 }
                 .roundButton()
                 Spacer()
-                if !settings.followLocation{
-                    Button(action: {
-                        Settings.shared.followLocation = true
-                        MapStatus.shared.moveToCoordinate(LocationStatus.shared.location.coordinate)
-                    }) {
-                        Image(systemName: "record.circle")
-                    }
-                    .roundButton()
-                    Spacer()
+                NavigationLink(value: NavigationDestination.routeStatus) {
+                    Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
                 }
+                .roundButton()
+                Spacer()
                 NavigationLink(value: NavigationDestination.trackStatus) {
                     Image(systemName: trackStatus.recording ? "figure.walk" : "figure.stand")
                 }
@@ -121,12 +116,12 @@ struct WatchMainView: View {
                     Image(systemName: "minus.circle")
                 }
                 .roundButton()
-                // shows or hides the prepared route
-                if !preparedRoute.isEmpty{
+                if !settings.followLocation{
                     Button(action: {
-                        preparedRoute.isVisible.toggle()
+                        Settings.shared.followLocation = true
+                        MapStatus.shared.moveToCoordinate(LocationStatus.shared.location.coordinate)
                     }) {
-                        Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
+                        Image(systemName: "record.circle")
                     }
                     .roundButton()
                 }

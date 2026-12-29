@@ -82,8 +82,6 @@ struct TrackStatusView: View {
                         }
                     }
                 }
-    
-                
         }
         
         

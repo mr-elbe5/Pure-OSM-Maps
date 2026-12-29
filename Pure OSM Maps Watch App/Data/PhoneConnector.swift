@@ -26,8 +26,6 @@ import WatchConnectivity
     enum RequestState: String {
         case notRequested
         case succeeded
-        /// The phone answered, but had nothing to send (no prepared route).
-        case empty
         case failed
     }
 
@@ -145,9 +143,6 @@ import WatchConnectivity
                         PreparedRoute.shared.moveMapToRoute()
                         self.preparedRouteState = .succeeded
                     }
-                    else if response["success"] as? Bool == false{
-                        self.preparedRouteState = .empty
-                    }
                     else{
                         self.preparedRouteState = .failed
                     }
@@ -160,13 +155,6 @@ import WatchConnectivity
                 }
             }
         )
-    }
-    
-    /// Removes the prepared route from the Watch and saves the empty route.
-    func removePreparedRoute() {
-        PreparedRoute.shared.reset()
-        PreparedRoute.shared.save()
-        preparedRouteState = .notRequested
     }
     
     /// Sends a recorded track to the phone (`saveTrack`), which adds it to

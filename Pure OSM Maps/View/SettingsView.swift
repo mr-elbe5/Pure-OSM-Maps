@@ -1,0 +1,94 @@
+/*
+ Pure OSM Maps
+ Display and use of OSM maps
+ Copyright: Michael Rönnau mr@elbe5.de
+ */
+
+import SwiftUI
+
+/// General settings: location display, following, track recording filters,
+/// and loading the map sources and the prepared route from the phone.
+///
+/// Each change is saved right away.
+struct SettingsView: View {
+    
+    @State var settings = Settings.shared
+    
+    var body: some View {
+        ScrollView {
+            VStack(alignment: Statics.scrollAlignment) {
+                Text("settings".localize()).font(Font.headline)
+                Spacer(minLength: 20)
+                Toggle(isOn: $settings.showCurrentLocation) {
+                    Text("showCurrentLocation".localize())
+                    }
+                .defaultToggleStyle()
+                .onChange(of: settings.showCurrentLocation) { oldValue, newValue in
+                    Settings.shared.save()
+                }
+                Spacer()
+                Toggle(isOn: $settings.showDirection) {
+                    Text("showDirection".localize())
+                    }
+                .defaultToggleStyle()
+                .onChange(of: settings.showDirection) { oldValue, newValue in
+                    Settings.shared.save()
+                    LocationService.shared.updateShowDirection()
+                }
+                Spacer()
+                Toggle(isOn: $settings.followLocation) {
+                    Text("followLocation".localize())
+                    }
+                .defaultToggleStyle()
+                .onChange(of: settings.followLocation) { oldValue, newValue in
+                    settings.save()
+                }
+                Toggle(isOn: $settings.countTrackpoints) {
+                    Text("countTrackpoints".localize())
+                    }
+                .defaultToggleStyle()
+                .onChange(of: settings.countTrackpoints) { oldValue, newValue in
+                    Settings.shared.save()
+                }
+                Spacer(minLength: 20)
+                Text("trackpointInterval".localizeWithColon())
+                Picker("", selection: $settings.trackpointInterval) {
+                    ForEach(TrackpointInterval.allCases) { option in
+                        Text("\(option.rawValue)s")
+                    }
+                }
+                .defaultPickerStyle()
+                .onChange(of: settings.trackpointInterval) { oldValue, newValue in
+                    Settings.shared.save()
+                }
+                Text("trackpointIntervalHint".localize())
+                    .hint()
+                Spacer(minLength: 10)
+                Text("distanceFilter".localizeWithColon())
+                Picker("", selection: $settings.distanceFilter) {
+                    ForEach(LocationDistance.allCases) { option in
+                        if option == .gps{
+                            Text("gpsAccuracy".localize())
+                        }
+                        else{
+                            Text("\(option.rawValue)m")
+                        }
+                    }
+                }
+                .defaultPickerStyle()
+                .onChange(of: settings.distanceFilter) { oldValue, newValue in
+                    LocationService.shared.updateDistanceFilter()
+                    Settings.shared.save()
+                }
+                Text("distanceFilterHint".localize())
+                    .hint()
+            }
+        }
+        .padding(Statics.defaultPadding)
+        .navigationTitle("settings".localize())
+    }
+}
+
+#Preview {
+    SettingsView()
+}
