@@ -11,7 +11,8 @@ import SwiftUI
 /// re-centering, track recording and zoom.
 ///
 /// The map is in a `ZStack`; the indicators and buttons are overlays: heart
-/// rate at the top, altitude at the bottom, zoom buttons on the left, and
+/// rate at the top, altitude at the bottom, zoom buttons (and, if there is a
+/// prepared route, a button to show or hide it) on the left, and
 /// the navigation buttons on the right. The re-center button appears only
 /// while the map does not follow the location; it turns following back on
 /// and moves the map to the current location.
@@ -120,6 +121,15 @@ struct WatchMainView: View {
                     Image(systemName: "minus.circle")
                 }
                 .roundButton()
+                // shows or hides the prepared route
+                if !preparedRoute.isEmpty{
+                    Button(action: {
+                        preparedRoute.isVisible.toggle()
+                    }) {
+                        Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
+                    }
+                    .roundButton()
+                }
             }
             .padding(5)
         }

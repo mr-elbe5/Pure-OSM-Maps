@@ -18,17 +18,19 @@ import WatchConnectivity
 /// |---|---|---|---|
 /// | `connection` | either | – | `connected: Bool` |
 /// | `saveTrack` | Watch → phone | `json`: `Track` as JSON | `success: Bool` |
-/// | `trackUpload` | phone → Watch | `json`: `Track` as JSON, set as `PreparedRoute` | `success: Bool` |
-/// | `tileSourcesUpload` | phone → Watch | `tileJson`, `overlayJson`: source lists as JSON | `success: Bool` |
+/// | `requestTileSources` | Watch → phone | – | `success: Bool`, `mapJson`: `MapSources` as JSON |
+/// | `requestPreparedRoute` | Watch → phone | – | `success: Bool`, `json`: `PreparedRoute` as JSON; `success: false` and no `json` if the phone has no route |
 /// | `prepareTileUpload` | phone → Watch | `tileSource`: name, `data`: `TileDataBlock` as JSON | `success: Bool`, `data`: the block with `present` flags set |
 /// | `tileUpload` | phone → Watch | `zoom`, `x`, `y`: Int, `data`: PNG | `success: Bool` |
 /// | `preparePreload` | Watch → phone | – | – |
 ///
 /// JSON dates use ISO 8601.
 ///
-/// `sendMessage` works only while the other app is reachable (running in the
-/// foreground, or, for the phone app, able to be woken up). Delegate methods
-/// are called on a background queue.
+/// `sendMessage` works only while the other app is reachable. A message from
+/// the Watch can wake the phone app in the background, but not the other way
+/// round, so data the Watch needs (tile sources, prepared route) is requested
+/// by the Watch and returned in the reply. Delegate methods are called on a
+/// background queue.
 class WatchConnector: NSObject {
 
     /// The app-wide connector.
@@ -43,7 +45,8 @@ class WatchConnector: NSObject {
         session.delegate = self
     }
 
-    /// Activates the session. Called when the app's UI appears.
+    /// Activates the session. Called at app start, so requests from the
+    /// Watch are also handled when the app is woken in the background.
     func start(){
         session.activate()
     }
@@ -56,73 +59,6 @@ class WatchConnector: NSObject {
         session.isWatchAppInstalled && session.isPaired && session.activationState == .activated
     }
 
-    /// Sends a track to the Watch (`trackUpload`), where it becomes the
-    /// ``PreparedRoute``.
-    ///
-    /// - Parameter completion: Called on the main queue with the Watch's
-    ///   reply, with `false` if sending failed, or with `false` right away
-    ///   if no Watch is connected.
-    func sendTrack(_ track: Track, completion: @escaping (Bool) -> Void) {
-        print("sending track")
-        if !isWatchConnected {
-            print("not connected to phone")
-            completion(false)
-            return
-        }
-        let json = track.toJSON()
-        session.sendMessage([
-            "request": "trackUpload",
-            "json": json as Any
-        ], replyHandler: {response in
-            DispatchQueue.main.async {
-                if let success = response["success"] as? Bool {
-                    completion(success)
-                }
-                else{
-                    completion(false)
-                }
-            }
-        }) { error in
-            print("error sending route: \(error)")
-            DispatchQueue.main.async {
-                completion(false)
-            }
-        }
-    }
-    
-    /// Sends the phone's base map and overlay source lists to the Watch
-    /// (`tileSourcesUpload`), which replaces its own lists.
-    ///
-    /// - Note: If sending fails, the error is only logged and `completion`
-    ///   is not called.
-    ///
-    /// - Parameter completion: Called on the main queue with the Watch's
-    ///   reply, or with `false` right away if no Watch is connected.
-    func sendTileSources(completion: @escaping (Bool) -> Void){
-        print("sending tile sources")
-        if !isWatchConnected {
-            print("not connected to phone")
-            completion(false)
-            return
-        }
-        let mapJson = MapSources.shared.toJSON()
-        session.sendMessage([
-            "request": "tileSourcesUpload",
-            "mapJson": mapJson as Any
-        ], replyHandler: {response in
-            DispatchQueue.main.async {
-                if let success = response["success"] as? Bool {
-                    completion(success)
-                }
-                else{
-                    completion(false)
-                }
-            }
-        }) { error in
-            print("error sending tileSources: \(error)")
-        }
-    }
-    
 }
 
 extension WatchConnector: WCSessionDelegate {
@@ -159,6 +95,9 @@ extension WatchConnector: WCSessionDelegate {
     /// - `saveTrack`: decodes the track, recomputes its values, names it by
     ///   its start date, adds it to ``TrackList`` and saves the list. Tracks
     ///   without points are rejected.
+    /// - `requestTileSources`: replies with ``MapSources`` as JSON.
+    /// - `requestPreparedRoute`: replies with the ``PreparedRoute`` as compact
+    ///   JSON, or `success: false` if there is no route.
     ///
     /// - Note: This runs on a background queue, so `TrackList.shared` (which
     ///   is observed by views) is changed off the main thread. Unknown
@@ -181,6 +120,23 @@ extension WatchConnector: WCSessionDelegate {
                 }
                 else{
                     replyHandler(["success": false as Any])
+                }
+            case "requestTileSources":
+                print("sending tile sources to watch")
+                // shared state is observed by views, so read it on the main queue
+                DispatchQueue.main.async {
+                    replyHandler(["success": true, "mapJson": MapSources.shared.toJSON()])
+                }
+            case "requestPreparedRoute":
+                print("sending prepared route to watch")
+                DispatchQueue.main.async {
+                    let route = PreparedRoute.shared
+                    if !route.isEmpty, let json = route.toTransferJSON(){
+                        replyHandler(["success": true, "json": json])
+                    }
+                    else{
+                        replyHandler(["success": false])
+                    }
                 }
             default:
                 break

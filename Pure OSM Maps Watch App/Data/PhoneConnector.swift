@@ -22,11 +22,24 @@ import WatchConnectivity
         case connectionFailed
     }
 
+    /// The result of the last data request from the phone.
+    enum RequestState: String {
+        case notRequested
+        case succeeded
+        /// The phone answered, but had nothing to send (no prepared route).
+        case empty
+        case failed
+    }
+
     /// The app-wide connector.
     static var shared = PhoneConnector()
 
     /// The result of the last connection test, shown in the settings.
     var connectionState: ConnectionState = .connectionNotTested
+    /// The result of the last ``requestTileSources()``, shown in the settings.
+    var tileSourcesState: RequestState = .notRequested
+    /// The result of the last ``requestPreparedRoute()``, shown in the settings.
+    var preparedRouteState: RequestState = .notRequested
 
     /// The session, or `nil` if WatchConnectivity is not supported.
     var session: WCSession?
@@ -46,10 +59,7 @@ import WatchConnectivity
     }
     
     /// Tests the connection to the phone (`connection`) and updates
-    /// ``connectionState``.
-    ///
-    /// - Note: On error, ``connectionState`` is set on a background queue,
-    ///   although it is observed by views. Without a session nothing happens.
+    /// ``connectionState``. Without a session nothing happens.
     func requestConnection() {
         //print("sending connection request")
         let request = ["request": "connection"]
@@ -64,9 +74,99 @@ import WatchConnectivity
             },
             errorHandler: { error in
                 print("Error sending message:", error)
-                self.connectionState = .connectionFailed
+                DispatchQueue.main.async {
+                    self.connectionState = .connectionFailed
+                }
             }
         )
+    }
+    
+    /// Requests the phone's tile sources (`requestTileSources`) and replaces
+    /// the Watch's lists with them. The Watch keeps its selected base map if
+    /// the phone also has it. Updates ``tileSourcesState``.
+    func requestTileSources() {
+        guard let session else {
+            tileSourcesState = .failed
+            return
+        }
+        session.sendMessage(
+            ["request": "requestTileSources"],
+            replyHandler: { response in
+                DispatchQueue.main.async {
+                    if response["success"] as? Bool == true,
+                       let mapJson = response["mapJson"] as? String,
+                       let mapSources: MapSources = MapSources.fromJSON(encoded: mapJson){
+                        // Keep the Watch's own base map selection if it is still available
+                        let selectedName = MapSources.shared.tileSource.name
+                        if let source = mapSources.tileSources.getByName(selectedName){
+                            mapSources.tileSource = source
+                        }
+                        // Update in place, so views holding the shared instance stay current
+                        MapSources.shared.update(from: mapSources)
+                        MapSources.shared.save()
+                        MapStatus.shared.updateTiles()
+                        self.tileSourcesState = .succeeded
+                    }
+                    else{
+                        self.tileSourcesState = .failed
+                    }
+                }
+            },
+            errorHandler: { error in
+                print("Error requesting tile sources:", error)
+                DispatchQueue.main.async {
+                    self.tileSourcesState = .failed
+                }
+            }
+        )
+    }
+    
+    /// Requests the phone's prepared route (`requestPreparedRoute`), uses it
+    /// as the Watch's ``PreparedRoute``, saves it, and moves and zooms the map
+    /// to it (turning off following the location). If the phone has no
+    /// route, the Watch's route is kept. Updates ``preparedRouteState``.
+    func requestPreparedRoute() {
+        guard let session else {
+            preparedRouteState = .failed
+            return
+        }
+        session.sendMessage(
+            ["request": "requestPreparedRoute"],
+            replyHandler: { response in
+                DispatchQueue.main.async {
+                    if response["success"] as? Bool == true,
+                       let json = response["json"] as? String,
+                       let route: PreparedRoute = PreparedRoute.fromJSON(encoded: json),
+                       !route.isEmpty{
+                        PreparedRoute.shared.update(from: route)
+                        PreparedRoute.shared.save()
+                        // stop following, or the next location update moves the map back
+                        Settings.shared.followLocation = false
+                        PreparedRoute.shared.moveMapToRoute()
+                        self.preparedRouteState = .succeeded
+                    }
+                    else if response["success"] as? Bool == false{
+                        self.preparedRouteState = .empty
+                    }
+                    else{
+                        self.preparedRouteState = .failed
+                    }
+                }
+            },
+            errorHandler: { error in
+                print("Error requesting prepared route:", error)
+                DispatchQueue.main.async {
+                    self.preparedRouteState = .failed
+                }
+            }
+        )
+    }
+    
+    /// Removes the prepared route from the Watch and saves the empty route.
+    func removePreparedRoute() {
+        PreparedRoute.shared.reset()
+        PreparedRoute.shared.save()
+        preparedRouteState = .notRequested
     }
     
     /// Sends a recorded track to the phone (`saveTrack`), which adds it to
@@ -133,17 +233,16 @@ extension PhoneConnector: WCSessionDelegate {
     /// - `connection`: replies `connected: true`.
     /// - `tileUpload`: saves the tile image into the cache of the current
     ///   base map, replacing an existing file.
-    /// - `trackUpload`: sets the track as ``PreparedRoute``, drawn below the
-    ///   recorded track.
-    /// - `tileSourcesUpload`: replaces both source lists, switches to the
-    ///   default base map if the current one is gone, and redraws the map.
     /// - `prepareTileUpload`: selects the given base map, marks which tiles
     ///   of the block are already cached, and returns the block so the phone
     ///   can send only the missing tiles.
     ///
-    /// - Note: This runs on a background queue, so `Settings`, `MapStatus`
-    ///   and the source lists are changed off the main thread. The new source
-    ///   lists are not saved here. Unknown requests get no reply, so the
+    /// Tile sources and the prepared route are not pushed by the phone, but
+    /// requested by the Watch (``requestTileSources()``,
+    /// ``requestPreparedRoute()``).
+    ///
+    /// - Note: This runs on a background queue, so the selected base map is
+    ///   changed off the main thread. Unknown requests get no reply, so the
     ///   sender only gets an error after a timeout.
     func session(_: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
         //print("didReceiveMessage: \(message["request"] as? String ?? "")")
@@ -170,33 +269,6 @@ extension PhoneConnector: WCSessionDelegate {
                         print("could not save file \(tile.fileUrl.lastPathComponent)")
                         replyHandler(["success": false])
                     }
-                }
-                else{
-                    replyHandler(["success": false])
-                }
-            case "trackUpload":
-                if let json = message["json"] as? String, let track:Track = Track.fromJSON(encoded: json){
-                    // the route is observed by the map, so change it on the main queue
-                    DispatchQueue.main.async {
-                        PreparedRoute.shared.setTrack(track)
-                    }
-                    replyHandler(["success": true])
-                }
-                else{
-                    replyHandler(["success": false])
-                }
-            case "tileSourcesUpload":
-                if let mapJson = message["mapJson"] as? String, let mapSources:MapSources = MapSources.fromJSON(encoded: mapJson){
-                    // Keep the Watch's own base map selection if it is still available
-                    let selectedName = MapSources.shared.tileSource.name
-                    if let source = mapSources.tileSources.getByName(selectedName){
-                        mapSources.tileSource = source
-                    }
-                    // Update in place, so views holding the shared instance stay current
-                    MapSources.shared.update(from: mapSources)
-                    MapSources.shared.save()
-                    MapStatus.shared.updateTiles()
-                    replyHandler(["success": true])
                 }
                 else{
                     replyHandler(["success": false])

@@ -7,7 +7,8 @@
 import SwiftUI
 
 /// General settings: location display, following, track recording filters,
-/// and on watchOS background following, heart rate and a phone connection test.
+/// and on watchOS background following, heart rate, a phone connection test,
+/// and loading the map sources and the prepared route from the phone.
 ///
 /// Each change is saved right away.
 struct SettingsView: View {
@@ -15,6 +16,7 @@ struct SettingsView: View {
     @State var settings = Settings.shared
     #if os(watchOS)
     @State var phoneConnector = PhoneConnector.shared
+    @State var preparedRoute = PreparedRoute.shared
     var watchOnly = true
     var mobileOnly = false
     #endif
@@ -126,12 +128,58 @@ struct SettingsView: View {
                             .foregroundColor(.yellow)
                     }
                 }
+                Spacer(minLength: 10)
+                HStack{
+                    Button("loadMapSources".localize()) {
+                        phoneConnector.requestTileSources()
+                    }
+                    .foregroundColor(.blue)
+                    Spacer()
+                    requestStateImage(phoneConnector.tileSourcesState)
+                }
+                Spacer(minLength: 10)
+                HStack{
+                    Button("loadPreparedRoute".localize()) {
+                        phoneConnector.requestPreparedRoute()
+                    }
+                    .foregroundColor(.blue)
+                    Spacer()
+                    requestStateImage(phoneConnector.preparedRouteState)
+                }
+                if !preparedRoute.isEmpty{
+                    Spacer(minLength: 10)
+                    Button("removePreparedRoute".localize(), role: .destructive) {
+                        phoneConnector.removePreparedRoute()
+                    }
+                }
 #endif
             }
         }
         .padding(Statics.defaultPadding)
         .navigationTitle("settings".localize())
     }
+    
+#if os(watchOS)
+    /// The status icon of a request to the phone. `empty` (the phone had no
+    /// prepared route) is shown as a gray dash.
+    @ViewBuilder
+    private func requestStateImage(_ state: PhoneConnector.RequestState) -> some View{
+        switch state{
+        case .succeeded:
+            Image(systemName: "checkmark")
+                .foregroundColor(.green)
+        case .empty:
+            Image(systemName: "minus")
+                .foregroundColor(.gray)
+        case .failed:
+            Image(systemName: "xmark.circle")
+                .foregroundColor(.red)
+        case .notRequested:
+            Image(systemName: "questionmark")
+                .foregroundColor(.yellow)
+        }
+    }
+#endif
 }
 
 #Preview {

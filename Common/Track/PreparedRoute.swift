@@ -23,10 +23,12 @@ import CoreLocation
     /// The app-wide prepared route.
     static var shared = PreparedRoute()
     
-    /// Replaces ``shared`` with the saved routeif any. Called at app start.
+    /// Replaces ``shared`` with the saved route if any, and shows it if it
+    /// has points. Called at app start.
     static func load(){
         if let data: PreparedRoute = StatusManager.shared.getCodable(key: storeKey){
             print("got prepared route")
+            data.isVisible = !data.isEmpty
             shared = data
         }
     }
@@ -92,11 +94,43 @@ import CoreLocation
         centerCoordinate = nil
     }
 
-    /// Uses the points of a track as route, replacing the current one.
+    /// Uses the points of a track as route, replacing the current one, and
+    /// shows it.
     func setTrack(_ track: Track){
         reset()
         trackpoints.append(contentsOf: track.trackpoints)
         updateCoordinateRegion()
+        isVisible = true
     }
-    
+
+    /// Takes over the points of another route, e.g. one received from the
+    /// phone, and shows it. ``shared`` is updated in place, so views holding
+    /// it stay current.
+    func update(from other: PreparedRoute){
+        trackpoints = other.trackpoints
+        updateCoordinateRegion()
+        isVisible = true
+    }
+
+    /// Centers the map on the route and zooms so that it fits the view.
+    /// Does nothing if the route has no points.
+    func moveMapToRoute(){
+        if let coordinate = centerCoordinate, let rect = coordinateRegion?.worldRect{
+            MapStatus.shared.moveToCoordinateAtZoom(coordinate, zoom: World.getZoomToFit(worldRect: rect, scaledSize: MapStatus.shared.getViewSize()))
+        }
+    }
+
+    /// The route as compact JSON for sending to the Watch. Timestamps are
+    /// left out, as a route doesn't need them, to keep the message small.
+    func toTransferJSON() -> String?{
+        let route = PreparedRoute()
+        route.trackpoints = trackpoints.map {
+            Trackpoint(coordinate: $0.coordinate, altitude: $0.altitude)
+        }
+        guard let data = try? JSONEncoder().encode(route) else {
+            return nil
+        }
+        return String(data: data, encoding: .utf8)
+    }
+
 }

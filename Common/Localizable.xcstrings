@@ -658,6 +658,42 @@
         }
       }
     },
+    "loadMapSources" : {
+      "comment" : "Watch settings button: requests the map source list from the iPhone",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Kartenquellen laden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load Map Sources"
+          }
+        }
+      }
+    },
+    "loadPreparedRoute" : {
+      "comment" : "Watch settings button: requests the route prepared on the iPhone and shows it on the Watch map",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route laden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load Route"
+          }
+        }
+      }
+    },
     "map" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1043,38 +1079,20 @@
         }
       }
     },
-    "routeNotSentToWatch" : {
-      "comment" : "Alert title when uploading a track to the Apple Watch failed",
+    "removePreparedRoute" : {
+      "comment" : "Watch settings button: removes the prepared route from the Watch map",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "machine_translated",
-            "value" : "Route konnte nicht an die Apple Watch gesendet werden"
+            "value" : "Route entfernen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Route could not be sent to Watch"
-          }
-        }
-      }
-    },
-    "routeSentToWatch" : {
-      "comment" : "Alert title after a track was uploaded to the Apple Watch as prepared route",
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Route wurde an die Apple Watch gesendet"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Route sent to Watch"
+            "value" : "Remove Route"
           }
         }
       }

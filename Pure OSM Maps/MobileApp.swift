@@ -20,6 +20,9 @@ class MobileApp: NSObject, UIApplicationDelegate {
         MapStatus.load()
         TrackList.load()
         SearchStatus.load()
+        // activate early, so requests from the Watch are also handled when
+        // the app is woken in the background
+        WatchConnector.shared.start()
     }
     
     /// Deletes temporary files, e.g. exported GPX files.
@@ -38,7 +41,8 @@ class MobileApp: NSObject, UIApplicationDelegate {
 /// The iOS app: a navigation stack with the map (`MainView`) as root.
 ///
 /// ## Lifecycle
-/// - **UI appears:** starts location updates and the Watch connection.
+/// - **UI appears:** starts location updates. (The Watch connection is
+///   started in `MobileApp`.)
 /// - **Background:** saves all state (tile sources, settings, map status,
 ///   tracks, search status). Location updates stop, unless a track is being recorded; then
 ///   *Always* location access is requested if not granted yet.
@@ -61,7 +65,6 @@ struct Mobile_App: App {
             .onAppear(){
                 LocationService.shared.start()
                 LocationService.shared.delegate = LocationStatus.shared
-                WatchConnector.shared.start()
             }
         }
         .onChange(of: scenePhase) { _, phase in
