@@ -49,7 +49,7 @@ struct MainView: View {
                 }) {
                     Image(systemName: "circle.dotted.circle")
                 }
-                .roundButton()
+                .iconButton()
                 // Only one lookup at a time (Nominatim allows 1 request per second)
                 .disabled(isLoadingCenterInfo)
                 .alert("mapCenter", isPresented: $showCenterInfo){

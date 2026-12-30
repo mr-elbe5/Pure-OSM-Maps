@@ -20,28 +20,28 @@ struct RightMenuView: View {
             }) {
                 Image(systemName: "plus.circle")
             }
-            .roundButton()
+            .iconButton()
             Spacer(minLength: space)
             Button(action: {
                 MapStatus.shared.zoomOut()
             }) {
                 Image(systemName: "minus.circle")
             }
-            .roundButton()
+            .iconButton()
             Spacer(minLength: space)
             Button(action: {
                 MapStatus.shared.refresh()
             }) {
                 Image(systemName: "arrow.clockwise")
             }
-            .roundButton()
+            .iconButton()
             Spacer(minLength: space)
             Button(action: {
                 Settings.shared.showCenterButton = !Settings.shared.showCenterButton
             }) {
                 Image(systemName: "circle.dotted.circle")
             }
-            .roundButton()
+            .iconButton()
             Spacer(minLength: space/2)
         }
         // size the stack to its content instead of the offered space

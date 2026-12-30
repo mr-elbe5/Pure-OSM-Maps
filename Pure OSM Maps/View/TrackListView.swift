@@ -105,23 +105,23 @@ struct TrackListView: View {
                         }) {
                             Image(systemName: "map")
                         }
-                        .roundButton()
+                        .iconButton()
                         NavigationLink(value: NavigationDestination.editTrack(track)) {
                             Image(systemName: "pencil")
                         }
-                        .roundButton()
+                        .iconButton()
                         Button(action: {
                             export(track)
                         }) {
                             Image(systemName: "square.and.arrow.up")
                         }
-                        .roundButton()
+                        .iconButton()
                         Button(action: {
                             delete(track)
                         }) {
                             Image(systemName: "trash")
                         }
-                        .roundButton()
+                        .iconButton()
                     }
                     .fixedSize()
                     .grayMenu()
@@ -148,7 +148,8 @@ struct TrackListView: View {
         }
         
         func delete(_ track: Track){
-            
+            track.prepareToDelete()
+            TrackList.shared.tracks.remove(obj: track)
         }
         
     }
