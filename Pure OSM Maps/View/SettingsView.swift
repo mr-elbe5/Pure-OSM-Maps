@@ -7,7 +7,7 @@
 import SwiftUI
 
 /// General settings: location display, following, track recording filters,
-/// and loading the map sources and the prepared route from the phone.
+/// and loading the map sources and the route from the phone.
 ///
 /// Each change is saved right away.
 struct SettingsView: View {

@@ -6,13 +6,13 @@
 
 import SwiftUI
 
-/// The top layer of the map: draws the prepared route and the recorded track
+/// The top layer of the map: draws the route and the recorded track
 /// and handles drag and pinch gestures.
 ///
 /// The view is placed over the tile layers in `MainView` (iOS) and
 /// `WatchMainView` (watchOS).
 ///
-/// - The trackpoints of ``PreparedRoute`` are converted to scaled world
+/// - The trackpoints of ``Route`` are converted to scaled world
 ///   coordinates and drawn as an orange line relative to the map center.
 /// - The trackpoints of ``TrackRecorder`` are drawn the same way as a
 ///   yellow line on top.
@@ -25,7 +25,7 @@ import SwiftUI
 struct MapTopLayer: View{
 
     @State var mapStatus = MapStatus.shared
-    @State var preparedRoute = PreparedRoute.shared
+    @State var route = Route.shared
     @State var trackRecorder = TrackRecorder.shared
 
     /// The drag translation at the last change, used to compute the
@@ -51,8 +51,8 @@ struct MapTopLayer: View{
     /// The track canvas with the drag gesture.
     private var trackLayer: some View{
         Canvas { context, size in
-            if preparedRoute.isVisible, !preparedRoute.trackpoints.isEmpty{
-                let path = trackPath(preparedRoute.trackpoints, size: size)
+            if route.isVisible, !route.trackpoints.isEmpty{
+                let path = trackPath(route.trackpoints, size: size)
                 context.stroke(path, with: .color(.orange), lineWidth: 3)
             }
             if !trackRecorder.trackpoints.isEmpty{

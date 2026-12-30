@@ -34,6 +34,18 @@ struct RoundButtonMod: ViewModifier {
     }
 }
 
+struct IconButtonMod: ViewModifier {
+    
+    func body(content: Content) -> some View {
+        content
+            .labelStyle(.iconOnly)
+            .foregroundStyle(.black)
+            .font(.system(size: 24))
+            .tint(.clear)
+            .frame(width: 30, height: 30)
+    }
+}
+
 /// Like ``RoundButtonMod`` with a white icon, for the black top menu.
 struct TopButtonMod: ViewModifier {
     
@@ -114,6 +126,11 @@ extension View{
     /// Applies ``RoundButtonMod``.
     func roundButton() -> some View {
         modifier(RoundButtonMod())
+    }
+    
+    /// Applies ``IconButtonMod``.
+    func iconButton() -> some View {
+        modifier(IconButtonMod())
     }
 
     /// Applies ``DefaultToggleMod``.

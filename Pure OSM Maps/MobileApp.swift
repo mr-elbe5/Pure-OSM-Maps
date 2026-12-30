@@ -19,6 +19,7 @@ class MobileApp: NSObject, UIApplicationDelegate {
         Settings.load()
         MapStatus.load()
         TrackList.load()
+        Route.load()
         SearchStatus.load()
         // activate early, so requests from the Watch are also handled when
         // the app is woken in the background

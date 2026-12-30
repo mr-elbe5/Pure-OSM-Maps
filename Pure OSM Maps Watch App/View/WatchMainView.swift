@@ -12,7 +12,7 @@ import SwiftUI
 ///
 /// The map is in a `ZStack`; the indicators and buttons are overlays: heart
 /// rate at the top, altitude at the bottom, zoom buttons (and, if there is a
-/// prepared route, a button to show or hide it) on the left, and
+/// route, a button to show or hide it) on the left, and
 /// the navigation buttons on the right. The re-center button appears only
 /// while the map does not follow the location; it turns following back on
 /// and moves the map to the current location.
@@ -21,7 +21,6 @@ import SwiftUI
 struct WatchMainView: View {
     
     @State var trackStatus = TrackRecorder.shared
-    @State var preparedRoute = PreparedRoute.shared
     @State var healthStatus = WatchHealthStatus.shared
     @State var settings = Settings.shared
     @State var mapStatus = MapStatus.shared

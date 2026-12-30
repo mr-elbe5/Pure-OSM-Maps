@@ -20,15 +20,19 @@ struct StatusView: View{
     
     @State var trackRecorder = TrackRecorder.shared
     @State var locationStatus = LocationStatus.shared
+    @State var route = Route.shared
     @State var settings = Settings.shared
     /// Whether the recording controls are expanded.
-    @State var showTracking = false
+    @State var showTrackStatus = false
+    /// Whether the route controls are expanded.
+    @State var showRouteStatus = false
     /// Shows the save/dismiss/back alert after tapping stop.
     @State var showStoppingPopup = false
     /// Shows the confirmation that the track was saved.
     @State var showSavedPopup = false
     /// Shows the message that the track could not be saved.
     @State var showFailedPopup = false
+    @State private var showFileImporter = false
     
     var body: some View {
         VStack{
@@ -40,7 +44,14 @@ struct StatusView: View{
                 Text("\(Int(locationStatus.location.altitude)) m")
                 Spacer()
                 Button(action: {
-                    showTracking.toggle()
+                    showRouteStatus.toggle()
+                }) {
+                    Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
+                }
+                .iconButton()
+                .padding(.trailing, 5)
+                Button(action: {
+                    showTrackStatus.toggle()
                 }) {
                     if TrackRecorder.shared.recording{
                         Image(systemName: "figure.walk")
@@ -49,21 +60,61 @@ struct StatusView: View{
                         Image(systemName: "figure.stand")
                     }
                 }
-                .roundButton()
+                .iconButton()
                 .padding(.trailing, 5)
             }
             Spacer()
-            if showTracking{
+            if showRouteStatus{
+                HStack{
+                    Text("route".localizeWithColon())
+                        .padding(.leading, 10)
+                    if !route.isEmpty{
+                        Text("\(Int(route.distance)) m")
+                        Image(systemName: "arrow.right")
+                        Text("\(Int(route.upDistance)) m")
+                        Image(systemName: "arrow.up")
+                        Text("\(Int(route.downDistance)) m")
+                        Image(systemName: "arrow.down")
+                    }
+                    Spacer()
+                    if !Route.shared.isEmpty{
+                        Button(action: {
+                            route.isVisible = !route.isVisible
+                            if route.isVisible{
+                                route.moveMapToRoute()
+                            }
+                        }) {
+                            Image(systemName: route.isVisible ? "eye.slash.circle" : "eye.circle")
+                        }
+                        .iconButton()
+                        Button(action: {
+                            unloadRoute()
+                        }) {
+                            Image(systemName: "trash")
+                                .foregroundColor(.red)
+                        }
+                        .iconButton()
+                    }
+                    Button(action: {
+                        showFileImporter = true
+                    }) {
+                        Image(systemName: "square.and.arrow.down")
+                            .padding(.trailing, 10)
+                    }
+                    .iconButton()
+                }
+            }
+            if showTrackStatus{
                 VStack(alignment: .leading){
                     HStack{
+                        Text("track".localizeWithColon())
+                            .padding(.leading, 10)
                         if TrackRecorder.shared.recording{
                             Button(action: {
                                 showStoppingPopup = true
                             }) {
-                                Image(systemName: "figure.walk.arrival")
-                                Text("stop")
+                                Text("stop".localize())
                             }
-                            .roundButton()
                             .padding(.leading, 10)
                             .alert(
                                 "trackRecording",
@@ -94,10 +145,8 @@ struct StatusView: View{
                             Button(action: {
                                 TrackRecorder.shared.startRecording()
                             }) {
-                                Image(systemName: "figure.walk.departure")
-                                Text("start")
+                                Text("start".localize())
                             }
-                            .roundButton()
                             .padding(.leading, 10)
                         }
                         Spacer()
@@ -136,6 +185,39 @@ struct StatusView: View{
         .fixedSize(horizontal: false, vertical: true)
         .background(Color(white: 1.0, opacity: 0.8))
         .cornerRadius(10)
+        .fileImporter(isPresented: $showFileImporter, allowedContentTypes: [.gpx]) { result in
+            switch result {
+            case .success(let url):
+                loadRoute(from: url)
+            case .failure(let error):
+                print("could not import gpx file: \(error.localizedDescription)")
+            }
+        }
+    }
+    
+    /// Opens the file picker for GPX files.
+    func importRoute(){
+        showFileImporter = true
+    }
+    
+    func loadRoute(from url: URL){
+        let accessing = url.startAccessingSecurityScopedResource()
+        defer {
+            if accessing {
+                url.stopAccessingSecurityScopedResource()
+            }
+        }
+        Track.loadFromFile(gpxUrl: url) { track in
+            route.reset()
+            track.updateFromTrackpoints()
+            route.setTrack(track)
+            route.save()
+        }
+    }
+    
+    func unloadRoute(){
+        route.reset()
+        route.save()
     }
 }
 

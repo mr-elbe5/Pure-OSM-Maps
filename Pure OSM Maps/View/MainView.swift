@@ -19,7 +19,7 @@ import SwiftUI
 struct MainView: View {
     
     @State var mapStatus = MapStatus.shared
-    @State var preparedRoute = PreparedRoute.shared
+    @State var route = Route.shared
     @State var settings = Settings.shared
     @State var showCenterInfo = false
     @State var centerInfo: String = ""

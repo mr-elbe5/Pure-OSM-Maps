@@ -199,7 +199,7 @@
         }
       }
     },
-    "centerPreparedRoute" : {
+    "centerRoute" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -693,7 +693,7 @@
         }
       }
     },
-    "loadPreparedRoute" : {
+    "loadRoute" : {
       "comment" : "Watch settings button: requests the route prepared on the iPhone and shows it on the Watch map",
       "extractionState" : "manual",
       "localizations" : {
@@ -1062,23 +1062,6 @@
         }
       }
     },
-    "preparedRoute" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geladene Route"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prepared Route"
-          }
-        }
-      }
-    },
     "reallyDeleteTrack" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1113,20 +1096,19 @@
         }
       }
     },
-    "removePreparedRoute" : {
-      "comment" : "Watch settings button: removes the prepared route from the Watch map",
+    "route" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "machine_translated",
-            "value" : "Route entfernen"
+            "state" : "translated",
+            "value" : "Route"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Remove Route"
+            "value" : "Route"
           }
         }
       }
@@ -1250,7 +1232,7 @@
         }
       }
     },
-    "showPreparedRoute" : {
+    "showRoute" : {
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1522,6 +1504,23 @@
         }
       }
     },
+    "track" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tour"
+          }
+        }
+      }
+    },
     "trackNotSaved" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1637,6 +1636,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Track saved"
+          }
+        }
+      }
+    },
+    "unloadRoute" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route entladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unload Route"
           }
         }
       }

@@ -36,8 +36,8 @@ import WatchConnectivity
     var connectionState: ConnectionState = .connectionNotTested
     /// The result of the last ``requestTileSources()``, shown in the settings.
     var tileSourcesState: RequestState = .notRequested
-    /// The result of the last ``requestPreparedRoute()``, shown in the settings.
-    var preparedRouteState: RequestState = .notRequested
+    /// The result of the last ``requestRoute()``, shown in the settings.
+    var routeState: RequestState = .notRequested
 
     /// The session, or `nil` if WatchConnectivity is not supported.
     var session: WCSession?
@@ -119,39 +119,39 @@ import WatchConnectivity
         )
     }
     
-    /// Requests the phone's prepared route (`requestPreparedRoute`), uses it
-    /// as the Watch's ``PreparedRoute``, saves it, and moves and zooms the map
+    /// Requests the phone's route (`requestRoute`), uses it
+    /// as the Watch's ``Route``, saves it, and moves and zooms the map
     /// to it (turning off following the location). If the phone has no
-    /// route, the Watch's route is kept. Updates ``preparedRouteState``.
-    func requestPreparedRoute() {
+    /// route, the Watch's route is kept. Updates ``routeState``.
+    func requestRoute() {
         guard let session else {
-            preparedRouteState = .failed
+            routeState = .failed
             return
         }
         session.sendMessage(
-            ["request": "requestPreparedRoute"],
+            ["request": "requestRoute"],
             replyHandler: { response in
                 DispatchQueue.main.async {
                     if response["success"] as? Bool == true,
                        let json = response["json"] as? String,
-                       let route: PreparedRoute = PreparedRoute.fromJSON(encoded: json),
+                       let route: Route = Route.fromJSON(encoded: json),
                        !route.isEmpty{
-                        PreparedRoute.shared.update(from: route)
-                        PreparedRoute.shared.save()
+                        Route.shared = route
+                        Route.shared.save()
                         // stop following, or the next location update moves the map back
                         Settings.shared.followLocation = false
-                        PreparedRoute.shared.moveMapToRoute()
-                        self.preparedRouteState = .succeeded
+                        Route.shared.moveMapToRoute()
+                        self.routeState = .succeeded
                     }
                     else{
-                        self.preparedRouteState = .failed
+                        self.routeState = .failed
                     }
                 }
             },
             errorHandler: { error in
-                print("Error requesting prepared route:", error)
+                print("Error requesting route:", error)
                 DispatchQueue.main.async {
-                    self.preparedRouteState = .failed
+                    self.routeState = .failed
                 }
             }
         )
@@ -225,9 +225,9 @@ extension PhoneConnector: WCSessionDelegate {
     ///   of the block are already cached, and returns the block so the phone
     ///   can send only the missing tiles.
     ///
-    /// Tile sources and the prepared route are not pushed by the phone, but
+    /// Tile sources and the route are not pushed by the phone, but
     /// requested by the Watch (``requestTileSources()``,
-    /// ``requestPreparedRoute()``).
+    /// ``requestRoute()``).
     ///
     /// - Note: This runs on a background queue, so the selected base map is
     ///   changed off the main thread. Unknown requests get no reply, so the

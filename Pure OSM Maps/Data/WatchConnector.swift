@@ -19,7 +19,7 @@ import WatchConnectivity
 /// | `connection` | either | – | `connected: Bool` |
 /// | `saveTrack` | Watch → phone | `json`: `Track` as JSON | `success: Bool` |
 /// | `requestTileSources` | Watch → phone | – | `success: Bool`, `mapJson`: `MapSources` as JSON |
-/// | `requestPreparedRoute` | Watch → phone | – | `success: Bool`, `json`: `PreparedRoute` as JSON; `success: false` and no `json` if the phone has no route |
+/// | `requestRoute` | Watch → phone | – | `success: Bool`, `json`: `Route` as JSON; `success: false` and no `json` if the phone has no route |
 /// | `prepareTileUpload` | phone → Watch | `tileSource`: name, `data`: `TileDataBlock` as JSON | `success: Bool`, `data`: the block with `present` flags set |
 /// | `tileUpload` | phone → Watch | `zoom`, `x`, `y`: Int, `data`: PNG | `success: Bool` |
 /// | `preparePreload` | Watch → phone | – | – |
@@ -28,7 +28,7 @@ import WatchConnectivity
 ///
 /// `sendMessage` works only while the other app is reachable. A message from
 /// the Watch can wake the phone app in the background, but not the other way
-/// round, so data the Watch needs (tile sources, prepared route) is requested
+/// round, so data the Watch needs (tile sources, route) is requested
 /// by the Watch and returned in the reply. Delegate methods are called on a
 /// background queue.
 class WatchConnector: NSObject {
@@ -96,7 +96,7 @@ extension WatchConnector: WCSessionDelegate {
     ///   its start date, adds it to ``TrackList`` and saves the list. Tracks
     ///   without points are rejected.
     /// - `requestTileSources`: replies with ``MapSources`` as JSON.
-    /// - `requestPreparedRoute`: replies with the ``PreparedRoute`` as compact
+    /// - `requestRoute`: replies with the ``Route`` as compact
     ///   JSON, or `success: false` if there is no route.
     ///
     /// - Note: This runs on a background queue, so `TrackList.shared` (which
@@ -127,10 +127,10 @@ extension WatchConnector: WCSessionDelegate {
                 DispatchQueue.main.async {
                     replyHandler(["success": true, "mapJson": MapSources.shared.toJSON()])
                 }
-            case "requestPreparedRoute":
-                print("sending prepared route to watch")
+            case "requestRoute":
+                print("sending route to watch")
                 DispatchQueue.main.async {
-                    let route = PreparedRoute.shared
+                    let route = Route.shared
                     if !route.isEmpty, let json = route.toTransferJSON(){
                         replyHandler(["success": true, "json": json])
                     }

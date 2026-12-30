@@ -26,7 +26,7 @@ import CoreLocation
 ///
 /// The observed values (``durationString``, ``coveredDistance``, …) change
 /// with each added trackpoint, for display in the UI. ``MapTopLayer`` draws
-/// the recorded ``trackpoints`` as a yellow line above the ``PreparedRoute``.
+/// the recorded ``trackpoints`` as a yellow line above the ``Route``.
 @Observable class TrackRecorder: NSObject{
 
     /// The app-wide recording state.
@@ -74,7 +74,7 @@ import CoreLocation
     
     /// Starts recording and turns on following the current location.
     ///
-    /// A ``PreparedRoute`` stays visible, so the recorded track can be
+    /// A ``Route`` stays visible, so the recorded track can be
     /// followed along it.
     func startRecording(){
         recording = true

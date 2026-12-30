@@ -10,7 +10,7 @@ import SwiftUI
 /// reload tiles, and toggle the center button.
 struct RightMenuView: View {
     
-    @State var preparedRoute = PreparedRoute.shared
+    @State var route = Route.shared
     
     let space = 20.0
     
@@ -44,15 +44,6 @@ struct RightMenuView: View {
                 Image(systemName: "circle.dotted.circle")
             }
             .roundButton()
-            if !PreparedRoute.shared.isEmpty{
-                Spacer(minLength: space)
-                Button(action: {
-                    PreparedRoute.shared.isVisible = !PreparedRoute.shared.isVisible
-                }) {
-                    Image(systemName: "point.topleft.down.to.point.bottomright.curvepath")
-                }
-                .roundButton()
-            }
             Spacer(minLength: space/2)
         }
         // size the stack to its content instead of the offered space

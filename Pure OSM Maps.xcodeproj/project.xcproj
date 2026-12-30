@@ -74,7 +74,7 @@
             "Map/TileProvider.swift",
             "Map/TileRegion.swift",
             "Map/TileSource.swift",
-            "Track/PreparedRoute.swift",
+            "Track/Route.swift",
             "Track/Track.swift",
             "Track/TrackList.swift",
             "Track/TrackRecorder.swift",
