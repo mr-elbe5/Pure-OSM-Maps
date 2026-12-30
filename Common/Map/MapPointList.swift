@@ -93,6 +93,7 @@ extension MapPointList{
     /// The bounding box as a region, or an empty region for an empty list.
     var coordinateRegion: CoordinateRegion{
         if let boundingCoordinates = boundingCoordinates{
+            print(boundingCoordinates)
             return CoordinateRegion(topLeft: boundingCoordinates.topLeft, bottomRight: boundingCoordinates.bottomRight)
         }
         return CoordinateRegion()

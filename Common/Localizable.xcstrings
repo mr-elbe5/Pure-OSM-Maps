@@ -1125,7 +1125,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Save Recorded Tour"
+            "value" : "Save Track"
           }
         }
       }
@@ -1482,7 +1482,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tour of %@"
+            "value" : "Track %@"
           }
         }
       }
@@ -1499,7 +1499,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tour"
+            "value" : "Track"
           }
         }
       }
