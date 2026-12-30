@@ -163,6 +163,7 @@ struct EditTrackView: View {
         markedIndex = nil
         if isRoute {
             route.setTrack(track)
+            route.save()
         }
         TrackList.shared.save()
         isUpdatingPreview = true

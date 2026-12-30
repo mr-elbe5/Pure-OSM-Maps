@@ -199,23 +199,6 @@
         }
       }
     },
-    "centerRoute" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Auf Route zentrieren"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Center to Route"
-          }
-        }
-      }
-    },
     "clearMapTiles" : {
       "extractionState" : "manual",
       "localizations" : {

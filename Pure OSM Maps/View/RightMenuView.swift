@@ -9,9 +9,7 @@ import SwiftUI
 /// The vertical button menu on the right edge of the iOS map: zoom in/out,
 /// reload tiles, and toggle the center button.
 struct RightMenuView: View {
-    
-    @State var route = Route.shared
-    
+
     let space = 20.0
     
     var body: some View {

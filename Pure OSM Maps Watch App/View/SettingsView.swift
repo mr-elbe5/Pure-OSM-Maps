@@ -6,9 +6,10 @@
 
 import SwiftUI
 
-/// General settings: location display, following, track recording filters,
-/// and on watchOS background following, heart rate, a phone connection test,
-/// and loading the map sources and the route from the phone.
+/// The Watch settings: location display, following (also in the
+/// background), heart rate, track recording filters and a phone connection
+/// test. Map sources are loaded in `MapSettingsView`, the route in
+/// `RouteStatusView`.
 ///
 /// Each change is saved right away.
 struct SettingsView: View {

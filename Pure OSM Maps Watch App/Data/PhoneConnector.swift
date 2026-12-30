@@ -32,11 +32,11 @@ import WatchConnectivity
     /// The app-wide connector.
     static var shared = PhoneConnector()
 
-    /// The result of the last connection test, shown in the settings.
+    /// The result of the last connection test, shown in `SettingsView`.
     var connectionState: ConnectionState = .connectionNotTested
-    /// The result of the last ``requestTileSources()``, shown in the settings.
+    /// The result of the last ``requestTileSources()``, shown in `MapSettingsView`.
     var tileSourcesState: RequestState = .notRequested
-    /// The result of the last ``requestRoute()``, shown in the settings.
+    /// The result of the last ``requestRoute()``, shown in `RouteStatusView`.
     var routeState: RequestState = .notRequested
 
     /// The session, or `nil` if WatchConnectivity is not supported.
@@ -136,7 +136,8 @@ import WatchConnectivity
                        let json = response["json"] as? String,
                        let route: Route = Route.fromJSON(encoded: json),
                        !route.isEmpty{
-                        Route.shared = route
+                        // update in place, so views holding the shared instance stay current
+                        Route.shared.update(from: route)
                         Route.shared.save()
                         // stop following, or the next location update moves the map back
                         Settings.shared.followLocation = false

@@ -10,11 +10,16 @@ import CoreLocation
 /// A route for navigation and control: the blueprint that a
 /// recorded track can be compared with.
 ///
-/// The route is taken from a track in the track list (recorded or imported
-/// from GPX). On iOS it is set with the map button in the track list; it can
-/// also be uploaded to the Watch (`trackUpload`), where it is set by
-/// `PhoneConnector`. ``MapTopLayer`` draws it in orange below the currently
-/// recorded track, which is kept separately in ``TrackRecorder``.
+/// On iOS the route is set from a track in the track list (map button) or
+/// imported from a GPX file in the status view. The Watch requests the
+/// phone's route (`PhoneConnector.requestRoute()`); the phone sends it
+/// without timestamps (``toTransferJSON()``).
+///
+/// On both devices the route is saved with ``StatusManager`` under
+/// ``storeKey`` on every change and loaded at app start. ``isVisible`` is
+/// set whenever a route is set or loaded. ``MapTopLayer`` draws a visible
+/// route in orange below the currently recorded track, which is kept
+/// separately in ``TrackRecorder``.
 @Observable class Route: Codable{
     
     /// The key under which the route is saved by ``StatusManager``.
@@ -24,7 +29,8 @@ import CoreLocation
     static var shared = Route()
     
     /// Replaces ``shared`` with the saved route if any, and shows it if it
-    /// has points. Called at app start.
+    /// has points. Called at app start, before any view holds ``shared``;
+    /// later changes must update ``shared`` in place (see ``update(from:)``).
     static func load(){
         if let data: Route = StatusManager.shared.getCodable(key: storeKey){
             print("got route")
@@ -57,7 +63,7 @@ import CoreLocation
     var coordinateRegion : CoordinateRegion? = nil
     /// The center of ``coordinateRegion``.
     var centerCoordinate : CLLocationCoordinate2D? = nil
-    /// should be shown on map
+    /// Whether the route is drawn on the map.
     var isVisible: Bool = false
     /// Horizontal length in meters.
     var distance : CGFloat
@@ -76,8 +82,8 @@ import CoreLocation
         downDistance = 0
     }
     
-    /// Decodes a saved route. Missing values get defaults
-    /// The center coordinate is only restored if its latitude is not `0`.
+    /// Decodes a saved or received route. Missing values get defaults; the
+    /// region and center are computed from the trackpoints.
     required init(from decoder: Decoder) throws {
         let values: KeyedDecodingContainer<CodingKeys> = try decoder.container(keyedBy: CodingKeys.self)
         trackpoints = try values.decodeIfPresent(MapPointList.self, forKey: .trackpoints) ?? MapPointList()
@@ -105,21 +111,37 @@ import CoreLocation
         centerCoordinate = coordinateRegion?.center
     }
 
-    /// Removes the route from the map.
+    /// Removes the route and its values. The caller saves.
     func reset(){
         trackpoints.removeAll()
         coordinateRegion = nil
         centerCoordinate = nil
+        distance = 0
+        upDistance = 0
+        downDistance = 0
+        isVisible = false
     }
 
-    /// Uses the points of a track as route, replacing the current one, and
-    /// shows it.
+    /// Uses the points and values of a track as route, replacing the current
+    /// one, and shows it. The caller saves.
     func setTrack(_ track: Track){
         reset()
         trackpoints.append(contentsOf: track.trackpoints)
         distance = track.distance
         upDistance = track.upDistance
         downDistance = track.downDistance
+        updateCoordinateRegion()
+        isVisible = true
+    }
+
+    /// Takes over the points and values of another route, e.g. one received
+    /// from the phone, and shows it. ``shared`` is updated in place, because
+    /// views keep the instance in `@State`. The caller saves.
+    func update(from other: Route){
+        trackpoints = other.trackpoints
+        distance = other.distance
+        upDistance = other.upDistance
+        downDistance = other.downDistance
         updateCoordinateRegion()
         isVisible = true
     }
@@ -132,13 +154,17 @@ import CoreLocation
         }
     }
 
-    /// The route as compact JSON for sending to the Watch. Timestamps are
-    /// left out, as a route doesn't need them, to keep the message small.
+    /// The route as compact JSON for sending to the Watch, with its distance
+    /// values. Timestamps are left out, as a route doesn't need them, to keep
+    /// the message small.
     func toTransferJSON() -> String?{
         let route = Route()
         route.trackpoints = trackpoints.map {
             Trackpoint(coordinate: $0.coordinate, altitude: $0.altitude)
         }
+        route.distance = distance
+        route.upDistance = upDistance
+        route.downDistance = downDistance
         guard let data = try? JSONEncoder().encode(route) else {
             return nil
         }

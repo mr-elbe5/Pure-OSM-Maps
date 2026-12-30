@@ -8,14 +8,14 @@ import SwiftUI
 
 /// The Watch main screen: the map with location marker, accuracy, heart rate
 /// and altitude, plus buttons along the edges for settings, map settings,
-/// re-centering, track recording and zoom.
+/// route, track recording, zoom and re-centering.
 ///
 /// The map is in a `ZStack`; the indicators and buttons are overlays: heart
-/// rate at the top, altitude at the bottom, zoom buttons (and, if there is a
-/// route, a button to show or hide it) on the left, and
-/// the navigation buttons on the right. The re-center button appears only
-/// while the map does not follow the location; it turns following back on
-/// and moves the map to the current location.
+/// rate at the top, altitude at the bottom, zoom and re-center buttons on the
+/// left, and the navigation buttons (settings, map settings, route, track) on
+/// the right. The re-center button appears only while the map does not
+/// follow the location; it turns following back on and moves the map to the
+/// current location.
 ///
 /// The view size is passed to ``MapStatus`` via `onGeometryChange`.
 struct WatchMainView: View {
@@ -136,12 +136,6 @@ struct WatchMainView: View {
         }
     }
 
-    /// An invisible placeholder the size of a round button, keeping the slot spacing.
-    private var emptySlot: some View {
-        Color.clear
-            .frame(width: 30, height: 30)
-    }
-        
 }
 
 #Preview {

@@ -134,10 +134,11 @@ struct TrackListView: View {
             }
         }
         
-        /// Shows the track on the map as route, centers the map on
-        /// it, and returns to the map. The Watch can then request the route.
+        /// Sets the track as route and saves it, centers the map on it, and
+        /// returns to the map. The Watch can then request the route.
         func showOnMap(_ track: Track){
             Route.shared.setTrack(track)
+            Route.shared.save()
             Route.shared.moveMapToRoute()
             NavigationModel.shared.popToRoot()
         }

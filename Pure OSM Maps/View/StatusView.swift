@@ -8,12 +8,16 @@ import SwiftUI
 
 /// The status panel at the bottom of the iOS map.
 ///
-/// The top row shows the heading and altitude from ``LocationStatus`` and a
-/// button that expands the recording controls (walking figure while
-/// recording, standing figure otherwise).
+/// The top row shows the heading and altitude from ``LocationStatus`` and
+/// two buttons that expand the route row and the recording controls
+/// (walking figure while recording, standing figure otherwise).
 ///
-/// The expanded part starts recording with ``TrackRecorder``, or, while
-/// recording, shows duration, distance and (if
+/// The route row shows the ``Route``'s distance, climb and descent, and
+/// buttons to show or hide it (showing also moves the map to it), unload it,
+/// and import a GPX file as route. Each change of the route is saved.
+///
+/// The recording controls start recording with ``TrackRecorder``, or, while
+/// recording, show duration, distance and (if
 /// `Settings.shared.countTrackpoints` is on) the trackpoint count. Stopping
 /// asks whether to save the track, dismiss it, or continue recording.
 struct StatusView: View{
@@ -32,8 +36,9 @@ struct StatusView: View{
     @State var showSavedPopup = false
     /// Shows the message that the track could not be saved.
     @State var showFailedPopup = false
+    /// Shows the file picker for importing a GPX file as route.
     @State private var showFileImporter = false
-    
+
     var body: some View {
         VStack{
             HStack{
@@ -77,12 +82,13 @@ struct StatusView: View{
                         Image(systemName: "arrow.down")
                     }
                     Spacer()
-                    if !Route.shared.isEmpty{
+                    if !route.isEmpty{
                         Button(action: {
                             route.isVisible = !route.isVisible
                             if route.isVisible{
                                 route.moveMapToRoute()
                             }
+                            route.save()
                         }) {
                             Image(systemName: route.isVisible ? "eye.slash.circle" : "eye.circle")
                         }
@@ -195,11 +201,9 @@ struct StatusView: View{
         }
     }
     
-    /// Opens the file picker for GPX files.
-    func importRoute(){
-        showFileImporter = true
-    }
-    
+    /// Imports a picked GPX file as route, saves it and moves the map to it.
+    /// The file is not added to the track list. Files without trackpoints
+    /// are silently ignored.
     func loadRoute(from url: URL){
         let accessing = url.startAccessingSecurityScopedResource()
         defer {
@@ -208,13 +212,14 @@ struct StatusView: View{
             }
         }
         Track.loadFromFile(gpxUrl: url) { track in
-            route.reset()
             track.updateFromTrackpoints()
             route.setTrack(track)
             route.save()
+            route.moveMapToRoute()
         }
     }
-    
+
+    /// Removes the route and saves the empty route.
     func unloadRoute(){
         route.reset()
         route.save()

@@ -6,11 +6,11 @@
 
 import SwiftUI
 
-/// General settings: location display, following, track recording filters,
-/// and on watchOS background following, heart rate, a phone connection test,
-/// and loading the map sources and the route from the phone.
+/// The Watch route screen: show or hide the route (showing it also moves
+/// the map to it), load the route from the phone with the request status,
+/// and unload it.
 ///
-/// Each change is saved right away.
+/// Each change of the route is saved right away.
 struct RouteStatusView: View {
     
     @State var phoneConnector = PhoneConnector.shared
@@ -56,7 +56,8 @@ struct RouteStatusView: View {
                     Spacer(minLength: 10)
                     Button("unloadRoute".localize(), role: .destructive) {
                         route.reset()
-                        PhoneConnector.shared.routeState = .notRequested
+                        route.save()
+                        phoneConnector.routeState = .notRequested
                     }
                 }
             }

@@ -13,8 +13,14 @@ An iPhone and Apple Watch app that shows OpenStreetMap-based maps and records an
   - Records tracks, with settings for the minimum time and distance between trackpoints.
   - Imports tracks from GPX files.
   - Lists saved tracks with distance, climb, descent, duration and a preview image.
-  - Can show a track on the map, rename it, and cut off its start or end.
+  - Can rename a track and cut off its start or end.
+- **Routes**: A route is a track to follow, drawn in orange below the track being recorded (yellow).
+  - Set a saved track as route from the track list, or import a GPX file as route.
+  - Shows the route's distance, climb and descent; it can be hidden, shown again or unloaded.
+  - The route is kept across app restarts.
 - **Apple Watch**: A standalone map with zoom, location following, track recording and optional heart rate display.
+  - Loads the route and the map sources from the iPhone on request (in the route screen and the map settings). The Watch asks, because the iPhone can't reliably reach the Watch app.
+  - Recorded tracks are sent to the iPhone's track list.
 - **Languages**: English and German.
 
 ## Requirements
@@ -34,9 +40,9 @@ The project has no third-party dependencies.
 
 | Folder | Content |
 |---|---|
-| `Common/` | Code shared by iOS and watchOS: map and tile loading (`Map/`), location (`Location/`), tracks (`Track/`), search (`Search/`), settings and storage (`Data/`), extensions and shared views, and the String Catalogs |
-| `Pure OSM Maps/` | The iOS app: main map screen, menus, track list, search, help, and the connection to the Watch |
-| `Pure OSM Maps Watch App/` | The watchOS app: main map screen, recording view, heart rate, and the connection to the iPhone |
+| `Common/` | Code shared by iOS and watchOS: map and tile loading (`Map/`), location (`Location/`), tracks and the route (`Track/`), search (`Search/`), settings and storage (`Data/`), extensions and shared views, and the String Catalogs |
+| `Pure OSM Maps/` | The iOS app: main map screen, menus, status panel with route and recording controls, track list, settings, search, help, and the connection to the Watch |
+| `Pure OSM Maps Watch App/` | The watchOS app: main map screen, settings, map settings, route and recording views, heart rate, and the connection to the iPhone |
 
 Most types have documentation comments, which can be viewed with Xcode's Quick Help or built with *Product › Build Documentation*.
 

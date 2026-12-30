@@ -8,18 +8,18 @@ import SwiftUI
 
 /// The iOS main screen: the map with its overlays and controls.
 ///
-/// Layers from bottom to top: tiles (``MapView``), tracks and drag handling
-/// (``MapTopLayer``), the location marker and the optional center button.
-/// On top of these are overlays: the zoom menu (``RightMenuView``) on the
-/// right, the accuracy indicator, a button that centers the map on the
-/// current location, the ``TopMenuView``, and at the bottom the attribution
-/// (``ContribLabel``) and the ``StatusView`` with the recording controls.
+/// Layers from bottom to top: tiles (``MapView``), route, recorded track and
+/// drag handling (``MapTopLayer``), the location marker and the optional
+/// center button. On top of these are overlays: the zoom menu
+/// (``RightMenuView``) on the right, the accuracy indicator, a button that
+/// centers the map on the current location, the ``TopMenuView``, and at the
+/// bottom the attribution (``ContribLabel``) and the ``StatusView`` with the
+/// route and recording controls.
 ///
 /// The view size is passed to ``MapStatus`` via `onGeometryChange`.
 struct MainView: View {
     
     @State var mapStatus = MapStatus.shared
-    @State var route = Route.shared
     @State var settings = Settings.shared
     @State var showCenterInfo = false
     @State var centerInfo: String = ""
