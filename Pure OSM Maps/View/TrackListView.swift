@@ -6,7 +6,8 @@
 
 import SwiftUI
 
-/// The list of saved tracks (iOS), with preview images and GPX import.
+/// The list of saved tracks (iOS), with preview images, GPX import and
+/// GPX export.
 struct TrackListView: View {
 
     @State private var trackList = TrackList.shared
@@ -71,7 +72,15 @@ struct TrackListView: View {
     struct ItemCard: View{
         
         var track: Track
-        
+        /// The temporary GPX file to be moved to a folder the user picks.
+        @State private var exportFile: URL? = nil
+        /// Shows the folder picker for ``exportFile``.
+        @State private var showFileMover = false
+        /// Shows the message that the track could not be exported.
+        @State private var showExportFailed = false
+        /// Shows the question whether the track should really be deleted.
+        @State private var showDeleteConfirmation = false
+
         var body: some View {
             VStack(alignment: .center){
                 Text(track.name)
@@ -117,7 +126,7 @@ struct TrackListView: View {
                         }
                         .iconButton()
                         Button(action: {
-                            delete(track)
+                            showDeleteConfirmation = true
                         }) {
                             Image(systemName: "trash")
                         }
@@ -132,6 +141,27 @@ struct TrackListView: View {
                         .scaledToFit()
                 }
             }
+            .fileMover(isPresented: $showFileMover, file: exportFile) { result in
+                if case .failure(let error) = result {
+                    print("could not export gpx file: \(error.localizedDescription)")
+                    removeExportFile()
+                    showExportFailed = true
+                }
+                exportFile = nil
+            } onCancellation: {
+                removeExportFile()
+            }
+            .alert("trackNotExported", isPresented: $showExportFailed){
+                Button("ok", role: .confirm) {
+                }
+            }
+            .alert("reallyDeleteTrack", isPresented: $showDeleteConfirmation){
+                Button("delete", role: .destructive) {
+                    delete(track)
+                }
+                Button("cancel", role: .cancel) {
+                }
+            }
         }
         
         /// Sets the track as route and saves it, centers the map on it, and
@@ -143,10 +173,27 @@ struct TrackListView: View {
             NavigationModel.shared.popToRoot()
         }
         
+        /// Writes the track as GPX file to the temporary directory and lets
+        /// the user pick a folder to move it to (e.g. in Files or iCloud Drive).
         func export(_ track: Track){
-            
+            if let url = track.createGPXFile(){
+                exportFile = url
+                showFileMover = true
+            }
+            else{
+                showExportFailed = true
+            }
+        }
+
+        /// Deletes the temporary GPX file if it was not moved.
+        private func removeExportFile(){
+            if let url = exportFile{
+                FileManager.default.deleteFile(url: url)
+                exportFile = nil
+            }
         }
         
+        /// Deletes the track and its files. Called after the user confirmed it.
         func delete(_ track: Track){
             track.prepareToDelete()
             TrackList.shared.tracks.remove(obj: track)

@@ -11,16 +11,15 @@ An iPhone and Apple Watch app that shows OpenStreetMap-based maps and records an
 - **Search**: Searches for places with [Nominatim](https://nominatim.org/). It can also show the address and altitude of the map center.
 - **Tracks**:
   - Records tracks, with settings for the minimum time and distance between trackpoints.
-  - Imports tracks from GPX files.
+  - Imports tracks from GPX files and exports them as GPX files to a folder of your choice.
   - Lists saved tracks with distance, climb, descent, duration and a preview image.
-  - Can rename a track and cut off its start or end.
+  - Can rename a track, cut off its start or end, and delete it.
 - **Routes**: A route is a track to follow, drawn in orange below the track being recorded (yellow).
   - Set a saved track as route from the track list, or import a GPX file as route.
   - Shows the route's distance, climb and descent; it can be hidden, shown again or unloaded.
   - The route is kept across app restarts.
 - **Apple Watch**: A standalone map with zoom, location following, track recording and optional heart rate display.
   - Loads the route and the map sources from the iPhone on request (in the route screen and the map settings). The Watch asks, because the iPhone can't reliably reach the Watch app.
-  - Recorded tracks are sent to the iPhone's track list.
 - **Languages**: English and German.
 
 ## Requirements

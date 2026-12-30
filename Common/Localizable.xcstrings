@@ -1504,6 +1504,24 @@
         }
       }
     },
+    "trackNotExported" : {
+      "comment" : "Alert title when saving a track as GPX file to a user-selected folder failed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tour konnte nicht exportiert werden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track could not be exported"
+          }
+        }
+      }
+    },
     "trackNotSaved" : {
       "extractionState" : "manual",
       "localizations" : {

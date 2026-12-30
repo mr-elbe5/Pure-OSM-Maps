@@ -20,9 +20,6 @@ import WatchConnectivity
 /// | `saveTrack` | Watch → phone | `json`: `Track` as JSON | `success: Bool` |
 /// | `requestTileSources` | Watch → phone | – | `success: Bool`, `mapJson`: `MapSources` as JSON |
 /// | `requestRoute` | Watch → phone | – | `success: Bool`, `json`: `Route` as JSON; `success: false` and no `json` if the phone has no route |
-/// | `prepareTileUpload` | phone → Watch | `tileSource`: name, `data`: `TileDataBlock` as JSON | `success: Bool`, `data`: the block with `present` flags set |
-/// | `tileUpload` | phone → Watch | `zoom`, `x`, `y`: Int, `data`: PNG | `success: Bool` |
-/// | `preparePreload` | Watch → phone | – | – |
 ///
 /// JSON dates use ISO 8601.
 ///

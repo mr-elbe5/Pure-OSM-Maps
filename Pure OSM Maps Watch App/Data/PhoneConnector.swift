@@ -194,22 +194,6 @@ import WatchConnectivity
             }
         )
     }
-    
-    /// Asks the phone to prepare a tile preload for the Watch (`preparePreload`).
-    func preloadTiles(completion: @escaping (Bool) -> Void) {
-        //print("watch saving track")
-        let request = ["request": "preparePreload"] as [String : Any]
-        session?.sendMessage(
-            request,
-            replyHandler: { response in
-                
-            },
-            errorHandler: { error in
-                print("Error sending message:", error)
-                completion(false)
-            }
-        )
-    }
 }
 
 extension PhoneConnector: WCSessionDelegate {
@@ -218,21 +202,16 @@ extension PhoneConnector: WCSessionDelegate {
         print("activationDidCompleteWith activationState:\(activationState.rawValue), error: \(String(describing: error))")
     }
 
-    /// Handles requests from the phone (see the protocol table on `WatchConnector`):
-    /// - `connection`: replies `connected: true`.
-    /// - `tileUpload`: saves the tile image into the cache of the current
-    ///   base map, replacing an existing file.
-    /// - `prepareTileUpload`: selects the given base map, marks which tiles
-    ///   of the block are already cached, and returns the block so the phone
-    ///   can send only the missing tiles.
+    /// Handles requests from the phone (see the protocol table on
+    /// `WatchConnector`). The only one is `connection`, which replies
+    /// `connected: true`.
     ///
     /// Tile sources and the route are not pushed by the phone, but
     /// requested by the Watch (``requestTileSources()``,
-    /// ``requestRoute()``).
+    /// ``requestRoute()``). The Watch loads its map tiles itself.
     ///
-    /// - Note: This runs on a background queue, so the selected base map is
-    ///   changed off the main thread. Unknown requests get no reply, so the
-    ///   sender only gets an error after a timeout.
+    /// - Note: This runs on a background queue. Unknown requests get no
+    ///   reply, so the sender only gets an error after a timeout.
     func session(_: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
         //print("didReceiveMessage: \(message["request"] as? String ?? "")")
         if let request = message["request"] as? String {
@@ -240,46 +219,6 @@ extension PhoneConnector: WCSessionDelegate {
             case "connection":
                 print("got connection request")
                 replyHandler(["connected": true as Any])
-            case "tileUpload":
-                let zoom = message["zoom"] as? Int ?? 0
-                let x = message["x"] as? Int ?? 0
-                let y = message["y"] as? Int ?? 0
-                if let data = message["data"] as? Data{
-                    var tile = MapTile(zoom: zoom, x: x, y: y, tileSource: MapSources.shared.tileSource)
-                    tile.imageData = data
-                    if FileManager.default.fileExists(atPath: tile.fileUrl.path()){
-                        FileManager.default.deleteFile(url: tile.fileUrl)
-                    }
-                    if FileManager.default.saveFile(data: data, url: tile.fileUrl){
-                        //print("file \(tile.fileUrl.lastPathComponent) received from phone")
-                        replyHandler(["success": true])
-                    }
-                    else{
-                        print("could not save file \(tile.fileUrl.lastPathComponent)")
-                        replyHandler(["success": false])
-                    }
-                }
-                else{
-                    replyHandler(["success": false])
-                }
-            case "prepareTileUpload":
-                if let tileSourceName = message["tileSource"] as? String,
-                   let tileSource = MapSources.shared.tileSources.getByName(tileSourceName),
-                   let data = message["data"] as? Data,
-                   let tiles = try? JSONDecoder().decode(TileDataBlock.self, from: data){
-                    MapSources.shared.tileSource = tileSource
-                    let existingTiles = tiles.checkExistingTiles(tileSource: tileSource)
-                    print("preparing upload: found \(existingTiles) existing tiles")
-                    if let response = try? JSONEncoder().encode(tiles){
-                        replyHandler(["success": true, "data" : response as Any])
-                    }
-                    else{
-                        replyHandler(["success": false])
-                    }
-                }
-                else{
-                    replyHandler(["success": false])
-                }
             default:
                 break
             }

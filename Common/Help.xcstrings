@@ -6,14 +6,32 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Höhe"
+            "state" : "machine_translated",
+            "value" : "Aktuelle Höhe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Current altitude"
+          }
+        }
+      }
+    },
+    "appleWatch" : {
+      "comment" : "Help section header. Product name, keep as is.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Apple Watch"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Altitude"
+            "value" : "Apple Watch"
           }
         }
       }
@@ -23,14 +41,31 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Karte auf die aktuelle Position verschieben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Move the map to your current position"
+          }
+        }
+      }
+    },
+    "centerInfoIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
             "state" : "translated",
-            "value" : "Karte auf aktuelle Position zentrieren"
+            "value" : "Adresse der Kartenmitte\nZeigt Adresse und Höhe der Kartenmitte an. Die Taste wird im rechten Menü ein- oder ausgeblendet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Center Map to current Position"
+            "value" : "Address of the Map Center\nShows the address and altitude of the map center. The button is shown or hidden in the right menu."
           }
         }
       }
@@ -57,14 +92,68 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aktuelle Richtung"
+            "state" : "machine_translated",
+            "value" : "Aktuelle Richtung in Grad"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Current direction in degrees"
+          }
+        }
+      }
+    },
+    "deleteTrackIcon" : {
+      "comment" : "Help: track list button that deletes the track",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tour löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Current Direction"
+            "value" : "Delete the track"
+          }
+        }
+      }
+    },
+    "editTrackIcon" : {
+      "comment" : "Help: track list button that opens the track editor",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tour bearbeiten: umbenennen oder Anfang bzw. Ende an einem angetippten Punkt abschneiden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit the track: rename it, or cut off its start or end at a point you tap"
+          }
+        }
+      }
+    },
+    "exportTrackIcon" : {
+      "comment" : "Help: track list button that saves the track as GPX file",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tour als GPX-Datei in einem gewählten Ordner sichern, z. B. in „Dateien“ oder iCloud Drive"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save the track as GPX file in a folder you choose, e.g. in Files or iCloud Drive"
           }
         }
       }
@@ -91,14 +180,14 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diese App zeigt OSM-Karten aus wählbaren Quellen (OSM, Elbe5 u. a.). Touren können im GPX-Format importiert sowie selbst aufgezeichnet und exportiert werden. Alle Touren werden in einer Liste mit Vorschau angezeigt.\n\nKartenquellen können aus voreingestellten Quellen gewählt oder manuell (z.B. für eine eigene Quelle) eingegeben werden.\n\nZusätzlich können Layer wie z.B. für Wegmarkierungen hinzugefügt werden.\n\nKartenkacheln können für den aktuellen Kartenausschnitt vorgeladen werden, um die Karte später offline nutzen zu können."
+            "state" : "machine_translated",
+            "value" : "Diese App zeigt OpenStreetMap-basierte Karten aus wählbaren Quellen (OSM, Elbe5 u. a.), auf Wunsch mit Overlays wie Wegmarkierungen. Du kannst eigene Touren aufzeichnen, Touren als GPX-Dateien importieren und exportieren und einer geplanten Route folgen.\n\nKartenquellen können aus voreingestellten Quellen gewählt oder manuell (z. B. für eine eigene Quelle) eingegeben werden.\n\nKartenkacheln können für den sichtbaren Kartenausschnitt vorgeladen werden, um die Karte später offline zu nutzen."
           }
         },
         "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "This app shows OSM maps from various sources (OSM, Elbe5, etc.). You can import tracks in GPX format, record your own tracks and export them. All tracks appear in a list with a preview.\n\nMap sources can be chosen from the preset sources or entered manually (e.g. for your own source). Additionally, overlays such as trail markings can be added.\n\nMap tiles can be preloaded for the currently visible map area to use the map offline later."
+            "state" : "machine_translated",
+            "value" : "This app shows OpenStreetMap-based maps from selectable sources (OSM, Elbe5 and others), optionally with overlays such as trail markings. You can record your own tracks, import and export tracks as GPX files, and follow a planned route.\n\nMap sources can be chosen from the preset sources or entered manually (e.g. for your own source).\n\nMap tiles can be preloaded for the visible map area to use the map offline later."
           }
         }
       }
@@ -120,6 +209,77 @@
         }
       }
     },
+    "hideRouteIcon" : {
+      "comment" : "Help: button shown while the route is visible",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route ausblenden (sie bleibt geladen)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide the route (it stays loaded)"
+          }
+        }
+      }
+    },
+    "importRouteIcon" : {
+      "comment" : "Help: button in the route row that imports a GPX file as route",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "GPX-Datei als Route importieren. Die Datei wird nicht in die Tourenliste aufgenommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import a GPX file as route. The file is not added to the track list."
+          }
+        }
+      }
+    },
+    "importTrackIcon" : {
+      "comment" : "Help: track list toolbar button that imports a GPX file",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "GPX-Datei in die Tourenliste importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import a GPX file into the track list"
+          }
+        }
+      }
+    },
+    "infoIcon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe\nZeigt diese Hilfe an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Help\nShows this help."
+          }
+        }
+      }
+    },
     "mapIcon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -137,19 +297,37 @@
         }
       }
     },
-    "mapTop" : {
+    "mapText" : {
+      "comment" : "Help: explains the markers and lines on the map",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Karte oben"
+            "state" : "machine_translated",
+            "value" : "Der blaue Punkt im Ring markiert deine aktuelle Position, mit einem roten Keil für die Richtung, wenn das in den Einstellungen eingeschaltet ist. Die vier Punkte oben links zeigen die GPS-Genauigkeit: Je mehr davon blau sind, desto genauer ist die Position (besser als 100, 50, 20 und 10 m).\n\nDie Karte wird durch Ziehen verschoben und mit zwei Fingern gezoomt. Beim Verschieben folgt die Karte nicht mehr der Position."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Map top"
+            "value" : "The blue dot in a ring marks your current position, with a red wedge for your direction if this is turned on in the settings. The four dots at the top left show the GPS accuracy: the more of them are blue, the more accurate the position (better than 100, 50, 20 and 10 m).\n\nMove the map by dragging it and zoom by pinching. Moving the map stops it from following your position."
+          }
+        }
+      }
+    },
+    "mapTop" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Karte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Map"
           }
         }
       }
@@ -159,14 +337,14 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tourstatus öffnen (keine Aufnahme)"
+            "state" : "machine_translated",
+            "value" : "Zeile für die Touraufnahme öffnen oder schließen. Wird angezeigt, während keine Tour aufgezeichnet wird."
           }
         },
         "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open track status while not recording"
+            "state" : "machine_translated",
+            "value" : "Open or close the track recording row. Shown while no track is being recorded."
           }
         }
       }
@@ -176,14 +354,32 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tourstatus öffnen (Aufnahme läuft)"
+            "state" : "machine_translated",
+            "value" : "Zeile für die Touraufnahme öffnen oder schließen. Wird angezeigt, während eine Tour aufgezeichnet wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Open or close the track recording row. Shown while a track is being recorded."
+          }
+        }
+      }
+    },
+    "openRoute" : {
+      "comment" : "Help: status view button that opens the route row",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Zeile für die Route öffnen oder schließen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open track status while recording"
+            "value" : "Open or close the route row"
           }
         }
       }
@@ -222,6 +418,96 @@
         }
       }
     },
+    "routeDistance" : {
+      "comment" : "Help: icon next to the route length",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Länge der Route"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Length of the route"
+          }
+        }
+      }
+    },
+    "routeDownHill" : {
+      "comment" : "Help: icon next to the route's total descent",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gesamter Abstieg der Route"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total descent of the route"
+          }
+        }
+      }
+    },
+    "routeRow" : {
+      "comment" : "Help section header for the route row of the status view",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route"
+          }
+        }
+      }
+    },
+    "routeRowText" : {
+      "comment" : "Help: introduction of the route row",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Ist eine Route geladen, zeigt die Zeile ihre Werte und Tasten zum Anzeigen, Ausblenden oder Entladen. Eine neue Route kann jederzeit importiert werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If a route is loaded, the route row shows its values and buttons to show, hide or unload it. You can always import a new route."
+          }
+        }
+      }
+    },
+    "routeUpHill" : {
+      "comment" : "Help: icon next to the route's total climb",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Gesamter Anstieg der Route"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total climb of the route"
+          }
+        }
+      }
+    },
     "searchIcon" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -256,19 +542,20 @@
         }
       }
     },
-    "startTrackIcon" : {
+    "showRouteIcon" : {
+      "comment" : "Help: button shown while the route is hidden",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touraufnahme starten"
+            "state" : "machine_translated",
+            "value" : "Route anzeigen und die Karte dorthin verschieben"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Start Tracking"
+            "value" : "Show the route and move the map to it"
           }
         }
       }
@@ -278,31 +565,32 @@
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status"
+            "state" : "machine_translated",
+            "value" : "Statusanzeige"
           }
         },
         "en" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Status"
+            "state" : "machine_translated",
+            "value" : "Status View"
           }
         }
       }
     },
-    "stopTrackIcon" : {
+    "statusViewText" : {
+      "comment" : "Help: explains the status view at the bottom of the iPhone map",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Touraufnahme beenden (und optional speichern)"
+            "state" : "machine_translated",
+            "value" : "Die Statusanzeige unten auf der Karte zeigt deine aktuelle Richtung und Höhe. Mit den beiden Tasten rechts werden die Zeile für die Route und die Zeile für die Touraufnahme geöffnet. Ein erneutes Tippen schließt die Zeile wieder."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Stop Tracking (and optionally save track)"
+            "value" : "The status view at the bottom of the map shows your current direction and altitude. With the two buttons on the right you open the route row and the track recording row. Tap a button again to close its row."
           }
         }
       }
@@ -324,6 +612,60 @@
         }
       }
     },
+    "trackList" : {
+      "comment" : "Help section header for the track list",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tourenliste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track List"
+          }
+        }
+      }
+    },
+    "trackListIcon" : {
+      "comment" : "Help: icon in the top menu that opens the track list",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tourenliste\nZeigt alle gespeicherten Touren (siehe „Tourenliste“ unten)."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track List\nShows all saved tracks (see Track List below)."
+          }
+        }
+      }
+    },
+    "trackListText" : {
+      "comment" : "Help: introduction of the track list",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Tourenliste zeigt alle gespeicherten Touren mit Strecke, Anstieg, Abstieg, Dauer und einem Vorschaubild. Die Taste oben rechts und die Tasten jeder Tour:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The track list shows all saved tracks with distance, climb, descent, duration and a preview image. The button at the top right and the buttons of each track:"
+          }
+        }
+      }
+    },
     "trackRecording" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -341,19 +683,200 @@
         }
       }
     },
-    "tracksText" : {
+    "trackRecordingText" : {
+      "comment" : "Help: explains recording a track in the status view",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Die Liste zeigt alle Touren der App. Sie können dort auf der Karte angezeigt, importiert, exportiert oder gelöscht werden.\n\nDas Menü oben:\n- Tour importieren\n\nDas Detailmenü von links:\n- Tour auf der Karte anzeigen\n- Tour bearbeiten (umbenennen, Anfang oder Ende abschneiden)\n- Tour exportieren\n- Tour löschen"
+            "state" : "machine_translated",
+            "value" : "In der Zeile für die Touraufnahme beginnt „Start“ die Aufzeichnung einer neuen Tour, und die Karte folgt deiner Position. Während der Aufnahme werden Dauer, Strecke und (wenn in den Einstellungen eingeschaltet) die Anzahl der Trackpunkte angezeigt. „Stopp“ fragt, ob die Tour in der Tourenliste gespeichert, verworfen oder die Aufnahme fortgesetzt werden soll.\n\nIn den Einstellungen wird festgelegt, wie oft eine Position aufgezeichnet wird (Mindestzeit und -abstand zwischen Trackpunkten). Damit die Aufnahme im Hintergrund weiterläuft, muss der Ortungszugriff auf „Immer“ stehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The list shows all tracks of this app.\nThere they can be shown on the map, imported, exported or deleted.\n\nThe top menu:\n- import track\n\nThe detail menu from left:\n- show track on map\n- edit track (rename, cut start or end)\n- export track as .gpx\n- delete track"
+            "value" : "In the track recording row, Start begins recording a new track, and the map follows your position. While recording, the duration, the distance and (if turned on in the settings) the number of trackpoints are shown. Stop asks whether to save the track to the track list, dismiss it, or go back and continue recording.\n\nIn the settings you choose how often a position is recorded (minimum time and distance between trackpoints). To keep recording while the app is in the background, allow location access \"Always\"."
+          }
+        }
+      }
+    },
+    "tracksAndRoutes" : {
+      "comment" : "Help section header",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Touren und Routen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks and Routes"
+          }
+        }
+      }
+    },
+    "tracksAndRoutesText" : {
+      "comment" : "Help text explaining the difference between a recorded track and a planned route",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Eine Tour ist die Aufzeichnung des Weges, den du tatsächlich gegangen bist. Sie wird in der Statusanzeige aufgezeichnet und mit Strecke, Anstieg, Abstieg und Dauer in der Tourenliste gespeichert.\n\nEine Route ist der Plan, wohin du gehen willst. Sie ist eine Vorlage zur Navigation und Kontrolle: Unterwegs kannst du die aufgezeichnete Tour mit ihr vergleichen. Jede Tour aus der Tourenliste kann als Route verwendet werden, oder eine GPX-Datei, z. B. mit einer anderen App geplant, wird direkt als Route importiert. Es gibt immer nur eine Route. Sie bleibt erhalten, bis sie entladen wird, auch nach einem Neustart, und kann auf die Apple Watch geladen werden.\n\nAuf der Karte wird die Route orange gezeichnet und die laufende Aufzeichnung gelb darüber."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "A track is a recording of where you have actually been. You record it in the status view, and it is saved in the track list with its distance, climb, descent and duration.\n\nA route is a plan of where you want to go. It is a blueprint for navigation and control: while you are on your way, you can compare the track you are recording with it. You can use any track from the track list as route, or import a GPX file directly as route, e.g. one planned with another app. There is only one route at a time. It stays until you unload it, also after a restart, and it can be loaded onto the Apple Watch.\n\nOn the map, the route is drawn in orange, and the track being recorded in yellow on top of it."
+          }
+        }
+      }
+    },
+    "unloadRouteIcon" : {
+      "comment" : "Help: button that removes the route",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route entladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unload the route"
+          }
+        }
+      }
+    },
+    "useAsRouteIcon" : {
+      "comment" : "Help: track list button that sets the track as route",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Tour als Route verwenden, die Karte dorthin verschieben und zur Karte zurückkehren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Use the track as route, move the map to it and go back to the map"
+          }
+        }
+      }
+    },
+    "watchCenterIcon" : {
+      "comment" : "Help: Watch button that turns following the position back on",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Wieder der Position folgen. Wird nur angezeigt, wenn die Karte der Position nicht folgt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow your position again. Only shown when the map doesn't follow it."
+          }
+        }
+      }
+    },
+    "watchMapIcon" : {
+      "comment" : "Help: Watch map settings button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Karteneinstellungen: Grundkarte, Overlays, Kacheln vorladen und Kartenquellen vom iPhone laden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Map settings: base map, overlays, preloading tiles, and loading the map sources from the iPhone"
+          }
+        }
+      }
+    },
+    "watchRouteIcon" : {
+      "comment" : "Help: Watch route button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Route: anzeigen oder ausblenden, vom iPhone laden oder entladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route: show or hide it, load the route from the iPhone, or unload it"
+          }
+        }
+      }
+    },
+    "watchSettingsIcon" : {
+      "comment" : "Help: Watch settings button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Einstellungen, einschließlich Verbindungstest mit dem iPhone"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Settings, including the connection test with the iPhone"
+          }
+        }
+      }
+    },
+    "watchText" : {
+      "comment" : "Help: explains the Apple Watch app and how it gets data from the iPhone",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Die Watch-App zeigt die Karte mit deiner Position und zeichnet Touren selbstständig auf. Kartenkacheln lädt sie selbst.\n\nDas iPhone kann die Watch-App nicht zuverlässig erreichen. Deshalb fragt die Watch beim Tippen auf eine Taste Daten vom iPhone ab: die Route im Routen-Bildschirm („Route laden“) und die Kartenquellen in den Karteneinstellungen („Kartenquellen laden“). Das iPhone muss dabei in Reichweite sein. Ein Häkchen oder Kreuz neben der Taste zeigt, ob es geklappt hat. Die Verbindung kann in den Watch-Einstellungen getestet werden.\n\nDie Tasten auf der Watch-Karte:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Watch app shows the map with your position and records tracks on its own. It loads map tiles itself.\n\nThe iPhone can't reliably reach the Watch app, so the Watch asks the iPhone for data when you tap a button: the route in the route screen (Load Route), and the map sources in the map settings (Load Map Sources). The iPhone must be within reach. A check mark or a cross next to the button shows whether it worked. You can test the connection in the Watch settings.\n\nThe buttons on the Watch map:"
+          }
+        }
+      }
+    },
+    "watchTrackIcon" : {
+      "comment" : "Help: Watch track recording button",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "machine_translated",
+            "value" : "Touraufnahme. Die Figur geht, während eine Tour aufgezeichnet wird, und steht sonst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track recording. The figure walks while a track is being recorded and stands otherwise."
           }
         }
       }
@@ -388,40 +911,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zoom out"
-          }
-        }
-      }
-    },
-    "infoIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hilfe\nZeigt diese Hilfe an."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Help\nShows this help."
-          }
-        }
-      }
-    },
-    "centerInfoIcon" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adresse der Kartenmitte\nZeigt Adresse und Höhe der Kartenmitte an. Die Taste wird im rechten Menü ein- oder ausgeblendet."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Address of the Map Center\nShows the address and altitude of the map center. The button is shown or hidden in the right menu."
           }
         }
       }
