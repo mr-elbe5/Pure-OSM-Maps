@@ -24,8 +24,8 @@ An iPhone and Apple Watch app that shows OpenStreetMap-based maps and records an
 
 ## Requirements
 
-- Xcode with the iOS 27.2 and watchOS 27.2 SDKs
-- iPhone with iOS 27.2 or later; Apple Watch with watchOS 27.2 or later (optional)
+- Xcode with the iOS 26.6 and watchOS 26.6 SDKs
+- iPhone with iOS 26.6 or later; Apple Watch with watchOS 26.6 or later (optional)
 
 ## Building
 
